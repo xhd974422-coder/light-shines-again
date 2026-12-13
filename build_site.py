@@ -24,6 +24,7 @@ SRC_IMG_DIR = ROOT / "images"
 SITE_AUDIO_DIR = SITE_DIR / "audio"
 SRC_AUDIO_DIR = ROOT / "audio"
 AUDIO_MANIFEST_PATH = ROOT / "audio-manifest.json"
+SOURCES_PATH = ROOT / "sources.json"
 
 
 def find_ffmpeg() -> str:
@@ -286,6 +287,13 @@ def build():
     img_map = sync_images_webp()
     audio_map = sync_audio_m4a()
 
+    sources_db = {}
+    sources_meta = {}
+    if SOURCES_PATH.exists():
+        raw_sources = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+        sources_meta = raw_sources.get("meta", {})
+        sources_db = raw_sources.get("chapters", {})
+
     # Remove legacy monolithic book-data.js so it doesn't bloat deploys
     legacy_js = DATA_DIR / "book-data.js"
     if legacy_js.exists():
@@ -294,8 +302,13 @@ def build():
     gallery = []
     seen_gallery = set()
     search_chapters = []
+    sources_index_chapters = []
     published_count = 0
     total_words = 0
+    primary_count = 0
+    secondary_count = 0
+    evidence_count = 0
+    note_count = 0
     volumes_out = []
 
     for vol in VOLUMES_META:
@@ -316,20 +329,63 @@ def build():
                 if ch["id"] in audio_map:
                     ch_meta["audio"] = audio_map[ch["id"]]
 
+                dossier = sources_db.get(ch["id"])
+                dossier_plain_parts = []
+                if dossier:
+                    p_list = dossier.get("primary", [])
+                    s_list = dossier.get("secondary", [])
+                    e_list = dossier.get("evidence", [])
+                    n_list = dossier.get("notes", [])
+                    primary_count += len(p_list)
+                    secondary_count += len(s_list)
+                    evidence_count += len(e_list)
+                    note_count += len(n_list)
+                    ch_meta["sourceCount"] = len(p_list) + len(s_list)
+                    sources_index_chapters.append({
+                        "chapterId": ch["id"],
+                        "volumeId": vol["id"],
+                        "volumeNum": vol["num"],
+                        "volumeTitle": vol["title"],
+                        "chapterLabel": f"{vol['num']} · {ch['label']}" if vol["id"] != "prologue" else ch["label"],
+                        "chapterTitle": ch["title"],
+                        "era": ch.get("era", ""),
+                        "evidence": e_list,
+                        "notes": n_list,
+                        "primary": p_list,
+                        "secondary": s_list,
+                    })
+                    for item in e_list:
+                        dossier_plain_parts.append(f"{item.get('metric', '')} {item.get('detail', '')}")
+                    for item in n_list:
+                        dossier_plain_parts.append(f"{item.get('title', '')} {item.get('text', '')}")
+                    for item in p_list:
+                        dossier_plain_parts.append(
+                            f"{item.get('year', '')} {item.get('author', '')} {item.get('title', '')} {item.get('zhTitle', '')} {item.get('venue', '')}"
+                        )
+                    for item in s_list:
+                        dossier_plain_parts.append(
+                            f"{item.get('year', '')} {item.get('author', '')} {item.get('title', '')} {item.get('venue', '')}"
+                        )
+
                 # Write lightweight per-chapter JSON shard
                 ch_payload = {
                     "id": ch["id"],
                     "title": ch["title"],
                     "markdown": body_md,
                 }
+                if dossier:
+                    ch_payload["dossier"] = dossier
                 (CHAPTERS_DIR / f"{ch['id']}.json").write_text(
                     json.dumps(ch_payload, ensure_ascii=False, separators=(",", ":")),
                     encoding="utf-8",
                 )
 
+                search_plain = md_to_search_plain(body_md)
+                if dossier_plain_parts:
+                    search_plain = f"{search_plain} {' '.join(dossier_plain_parts)}"
                 search_chapters.append({
                     "id": ch["id"],
-                    "plain": md_to_search_plain(body_md),
+                    "plain": search_plain,
                 })
 
                 published_count += 1
@@ -364,13 +420,34 @@ def build():
             "totalChapters": sum(len(v["chapters"]) for v in volumes_out),
             "galleryCount": len(gallery),
             "totalWords": total_words,
+            "primarySourceCount": primary_count,
+            "secondarySourceCount": secondary_count,
+            "sourceTotalCount": primary_count + secondary_count,
+            "evidenceCount": evidence_count,
+            "noteCount": note_count,
         },
         "volumes": volumes_out,
         "gallery": gallery,
     }
 
+    sources_index = {
+        "meta": sources_meta,
+        "stats": {
+            "primarySourceCount": primary_count,
+            "secondarySourceCount": secondary_count,
+            "sourceTotalCount": primary_count + secondary_count,
+            "evidenceCount": evidence_count,
+            "noteCount": note_count,
+        },
+        "chapters": sources_index_chapters,
+    }
+
     (DATA_DIR / "catalog.json").write_text(
         json.dumps(catalog, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    (DATA_DIR / "sources-index.json").write_text(
+        json.dumps(sources_index, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
     (DATA_DIR / "search-index.json").write_text(

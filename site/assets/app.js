@@ -12,15 +12,37 @@
   const chapterCache = new Map();
   let searchIndex = null;
   let searchIndexPromise = null;
+  let sourcesIndex = null;
+  let sourcesIndexPromise = null;
 
-  async function loadChapterMarkdown(chapterId) {
+  async function loadChapterPayload(chapterId) {
     if (chapterCache.has(chapterId)) return chapterCache.get(chapterId);
     const resp = await fetch(`data/chapters/${encodeURIComponent(chapterId)}.json`);
     if (!resp.ok) throw new Error(`Failed to load chapter ${chapterId}`);
     const payload = await resp.json();
-    const md = payload.markdown || "";
-    chapterCache.set(chapterId, md);
-    return md;
+    const record = {
+      markdown: payload.markdown || "",
+      dossier: payload.dossier || null,
+    };
+    chapterCache.set(chapterId, record);
+    return record;
+  }
+
+  async function ensureSourcesIndex() {
+    if (sourcesIndex) return sourcesIndex;
+    if (!sourcesIndexPromise) {
+      sourcesIndexPromise = fetch("data/sources-index.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          sourcesIndex = data || { meta: {}, stats: {}, chapters: [] };
+          return sourcesIndex;
+        })
+        .catch(() => {
+          sourcesIndex = { meta: {}, stats: {}, chapters: [] };
+          return sourcesIndex;
+        });
+    }
+    return sourcesIndexPromise;
   }
 
   async function ensureSearchIndex() {
@@ -52,6 +74,8 @@
   let currentView = "home";
   let currentChapterId = localStorage.getItem("phys_last_chapter") || (PUBLISHED_CHAPTERS[0] && PUBLISHED_CHAPTERS[0].id) || "00";
   let currentFilter = "all";
+  let currentSourceType = "all";
+  let currentSourceVol = "all";
   let currentFontSize = parseInt(localStorage.getItem("phys_font_size") || "18", 10);
   let lightboxItems = [];
   let lightboxIndex = 0;
@@ -62,6 +86,7 @@
   const viewHome = document.getElementById("view-home");
   const viewReader = document.getElementById("view-reader");
   const viewGallery = document.getElementById("view-gallery");
+  const viewSources = document.getElementById("view-sources");
 
   const tocDrawer = document.getElementById("toc-drawer");
   const tocBackdrop = document.getElementById("toc-backdrop");
@@ -366,12 +391,20 @@
   // Init Home & TOC
   function initStaticViews() {
     document.getElementById("nav-gallery-count").textContent = DATA.stats.galleryCount;
+    const navSrcCount = document.getElementById("nav-sources-count");
+    if (navSrcCount && DATA.stats.sourceTotalCount) {
+      navSrcCount.textContent = DATA.stats.sourceTotalCount;
+    }
     document.getElementById("toc-progress-text").textContent =
       `已更 ${DATA.stats.publishedChapters} / ${DATA.stats.totalChapters} 回 · 图录 ${DATA.stats.galleryCount} 幅`;
 
+    const srcStatHtml = DATA.stats.sourceTotalCount
+      ? `<span><strong>${DATA.stats.sourceTotalCount}</strong> 篇一手与史学文献</span>`
+      : "";
     document.getElementById("hero-meta").innerHTML = `
       <span><strong>${DATA.stats.publishedChapters}</strong> 回已成稿</span>
       <span><strong>${DATA.stats.galleryCount}</strong> 幅博物馆真品图录</span>
+      ${srcStatHtml}
       <span><strong>${(DATA.stats.totalWords / 10000).toFixed(1)} 万</strong> 字评书正文</span>
     `;
 
@@ -771,17 +804,177 @@
     window.scrollTo({ top: 0, behavior: "instant" });
 
     const bodyEl = document.getElementById("chapter-body");
+    const dossierEl = document.getElementById("chapter-dossier");
+    if (dossierEl) {
+      dossierEl.hidden = true;
+      dossierEl.open = false;
+      dossierEl.innerHTML = "";
+    }
     if (!chapterCache.has(ch.id)) {
       bodyEl.innerHTML = `<p style="color:var(--ink-muted);text-align:center;padding:40px 0;">正在展开卷帙…</p>`;
     }
     try {
-      const md = await loadChapterMarkdown(ch.id);
+      const payload = await loadChapterPayload(ch.id);
       if (currentChapterId !== ch.id) return;
-      bodyEl.innerHTML = renderMarkdownWithMath(md);
+      bodyEl.innerHTML = renderMarkdownWithMath(payload.markdown);
       enhanceChapterBody(bodyEl, ch);
+      renderChapterDossier(payload.dossier, ch);
     } catch (err) {
       if (currentChapterId !== ch.id) return;
       bodyEl.innerHTML = `<p style="color:var(--seal-red);text-align:center;padding:40px 0;">章节加载失败，请刷新重试。</p>`;
+    }
+  }
+
+  // Collapsible Archival Evidence & Sources Dossier (Collapsed by Default)
+  function renderChapterDossier(dossier, ch) {
+    const dossierEl = document.getElementById("chapter-dossier");
+    if (!dossierEl) return;
+    if (!dossier) {
+      dossierEl.hidden = true;
+      dossierEl.open = false;
+      dossierEl.innerHTML = "";
+      return;
+    }
+
+    const evList = dossier.evidence || [];
+    const noteList = dossier.notes || [];
+    const priList = dossier.primary || [];
+    const secList = dossier.secondary || [];
+    const counts = [];
+    if (evList.length) counts.push(`${evList.length} 项定量实证`);
+    if (noteList.length) counts.push(`${noteList.length} 则史料考辨`);
+    if (priList.length) counts.push(`${priList.length} 篇原始文献`);
+    if (secList.length) counts.push(`${secList.length} 部史学参考`);
+
+    const evidenceHtml = evList.length
+      ? `<div class="dossier-section">
+          <h4 class="dossier-subhead"><span>核心实验与观测实证</span><span class="dossier-subhead-en">EMPIRICAL EVIDENCE</span></h4>
+          <div class="dossier-evidence-grid">
+            ${evList
+              .map(
+                (e) => `
+              <div class="dossier-evidence-item">
+                <div class="dossier-metric">${escapeHtml(e.metric)}</div>
+                <p class="dossier-detail">${escapeHtml(e.detail)}</p>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
+    const notesHtml = noteList.length
+      ? `<div class="dossier-section">
+          <h4 class="dossier-subhead"><span>史料考辨与传闻辨伪</span><span class="dossier-subhead-en">HISTORIOGRAPHICAL NOTES</span></h4>
+          <div class="dossier-notes-list">
+            ${noteList
+              .map(
+                (n) => `
+              <div class="dossier-note-card">
+                <div class="dossier-note-head">
+                  <span class="dossier-tag">${escapeHtml(n.tag || "史料考辨")}</span>
+                  <span class="dossier-note-title">${escapeHtml(n.title)}</span>
+                </div>
+                <p class="dossier-note-text">${escapeHtml(n.text)}</p>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
+    const primaryHtml = priList.length
+      ? `<div class="dossier-section">
+          <h4 class="dossier-subhead"><span>一手原始文献</span><span class="dossier-subhead-en">PRIMARY SOURCES</span></h4>
+          <ul class="dossier-bib-list">
+            ${priList
+              .map(
+                (p) => `
+              <li class="dossier-bib-item">
+                <span class="bib-year">${escapeHtml(p.year)}</span>
+                <div class="bib-body">
+                  <div class="bib-main">
+                    <span class="bib-author">${escapeHtml(p.author)}</span>
+                    <em class="bib-orig-title">${escapeHtml(p.title)}</em>
+                    ${p.zhTitle ? `<span class="bib-zh-title">${escapeHtml(p.zhTitle)}</span>` : ""}
+                  </div>
+                  <div class="bib-venue">${escapeHtml(p.venue)}</div>
+                </div>
+              </li>`
+              )
+              .join("")}
+          </ul>
+        </div>`
+      : "";
+
+    const secondaryHtml = secList.length
+      ? `<div class="dossier-section">
+          <h4 class="dossier-subhead"><span>权威物理学史参考</span><span class="dossier-subhead-en">SECONDARY LITERATURE</span></h4>
+          <ul class="dossier-bib-list secondary">
+            ${secList
+              .map(
+                (s) => `
+              <li class="dossier-bib-item">
+                <span class="bib-year">${escapeHtml(s.year)}</span>
+                <div class="bib-body">
+                  <div class="bib-main">
+                    <span class="bib-author">${escapeHtml(s.author)}</span>
+                    <span class="bib-sec-title">${escapeHtml(s.title)}</span>
+                  </div>
+                  <div class="bib-venue">${escapeHtml(s.venue)}</div>
+                </div>
+              </li>`
+              )
+              .join("")}
+          </ul>
+        </div>`
+      : "";
+
+    dossierEl.open = false;
+    dossierEl.hidden = false;
+    dossierEl.innerHTML = `
+      <summary class="dossier-summary">
+        <div class="dossier-summary-left">
+          <span class="dossier-kicker">ARCHIVAL DOSSIER · 实证档案</span>
+          <span class="dossier-heading">本回史料实证与文献考据</span>
+          <span class="dossier-counts">${counts.join(" · ")}</span>
+        </div>
+        <span class="dossier-toggle-pill" aria-hidden="true">
+          <span class="pill-closed">展开考据</span>
+          <span class="pill-open">收起档案</span>
+          <svg class="ui-icon dossier-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </summary>
+      <div class="dossier-content">
+        ${evidenceHtml}
+        ${notesHtml}
+        ${primaryHtml}
+        ${secondaryHtml}
+        <div class="dossier-footer-bar">
+          <span class="dossier-footnote">注：本匣所录文献与数据均核自原著及专业科学史文献，与评书正文互为表里。</span>
+          <button type="button" class="text-link-btn dossier-all-btn">浏览全馆文献总录 →</button>
+        </div>
+      </div>
+    `;
+
+    const allBtn = dossierEl.querySelector(".dossier-all-btn");
+    if (allBtn) {
+      allBtn.addEventListener("click", () => switchView("sources"));
+    }
+
+    // Add anchor in right-hand outline so readers can jump & auto-expand
+    const outlineEl = document.getElementById("outline-links");
+    if (outlineEl) {
+      const btn = document.createElement("button");
+      btn.className = "outline-link outline-dossier-link";
+      btn.dataset.target = "chapter-dossier";
+      btn.textContent = "史料实证与文献";
+      btn.addEventListener("click", () => {
+        dossierEl.open = true;
+        const top = dossierEl.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: "smooth" });
+      });
+      outlineEl.appendChild(btn);
     }
   }
 
@@ -829,18 +1022,197 @@
     });
   });
 
+  // Sources & Historiography Hall View
+  async function renderSourcesView() {
+    const listEl = document.getElementById("sources-list");
+    const statsEl = document.getElementById("sources-summary-stats");
+    if (!listEl) return;
+
+    if (!sourcesIndex) {
+      listEl.innerHTML = `<div class="sources-loading">正在调阅全馆文献总录…</div>`;
+    }
+    const db = await ensureSourcesIndex();
+    if (currentView !== "sources") return;
+
+    const st = db.stats || {};
+    if (statsEl) {
+      statsEl.innerHTML = `
+        <div class="src-stat"><strong>${st.primarySourceCount || 0}</strong><span>一手原始文献</span></div>
+        <div class="src-stat"><strong>${st.evidenceCount || 0}</strong><span>定量实验实证</span></div>
+        <div class="src-stat"><strong>${st.noteCount || 0}</strong><span>史料考辨辨伪</span></div>
+        <div class="src-stat"><strong>${st.secondarySourceCount || 0}</strong><span>权威史学参考</span></div>
+      `;
+    }
+
+    const filteredChapters = (db.chapters || []).filter((ch) =>
+      currentSourceVol === "all" ? true : ch.volumeId === currentSourceVol
+    );
+
+    listEl.innerHTML = "";
+    let renderedAny = false;
+
+    filteredChapters.forEach((ch) => {
+      const showPrimary = currentSourceType === "all" || currentSourceType === "primary";
+      const showNotes = currentSourceType === "all" || currentSourceType === "notes";
+      const showEvidence = currentSourceType === "all" || currentSourceType === "evidence";
+      const showSecondary = currentSourceType === "all" || currentSourceType === "secondary";
+
+      const pList = showPrimary ? (ch.primary || []) : [];
+      const nList = showNotes ? (ch.notes || []) : [];
+      const eList = showEvidence ? (ch.evidence || []) : [];
+      const sList = showSecondary ? (ch.secondary || []) : [];
+
+      if (!pList.length && !nList.length && !eList.length && !sList.length) return;
+      renderedAny = true;
+
+      const card = document.createElement("article");
+      card.className = `sources-chapter-card vol-accent-${ch.volumeId}`;
+
+      const parts = [];
+      if (pList.length) {
+        parts.push(`
+          <div class="src-group">
+            <div class="src-group-label">一手原始文献 · Primary Sources</div>
+            <ul class="dossier-bib-list">
+              ${pList
+                .map(
+                  (p) => `
+                <li class="dossier-bib-item">
+                  <span class="bib-year">${escapeHtml(p.year)}</span>
+                  <div class="bib-body">
+                    <div class="bib-main">
+                      <span class="bib-author">${escapeHtml(p.author)}</span>
+                      <em class="bib-orig-title">${escapeHtml(p.title)}</em>
+                      ${p.zhTitle ? `<span class="bib-zh-title">${escapeHtml(p.zhTitle)}</span>` : ""}
+                    </div>
+                    <div class="bib-venue">${escapeHtml(p.venue)}</div>
+                  </div>
+                </li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+        `);
+      }
+      if (eList.length) {
+        parts.push(`
+          <div class="src-group">
+            <div class="src-group-label">核心实验与观测实证 · Empirical Evidence</div>
+            <div class="dossier-evidence-grid">
+              ${eList
+                .map(
+                  (e) => `
+                <div class="dossier-evidence-item">
+                  <div class="dossier-metric">${escapeHtml(e.metric)}</div>
+                  <p class="dossier-detail">${escapeHtml(e.detail)}</p>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `);
+      }
+      if (nList.length) {
+        parts.push(`
+          <div class="src-group">
+            <div class="src-group-label">史料考辨与传闻辨伪 · Historiographical Notes</div>
+            <div class="dossier-notes-list">
+              ${nList
+                .map(
+                  (n) => `
+                <div class="dossier-note-card">
+                  <div class="dossier-note-head">
+                    <span class="dossier-tag">${escapeHtml(n.tag || "史料考辨")}</span>
+                    <span class="dossier-note-title">${escapeHtml(n.title)}</span>
+                  </div>
+                  <p class="dossier-note-text">${escapeHtml(n.text)}</p>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `);
+      }
+      if (sList.length) {
+        parts.push(`
+          <div class="src-group">
+            <div class="src-group-label">权威物理学史参考 · Secondary Literature</div>
+            <ul class="dossier-bib-list secondary">
+              ${sList
+                .map(
+                  (s) => `
+                <li class="dossier-bib-item">
+                  <span class="bib-year">${escapeHtml(s.year)}</span>
+                  <div class="bib-body">
+                    <div class="bib-main">
+                      <span class="bib-author">${escapeHtml(s.author)}</span>
+                      <span class="bib-sec-title">${escapeHtml(s.title)}</span>
+                    </div>
+                    <div class="bib-venue">${escapeHtml(s.venue)}</div>
+                  </div>
+                </li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+        `);
+      }
+
+      card.innerHTML = `
+        <header class="src-ch-head">
+          <div>
+            <div class="src-ch-meta">
+              <span class="src-ch-label">${escapeHtml(ch.chapterLabel)}</span>
+              <span class="src-ch-era">${escapeHtml(ch.era)}</span>
+            </div>
+            <h2 class="src-ch-title">${escapeHtml(ch.chapterTitle)}</h2>
+          </div>
+          <button type="button" class="src-goto-btn" data-chapter-id="${escapeHtml(ch.chapterId)}">前往本回正文 →</button>
+        </header>
+        <div class="src-ch-body">${parts.join("")}</div>
+      `;
+
+      card.querySelector(".src-goto-btn").addEventListener("click", () => openChapter(ch.chapterId));
+      listEl.appendChild(card);
+    });
+
+    if (!renderedAny) {
+      listEl.innerHTML = `<div class="sources-loading">当前筛选条件下暂无档案条目。</div>`;
+    }
+  }
+
+  document.querySelectorAll(".src-type-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".src-type-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentSourceType = btn.dataset.srcType;
+      renderSourcesView();
+    });
+  });
+
+  document.querySelectorAll(".src-vol-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".src-vol-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentSourceVol = btn.dataset.srcVol;
+      renderSourcesView();
+    });
+  });
+
   // View Switching
   function switchView(view, updateHash = true) {
     currentView = view;
     viewHome.hidden = view !== "home";
     viewReader.hidden = view !== "reader";
     viewGallery.hidden = view !== "gallery";
+    if (viewSources) viewSources.hidden = view !== "sources";
 
     navTabs.forEach((tab) => {
       tab.classList.toggle("active", tab.dataset.view === view);
     });
 
     if (view === "gallery") renderGallery();
+    if (view === "sources") renderSourcesView();
     if (view !== "reader") {
       stopChapterAudio();
       progressBar.style.transform = "scaleX(0)";
@@ -939,7 +1311,7 @@
     if (!q) {
       searchResults.innerHTML = `
         <div class="search-empty">
-          试试检索：<strong>牛顿</strong>、<strong>熵</strong>、<strong>八角分</strong>、<strong>望远镜</strong>、<strong>拉格朗日</strong>、<strong>卡诺</strong>
+          试试检索：<strong>牛顿</strong>、<strong>熵</strong>、<strong>八角分</strong>、<strong>赫维赛德</strong>、<strong>普里斯特利</strong>、<strong>772</strong>
         </div>
       `;
       return;
@@ -1096,6 +1468,7 @@
     const hash = window.location.hash.replace(/^#/, "");
     if (hash.startsWith("chapter-")) openChapter(hash.replace("chapter-", ""), false);
     else if (hash === "gallery") switchView("gallery", false);
+    else if (hash === "sources") switchView("sources", false);
     else if (hash === "reader") openChapter(currentChapterId, false);
     else switchView("home", false);
   }

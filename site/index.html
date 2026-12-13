@@ -140,6 +140,7 @@
         <button class="nav-tab active" data-view="home">特展序厅</button>
         <button class="nav-tab" data-view="reader">评书正文</button>
         <button class="nav-tab" data-view="gallery">馆藏图录 <span id="nav-gallery-count" class="nav-count"></span></button>
+        <button class="nav-tab" data-view="sources">文献总录 <span id="nav-sources-count" class="nav-count"></span></button>
       </nav>
 
       <div class="topbar-right">
@@ -329,6 +330,9 @@
 
           <div id="chapter-body" class="chapter-body"></div>
 
+          <!-- Collapsible Archival Evidence & Primary Sources Dossier (Collapsed by Default) -->
+          <details id="chapter-dossier" class="chapter-dossier" hidden></details>
+
           <div class="chapter-end-seal" aria-hidden="true">
             <span class="dsh-seal small">DSH</span>
             <span class="end-seal-caption">Light Shines Again</span>
@@ -368,6 +372,38 @@
         </div>
       </div>
       <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- VIEW 4: ARCHIVAL SOURCES & HISTORIOGRAPHICAL BIBLIOGRAPHY -->
+    <section id="view-sources" class="view view-sources" hidden>
+      <div class="sources-header">
+        <div class="sources-title-block">
+          <div class="sources-kicker">PRIMARY SOURCES &amp; HISTORIOGRAPHY</div>
+          <h1>物理学史实证与文献总录</h1>
+          <p id="sources-principle">每一条实验数据、史料考辨与一手文献均依公开出版原著、学会期刊及权威科学史研究核验，清晰区隔科普轶事与原始史实。</p>
+        </div>
+        <div id="sources-summary-stats" class="sources-summary-stats"></div>
+      </div>
+
+      <div class="sources-toolbar">
+        <div class="sources-filter-group" role="tablist" aria-label="文献类别">
+          <button class="src-type-btn active" data-src-type="all">全部档案</button>
+          <button class="src-type-btn" data-src-type="primary">一手原始文献</button>
+          <button class="src-type-btn" data-src-type="notes">史料考辨辨伪</button>
+          <button class="src-type-btn" data-src-type="evidence">核心实验实证</button>
+          <button class="src-type-btn" data-src-type="secondary">权威史学参考</button>
+        </div>
+        <div class="sources-vol-group" role="tablist" aria-label="按卷筛选">
+          <button class="src-vol-btn active" data-src-vol="all">全书</button>
+          <button class="src-vol-btn" data-src-vol="prologue">序幕</button>
+          <button class="src-vol-btn" data-src-vol="vol1">第一卷</button>
+          <button class="src-vol-btn" data-src-vol="vol2">第二卷</button>
+          <button class="src-vol-btn" data-src-vol="vol3">第三卷</button>
+          <button class="src-vol-btn" data-src-vol="vol4">第四卷</button>
+        </div>
+      </div>
+
+      <div id="sources-list" class="sources-list"></div>
     </section>
 
   </main>
