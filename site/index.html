@@ -19,6 +19,15 @@
   <!-- Marked -->
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
+  <!-- Self-hosted Three.js Import Map (lazy-loaded only when opening a true 3D GLB artifact) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -466,6 +475,8 @@
     <div class="lightbox-toolbar">
       <div id="lightbox-counter" class="lightbox-counter"></div>
       <div class="lightbox-tools">
+        <button id="lb-glb-toggle" class="lb-btn lb-glb-btn" hidden>360° 真 3D</button>
+        <button id="lb-glb-reset" class="lb-btn" hidden>重置视角</button>
         <button id="lb-3d-toggle" class="lb-btn lb-3d-btn" hidden>3D 立体鉴赏</button>
         <button id="lb-zoom" class="lb-btn">放大细节</button>
         <button id="lb-close" class="lb-btn" aria-label="关闭预览">关闭</button>
@@ -477,6 +488,7 @@
     <div id="lb-stage" class="lb-stage">
       <img id="lb-img" src="" alt="" />
       <canvas id="lb-depth-canvas" class="lb-depth-canvas" hidden></canvas>
+      <div id="lb-glb-stage" class="lb-glb-stage" hidden></div>
       <div id="lb-3d-hint" class="lb-3d-hint" hidden>移动鼠标或轻滑画面，感受 AI 深度立体跃出</div>
     </div>
     <button id="lb-next" class="lb-arrow lb-next" aria-label="下一张">
@@ -489,6 +501,7 @@
   </div>
 
   <script src="assets/depth-stage.js"></script>
+  <script src="assets/glb-stage.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

@@ -21,6 +21,7 @@ class RangeHTTPRequestHandler(SimpleHTTPRequestHandler):
         ".m4a": "audio/mp4",
         ".mp4": "audio/mp4",
         ".webp": "image/webp",
+        ".glb": "model/gltf-binary",
         ".json": "application/json; charset=utf-8",
     }
 

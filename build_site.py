@@ -23,10 +23,17 @@ SITE_IMG_DIR = SITE_DIR / "images"
 SRC_IMG_DIR = ROOT / "images"
 SITE_DEPTH_DIR = SITE_DIR / "depth"
 SRC_DEPTH_DIR = ROOT / "depth"
+SITE_MODELS_DIR = SITE_DIR / "models"
+SRC_MODELS_DIR = ROOT / "models"
 SITE_AUDIO_DIR = SITE_DIR / "audio"
 SRC_AUDIO_DIR = ROOT / "audio"
 AUDIO_MANIFEST_PATH = ROOT / "audio-manifest.json"
 SOURCES_PATH = ROOT / "sources.json"
+
+# 馆藏展品对应的 360° 真 3D 模型（Sculta 纯 Rust 严格水密导出 .glb）
+MODELS_MAP = {
+    "images/05-newton-telescope.webp": "models/newton-telescope-1672.glb",
+}
 
 
 def find_ffmpeg() -> str:
@@ -302,12 +309,37 @@ def dir_size_bytes(path: Path) -> int:
     return sum(p.stat().st_size for p in path.rglob("*") if p.is_file())
 
 
+def sync_models_glb() -> dict:
+    """
+    增量同步 Sculta 导出的真 3D 模型 models/*.glb 到 site/models/*.glb，
+    返回 { "images/05-newton-telescope.webp": "models/newton-telescope-1672.glb", ... } 映射表。
+    """
+    SITE_MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    model_map = {}
+    valid_outputs = set()
+    for img_key, rel_glb in MODELS_MAP.items():
+        glb_name = Path(rel_glb).name
+        src_glb = SRC_MODELS_DIR / glb_name
+        if not src_glb.exists():
+            continue
+        out_path = SITE_MODELS_DIR / glb_name
+        valid_outputs.add(glb_name)
+        model_map[img_key] = f"models/{glb_name}"
+        if (not out_path.exists()) or (out_path.stat().st_mtime < src_glb.stat().st_mtime):
+            shutil.copy2(src_glb, out_path)
+    for existing in list(SITE_MODELS_DIR.iterdir()):
+        if existing.is_file() and existing.name not in valid_outputs:
+            existing.unlink()
+    return model_map
+
+
 def build():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CHAPTERS_DIR.mkdir(parents=True, exist_ok=True)
 
     img_map = sync_images_webp()
     depth_map = sync_depth_maps()
+    model_map = sync_models_glb()
     audio_map = sync_audio_m4a()
 
     sources_db = {}
@@ -429,6 +461,8 @@ def build():
                         }
                         if rel_src in depth_map:
                             g_item["depth"] = depth_map[rel_src]
+                        if rel_src in model_map:
+                            g_item["model3d"] = model_map[rel_src]
                         gallery.append(g_item)
             else:
                 ch_meta["published"] = False
@@ -452,8 +486,10 @@ def build():
             "evidenceCount": evidence_count,
             "noteCount": note_count,
             "depthCount": len(depth_map),
+            "modelCount": len(model_map),
         },
         "depthMap": depth_map,
+        "modelMap": model_map,
         "volumes": volumes_out,
         "gallery": gallery,
     }

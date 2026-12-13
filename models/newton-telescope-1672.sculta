@@ -1,0 +1,284 @@
+# ==============================================================================
+# Newton's 1672 Reflecting Telescope (Royal Society Museum Edition - Refined v2)
+# Pure-Rust Sculta-Pipe Parametric Assembly (Units: meters, Z-up)
+# ==============================================================================
+
+# --- Core proportions (graceful 17th-century Royal Society ratio) ---
+tilt = -25.0
+pivot_z = 0.136
+ball_r = 0.035
+
+tube_len = 0.274
+tube_ro = 0.0305
+tube_ri = 0.0255
+tube_cx = 0.024
+tube_local_z = 0.062
+
+_front_x = tube_cx + tube_len * 0.5
+_rear_x = tube_cx - tube_len * 0.5
+_eyepiece_x = _front_x - 0.044
+
+def to_world(m) = m | rot(0, tilt, 0) | move(0, 0, pivot_z)
+
+# ------------------------------------------------------------------------------
+# 1. Turned Walnut Pedestal Base & Ball-Socket Cup
+# ------------------------------------------------------------------------------
+base_wood = revolve([
+    (0.0,    0.000),
+    (0.088,  0.000),
+    (0.088,  0.011),
+    (0.081,  0.016),
+    (0.075,  0.018),
+    (0.073,  0.025),
+    (0.064,  0.032),
+    (0.043,  0.037),
+    (0.030,  0.046),
+    (0.022,  0.060),
+    (0.021,  0.076),
+    (0.027,  0.089),
+    (0.039,  0.101),
+    (0.048,  0.116),
+    (0.050,  0.132),
+    (0.046,  0.140),
+    (0.0385, 0.140),
+    (0.0345, 0.128),
+    (0.0255, 0.112),
+    (0.012,  0.104),
+    (0.0,    0.102)
+], segs=48)
+  | smooth(angle=38)
+  | mat("walnut_base", color=(0.26, 0.15, 0.08), metallic=0.0, roughness=0.44)
+
+# Separate plinth ring & upper cup collar (zero FLOATING_SHELL warnings)
+base_plinth_ring = revolve([
+    (0.0735, 0.018),
+    (0.0772, 0.019),
+    (0.0772, 0.024),
+    (0.0732, 0.025),
+    (0.0735, 0.018)
+], segs=48)
+  | smooth(angle=35)
+  | mat("aged_brass", color=(0.78, 0.61, 0.27), metallic=0.88, roughness=0.28)
+
+base_cup_collar = revolve([
+    (0.0485, 0.128),
+    (0.0532, 0.129),
+    (0.0532, 0.137),
+    (0.0485, 0.138),
+    (0.0485, 0.128)
+], segs=48)
+  | smooth(angle=35)
+  | mat("aged_brass", color=(0.78, 0.61, 0.27), metallic=0.88, roughness=0.28)
+
+# Side brass clamping thumbscrew locking the wooden ball joint
+_screw_shaft = cyl(0.0046, 0.025, segs=24, axis=y, at=(0, -0.058, 0.128))
+_screw_collar = cyl(0.0090, 0.007, segs=24, axis=y, at=(0, -0.052, 0.128))
+_screw_knob = cyl(0.0115, 0.0085, segs=24, axis=y, at=(0, -0.072, 0.128))
+  | bevel(outer_rim, 0.0012, segs=2)
+_screw_bar = cyl(0.0028, 0.032, segs=16, axis=z, at=(0, -0.074, 0.128))
+clamp_screw = _screw_shaft | add(_screw_collar) | add(_screw_knob) | add(_screw_bar)
+  | smooth(angle=35)
+  | mat("polished_brass", color=(0.86, 0.70, 0.34), metallic=0.92, roughness=0.20)
+
+# ------------------------------------------------------------------------------
+# 2. Iconic Ball-and-Socket Wooden Joint & Saddle Cradle
+# ------------------------------------------------------------------------------
+_ball = sphere(ball_r, segs=48, rings=24)
+_neck = cyl(0.0155, 0.036, segs=32, at=(0, 0, 0.033))
+_saddle_block = box(0.084, 0.052, 0.026, at=(0.006, 0, 0.044))
+  | bevel(vertical, 0.006, segs=2)
+_tube_cut = cyl(tube_ro - 0.0006, 0.160, segs=48, axis=x, at=(0.006, 0, tube_local_z))
+_saddle = _saddle_block | cut(_tube_cut)
+
+ball_mount = to_world(_ball | add(_neck) | add(_saddle))
+  | smooth(angle=38)
+  | mat("mahogany_ball", color=(0.34, 0.18, 0.09), metallic=0.0, roughness=0.38)
+
+# Two sculpted brass cradle straps clasping barrel to wooden saddle
+cradle_strap_rear = to_world(
+    pipe(tube_ro + 0.0030, tube_ro - 0.0005, 0.0095, segs=48)
+      | rot(0, 90, 0)
+      | move(-0.022, 0, tube_local_z)
+)
+  | smooth(angle=35)
+  | mat("aged_brass", color=(0.78, 0.61, 0.27), metallic=0.88, roughness=0.28)
+
+cradle_strap_front = to_world(
+    pipe(tube_ro + 0.0030, tube_ro - 0.0005, 0.0095, segs=48)
+      | rot(0, 90, 0)
+      | move(0.034, 0, tube_local_z)
+)
+  | smooth(angle=35)
+  | mat("aged_brass", color=(0.78, 0.61, 0.27), metallic=0.88, roughness=0.28)
+
+# ------------------------------------------------------------------------------
+# 3. Main Optical Barrel (Oxblood Leather Outer + Non-Overlapping Black Liner)
+# ------------------------------------------------------------------------------
+_eyepiece_hole = cyl(0.0110, 0.040, segs=28, axis=y, at=(_eyepiece_x, 0.022, tube_local_z))
+
+# Outer leather barrel stops slightly short of front bezel lip to avoid Z-fighting
+_outer_shell = pipe(tube_ro, tube_ri + 0.0020, tube_len - 0.008, segs=48)
+  | rot(0, 90, 0)
+  | move(tube_cx - 0.004, 0, tube_local_z)
+  | cut(_eyepiece_hole)
+
+tube_barrel = to_world(_outer_shell)
+  | smooth(angle=40)
+  | mat("oxblood_leather", color=(0.38, 0.14, 0.09), metallic=0.03, roughness=0.52)
+
+# Inner matte-black baffle liner stops cleanly behind front bezel (zero coplanar overlap!)
+_inner_liner = pipe(tube_ri + 0.0018, tube_ri, tube_len - 0.024, segs=48)
+  | rot(0, 90, 0)
+  | move(tube_cx - 0.006, 0, tube_local_z)
+  | cut(_eyepiece_hole)
+
+tube_liner = to_world(_inner_liner)
+  | smooth(angle=40)
+  | mat("matte_baffle", color=(0.04, 0.04, 0.05), metallic=0.0, roughness=0.94)
+
+# Turned wooden rear cap closing optical cavity
+_rear_cap = revolve([
+    (0.0,             -0.015),
+    (tube_ro - 0.004, -0.015),
+    (tube_ro + 0.0025,-0.009),
+    (tube_ro + 0.0025, 0.006),
+    (tube_ri + 0.0015, 0.006),
+    (tube_ri + 0.0015,-0.002),
+    (0.0,             -0.002)
+], segs=48) | rot(0, 90, 0) | move(_rear_x, 0, tube_local_z)
+
+rear_cap_wood = to_world(_rear_cap)
+  | smooth(angle=35)
+  | mat("walnut_base", color=(0.26, 0.15, 0.08), metallic=0.0, roughness=0.44)
+
+# Rear brass collimation/focusing thumbscrew
+_rear_knob = revolve([
+    (0.0,    -0.035),
+    (0.0095, -0.035),
+    (0.0115, -0.031),
+    (0.0115, -0.024),
+    (0.0055, -0.022),
+    (0.0055, -0.014),
+    (0.0145, -0.014),
+    (0.0145, -0.010),
+    (0.0,    -0.010)
+], segs=32) | rot(0, 90, 0) | move(_rear_x, 0, tube_local_z)
+
+rear_focus_screw = to_world(_rear_knob)
+  | smooth(angle=35)
+  | mat("polished_brass", color=(0.86, 0.70, 0.34), metallic=0.92, roughness=0.20)
+
+# Sculpted front brass aperture bezel (clean step clear of inner black liner)
+_front_ring = revolve([
+    (tube_ri + 0.0006, -0.006),
+    (tube_ro + 0.0035, -0.006),
+    (tube_ro + 0.0052, -0.002),
+    (tube_ro + 0.0052,  0.009),
+    (tube_ro + 0.0025,  0.014),
+    (tube_ri + 0.0006,  0.014),
+    (tube_ri + 0.0006, -0.006)
+], segs=48) | rot(0, 90, 0) | move(_front_x, 0, tube_local_z)
+
+front_bezel = to_world(_front_ring)
+  | smooth(angle=35)
+  | mat("polished_brass", color=(0.86, 0.70, 0.34), metallic=0.92, roughness=0.20)
+
+rear_brass_ring = to_world(
+    pipe(tube_ro + 0.0035, tube_ro - 0.0004, 0.011, segs=48)
+      | rot(0, 90, 0)
+      | move(_rear_x + 0.009, 0, tube_local_z)
+)
+  | smooth(angle=35)
+  | mat("polished_brass", color=(0.86, 0.70, 0.34), metallic=0.92, roughness=0.20)
+
+# ------------------------------------------------------------------------------
+# 4. Internal Optical Heart: Concave Speculum Primary + 45-deg Secondary Mirror
+# ------------------------------------------------------------------------------
+primary_mirror = to_world(
+    revolve([
+        (0.0,     0.000),
+        (0.0246,  0.000),
+        (0.0246,  0.009),
+        (0.0226,  0.009),
+        (0.0165,  0.0068),
+        (0.0090,  0.0052),
+        (0.0,     0.0046)
+    ], segs=48) | rot(0, 90, 0) | move(_rear_x + 0.004, 0, tube_local_z)
+)
+  | smooth(angle=40)
+  | mat("speculum_mirror", color=(0.88, 0.90, 0.92), metallic=0.98, roughness=0.05)
+
+# 45-deg flat diagonal mirror reflecting incoming rays (+X -> -X -> +Y eyepiece)
+secondary_mirror = to_world(
+    cyl(0.0086, 0.0026, segs=32)
+      | rot(0, 90, 0)
+      | rot(0, 0, -45)
+      | move(_eyepiece_x, 0, tube_local_z)
+)
+  | smooth(angle=40)
+  | mat("speculum_mirror", color=(0.88, 0.90, 0.92), metallic=0.98, roughness=0.05)
+
+# Slender brass secondary backing plate & single-arm stalk
+_sec_backing = cyl(0.0095, 0.0032, segs=32)
+  | rot(0, 90, 0)
+  | rot(0, 0, -45)
+  | move(_eyepiece_x + 0.0020, -0.0020, tube_local_z)
+_stalk = cyl(0.0019, 0.027, segs=16, axis=y, at=(_eyepiece_x + 0.002, -0.014, tube_local_z))
+
+secondary_mount = to_world(_sec_backing | add(_stalk))
+  | smooth(angle=35)
+  | mat("aged_brass", color=(0.78, 0.61, 0.27), metallic=0.88, roughness=0.28)
+
+# ------------------------------------------------------------------------------
+# 5. Signature Side-Mounted Newtonian Brass Eyepiece & Optical Crown Glass Lens
+# ------------------------------------------------------------------------------
+_ep_body = revolve([
+    (0.0086, 0.000),
+    (0.0162, 0.000),
+    (0.0162, 0.008),
+    (0.0138, 0.010),
+    (0.0138, 0.024),
+    (0.0158, 0.025),
+    (0.0158, 0.030),
+    (0.0122, 0.031),
+    (0.0122, 0.044),
+    (0.0148, 0.046),
+    (0.0148, 0.052),
+    (0.0104, 0.054),
+    (0.0076, 0.054),
+    (0.0076, 0.044),
+    (0.0086, 0.044),
+    (0.0086, 0.000)
+], segs=40)
+  | rot(-90, 0, 0)
+  | move(_eyepiece_x, tube_ro - 0.005, tube_local_z)
+
+eyepiece_brass = to_world(_ep_body)
+  | smooth(angle=35)
+  | mat("polished_brass", color=(0.86, 0.70, 0.34), metallic=0.92, roughness=0.20)
+
+# Biconvex crown-glass eyepiece lens
+eyepiece_lens = to_world(
+    sphere(0.0132, segs=32, rings=16)
+      | scale(0.60, 0.20, 0.60)
+      | move(_eyepiece_x, tube_ro + 0.042, tube_local_z)
+)
+  | smooth(angle=45)
+  | mat("optical_glass", color=(0.76, 0.90, 0.96, 0.48), metallic=0.04, roughness=0.06, alpha=0.48, transmission=0.84, ior=1.52)
+
+# Delicate brass alignment peep-sights along upper ridge (separate named parts)
+sight_front = to_world(
+    cyl(0.0042, 0.0035, segs=16, at=(_front_x - 0.022, 0, tube_local_z + tube_ro + 0.0008))
+      | add(cyl(0.0017, 0.011, segs=16, at=(_front_x - 0.022, 0, tube_local_z + tube_ro + 0.006)))
+      | add(torus(0.0044, 0.0011, segs=24, rings=12) | rot(0, 90, 0) | move(_front_x - 0.022, 0, tube_local_z + tube_ro + 0.014))
+)
+  | smooth(angle=35)
+  | mat("aged_brass", color=(0.78, 0.61, 0.27), metallic=0.88, roughness=0.28)
+
+sight_rear = to_world(
+    cyl(0.0042, 0.0035, segs=16, at=(_rear_x + 0.024, 0, tube_local_z + tube_ro + 0.0008))
+      | add(cyl(0.0017, 0.011, segs=16, at=(_rear_x + 0.024, 0, tube_local_z + tube_ro + 0.006)))
+      | add(torus(0.0034, 0.0011, segs=24, rings=12) | rot(0, 90, 0) | move(_rear_x + 0.024, 0, tube_local_z + tube_ro + 0.014))
+)
+  | smooth(angle=35)
+  | mat("aged_brass", color=(0.78, 0.61, 0.27), metallic=0.88, roughness=0.28)
