@@ -1115,6 +1115,85 @@
           "venue": "Springer-Verlag"
         }
       ]
+    },
+    "18": {
+      "evidence": [
+        {
+          "metric": "1909 年盖革-马斯登金箔散射：约 1 / 8000 的 α 粒子发生 > 90° 大角度反弹",
+          "detail": "利用约 400 nm 厚金箔与镭源 α 粒子束，在暗室硫化锌荧光屏上统计上百万次闪光。卢瑟福（1911）以点状库仑散射公式精确拟合角分布（∝ csc⁴(θ/2)），算出原子核半径仅约 10⁻¹⁴ m，不到原子整体半径（~10⁻¹⁰ m）的万分之一。"
+        },
+        {
+          "metric": "1913 年玻尔氢原子理论：无自由参数导出里德伯常数 R ≈ 1.097 × 10⁷ m⁻¹",
+          "detail": "仅由电子质量 m、电荷 e、普朗克常数 h 与光速 c 组合，玻尔推得氢光谱巴尔默系公式并精确预言电离氦（He⁺）皮克林谱线因原子核有限质量引起的微小波数偏移（约 0.04%），旋即获福勒与埃文斯光谱实验证实。"
+        },
+        {
+          "metric": "1914 年弗兰克-赫兹汞蒸气实验：电流每隔 4.9 V 周期骤降，伴生 253.7 nm 紫外线",
+          "detail": "詹姆斯·弗兰克与古斯塔夫·赫兹用加速电子轰击稀薄汞蒸气，测得阳极电流在 4.9 V、9.8 V、14.7 V 处周期性断崖跌落，同时在 4.9 V 阈值处观测到汞蒸气发出单色 253.7 nm 紫外谱线（hν = hc / 253.7 nm ≈ 4.89 eV），无需光学分光即直接验证原子内部量子化能级。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "史料考辨",
+          "title": "弗兰克与赫兹 1914 年完成实验时最初并不知道玻尔理论，误判 4.9 V 为“电离能”",
+          "text": "物理教科书常把 1914 年弗兰克-赫兹实验写成“为了验证玻尔模型而专门设计的实验”。但据弗兰克本人 1925 年诺贝尔演讲及原论文记载，他们起初完全没读过玻尔 1913 年论文，以为 4.9 V 是把电子从汞原子里撞飞出去的“电离电位”；直到玻尔（1915）与后续实验澄清，大家才意识到 4.9 eV 实际是汞原子的第一激发能级（汞的真实电离能为 10.4 eV），从而让该实验成为旧量子论最戏剧化的独立实证。"
+        },
+        {
+          "tag": "史料考辨",
+          "title": "“葡萄干布丁模型”并非 J. J. 汤姆孙本人命名",
+          "text": "在 1904 年《哲学杂志》原论文中，汤姆孙设想的是大量电子在均匀正电球体内按多层同心圆环高速旋转以维持力学平衡，并借此试图解释门捷列夫元素周期律。静止“葡萄干布丁（plum pudding）”的戏称实为当时英国大众媒体科普评论的比喻，并非汤姆孙原始模型里的静态画面。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1885",
+          "author": "Johann Jakob Balmer（约翰·巴尔默）",
+          "title": "Notiz über die Spectrallinien des Wasserstoffs",
+          "zhTitle": "《关于氢光谱线的注记》",
+          "venue": "Annalen der Physik und Chemie, Band 25, Nr. 5 (1885), pp. 80–87"
+        },
+        {
+          "year": "1897",
+          "author": "Joseph John Thomson（J. J. 汤姆孙）",
+          "title": "Cathode Rays",
+          "zhTitle": "《阴极射线》",
+          "venue": "Philosophical Magazine, Series 5, Vol. 44, No. 269 (Oct. 1897), pp. 293–316"
+        },
+        {
+          "year": "1911",
+          "author": "Ernest Rutherford（欧内斯特·卢瑟福）",
+          "title": "The Scattering of α and β Particles by Matter and the Structure of the Atom",
+          "zhTitle": "《物质对 α 与 β 粒子的散射与原子的结构》",
+          "venue": "Philosophical Magazine, Series 6, Vol. 21, No. 125 (May 1911), pp. 669–688"
+        },
+        {
+          "year": "1913",
+          "author": "Niels Bohr（尼尔斯·玻尔）",
+          "title": "On the Constitution of Atoms and Molecules (Parts I–III)",
+          "zhTitle": "《论原子和分子的构造》（三部曲）",
+          "venue": "Philosophical Magazine, Series 6, Vol. 26 (1913), pp. 1–25, 476–502, 857–875"
+        },
+        {
+          "year": "1914",
+          "author": "James Franck & Gustav Hertz（詹姆斯·弗兰克、古斯塔夫·赫兹）",
+          "title": "Über Zusammenstöße zwischen Elektronen und Molekülen des Quecksilberdampfes und die Ionisierungsspannung desselben",
+          "zhTitle": "《论电子与汞蒸气分子的碰撞及其电离电位》",
+          "venue": "Verhandlungen der Deutschen Physikalischen Gesellschaft, Band 16 (1914), pp. 457–467"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "1991",
+          "author": "Abraham Pais（亚伯拉罕·派斯）",
+          "title": "Niels Bohr's Times: In Physics, Philosophy, and Polity / 《尼尔斯·玻尔的时代》",
+          "venue": "Oxford University Press（中译本：戈革译，商务印书馆）"
+        },
+        {
+          "year": "1969",
+          "author": "John L. Heilbron & Thomas S. Kuhn",
+          "title": "The Genesis of the Bohr Atom",
+          "venue": "Historical Studies in the Physical Sciences, Vol. 1 (1969), pp. 211–290（考证玻尔 1912–1913 思想演进的权威史学名篇）"
+        }
+      ]
     }
   }
 }

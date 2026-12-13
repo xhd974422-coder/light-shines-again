@@ -315,6 +315,8 @@
       "1905-emc2",
       "1916-gr-titlepage",
       "blackbody-ultraviolet",
+      "bohr-atom-model",
+      "franck-hertz-curve",
     ].some((k) => s.includes(k));
   }
 
@@ -333,6 +335,7 @@
       "olympia-academy",
       "ptr-berlin",
       "blackbody-ultraviolet",
+      "rutherford-lab",
     ].some((k) => s.includes(k));
   }
 
@@ -582,7 +585,8 @@
       { year: "1905—1908", name: "奇迹年与四维时空", sub: "爱因斯坦 · 闵可夫斯基", chapterId: "15", milestone: true },
       { year: "1915—1919", name: "弯曲时空与日全食", sub: "爱因斯坦 · 爱丁顿", chapterId: "16", milestone: true },
       { year: "1900—1905", name: "量子黎明与光子", sub: "普朗克 · 爱因斯坦", chapterId: "17", milestone: true },
-      { year: "1913—1927", name: "原子与量子论战", sub: "第五卷连载中", chapterId: null, milestone: false },
+      { year: "1911—1914", name: "原子核与玻尔原子", sub: "卢瑟福 · 玻尔", chapterId: "18", milestone: false },
+      { year: "1925—1927", name: "量子群星与论战", sub: "第五卷连载中", chapterId: null, milestone: false },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {
