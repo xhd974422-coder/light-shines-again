@@ -889,6 +889,74 @@
           "venue": "Oxford University Press（中译本：方在庆等译，商务印书馆）"
         }
       ]
+    },
+    "15": {
+      "evidence": [
+        {
+          "metric": "1941 年罗西-霍尔高山缪子实验：2.2 微秒静止寿命的时间膨胀直证",
+          "detail": "布鲁诺·罗西与戴维·霍尔在科罗拉多州回声湖（海拔 3240 米）与丹佛（1616 米）对比测量高速宇宙线缪子通量。静止平均寿命仅 2.2 μs 的缪子按经典力学几乎无法穿透数公里大气，但因接近光速（~0.995c）导致实验室系时钟变慢约 10 倍，实测衰减率严格符合狭义相对论洛伦兹因子 γ 预言。"
+        },
+        {
+          "metric": "现代 GPS / 北斗星载原子钟：每日约 −7 μs 狭义相对论频移",
+          "detail": "中地球轨道导航卫星线速度约 3.87 km/s，狭义相对论时间膨胀导致星载原子钟每天比地面慢约 7.2 微秒（叠加广义相对论高空弱引力效应每天快约 45.9 微秒，净快约 38.7 微秒）。全球卫星导航系统必须在出厂与在轨频偏补偿中严格内置相对论修正，否则每日将累积约 11 公里定位误差。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "史料考辨",
+          "title": "1905 年三页短文并未直接写出“E = mc²”，而是写成“质量减少 L / V²”",
+          "text": "查验 1905 年 11 月《物理学年鉴》第 18 卷第 639–641 页原刊可见，爱因斯坦当时用 L 表示辐射能量、用 V 表示光速，原文结论表述为“如果一个物体以辐射形式释放能量 L，其质量将减少 L/V²”。今天举世皆知的简洁写法 E = mc² 是爱因斯坦在 1907 年之后（及后来德文/英文综述中统一采用 c 表示光速）逐步定型并广为流传的。"
+        },
+        {
+          "tag": "史料考辨",
+          "title": "全篇零参考文献背后的“唯一致谢”：米歇尔·贝索与米列娃·玛丽奇",
+          "text": "1905 年《论动体的电动力学》在学术史上以“通篇不引一篇文献”著称，结尾却破例向专利局同事米歇尔·贝索（Michele Besso）致谢，称他在讨论中提供了若干宝贵建议。此外，关于第一任妻子米列娃·玛丽奇（Mileva Marić）在 1905 年论文中的参与程度，科学史界经核对现存 1897—1903 年两人书信（收录于普林斯顿《爱因斯坦全集》第 1 卷）普遍认为：米列娃作为同窗物理学者在早期文献讨论、计算核对与精神支持上扮演了重要倾听者角色，但核心物理概念突破与论文执笔均属爱因斯坦本人。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1905",
+          "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
+          "title": "Zur Elektrodynamik bewegter Körper",
+          "zhTitle": "《论动体的电动力学》",
+          "venue": "Annalen der Physik, 4. Folge, Band 17 (1905), pp. 891–921（1905 年 6 月 30 日收稿，9 月 26 日刊出）"
+        },
+        {
+          "year": "1905",
+          "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
+          "title": "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?",
+          "zhTitle": "《物体的惯性同它所含的能量有关吗？》",
+          "venue": "Annalen der Physik, 4. Folge, Band 18, Nr. 13 (1905), pp. 639–641（1905 年 9 月 27 日收稿，11 月 21 日刊出）"
+        },
+        {
+          "year": "1909",
+          "author": "Hermann Minkowski（赫尔曼·闵可夫斯基）",
+          "title": "Raum und Zeit（1908 年 9 月 21 日科隆演讲刊本）",
+          "zhTitle": "《空间与时间》",
+          "venue": "Physikalische Zeitschrift, Band 10 (1909), pp. 104–111"
+        },
+        {
+          "year": "1941",
+          "author": "Bruno Rossi & David B. Hall（布鲁诺·罗西、戴维·霍尔）",
+          "title": "Variation of the Rate of Decay of Mesotrons with Momentum",
+          "zhTitle": "《介子（缪子）衰变率随动量的变化》",
+          "venue": "Physical Review, Vol. 59, No. 3 (1941), pp. 223–228"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "2003",
+          "author": "Peter Galison（彼得·加里森）",
+          "title": "Einstein's Clocks, Poincaré's Maps: Empires of Time / 《爱因斯坦的时钟，庞加莱的地图》",
+          "venue": "W. W. Norton & Company（深刻考证伯尔尼专利局铁路时钟同步实践与狭义相对论的思想共振）"
+        },
+        {
+          "year": "1998",
+          "author": "John Stachel（约翰·施塔赫尔编注）",
+          "title": "Einstein's Miraculous Year: Five Papers That Changed the Face of Physics",
+          "venue": "Princeton University Press（《爱因斯坦奇迹年》经典导读本）"
+        }
+      ]
     }
   }
 }

@@ -311,6 +311,8 @@
       "maxwell-portrait",
       "hertz-apparatus",
       "poincare-portrait",
+      "1905-electrodynamics",
+      "1905-emc2",
     ].some((k) => s.includes(k));
   }
 
@@ -326,6 +328,7 @@
       "moon-sketches",
       "platonic-solids",
       "cannonball",
+      "olympia-academy",
     ].some((k) => s.includes(k));
   }
 
@@ -545,7 +548,8 @@
       { year: "1865—1877", name: "熵增与统计概率", sub: "克劳修斯 · 玻尔兹曼", chapterId: "09", milestone: true },
       { year: "1865—1888", name: "第二次大统一", sub: "麦克斯韦 · 赫兹", chapterId: "13", milestone: true },
       { year: "1887—1904", name: "以太失踪案", sub: "迈克耳孙 · 洛伦兹", chapterId: "14", milestone: false },
-      { year: "1905—1927", name: "相对论与量子", sub: "后续卷目待启", chapterId: null, milestone: false },
+      { year: "1905—1908", name: "奇迹年与四维时空", sub: "爱因斯坦 · 闵可夫斯基", chapterId: "15", milestone: true },
+      { year: "1915—1927", name: "弯曲时空与量子", sub: "后续卷目待启", chapterId: null, milestone: false },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {
