@@ -690,6 +690,137 @@ body[data-volume="vol4"] .reading-progress {
   background-color: #e2b963;
 }
 
+/* ==========================================================================
+   VOLUME 5: QUANTUM SPECTRAL COBALT & GLAZED PORCELAIN MINERAL PAPER
+   ========================================================================== */
+body[data-volume="vol5"] {
+  background-color: #0b1622;
+  --bg-paper: #edf2f6;
+  --bg-page: #e1eaf1;
+  --bg-raised: #d9e4ee;
+  --ink-primary: #141f2c;
+  --ink-secondary: #3f5266;
+  --ink-muted: #62778c;
+  --accent: #1a4d7a;
+  --brass: #a37428;
+  --hairline: rgba(20, 31, 44, 0.10);
+  --hairline-strong: rgba(20, 31, 44, 0.20);
+}
+
+[data-theme="night"] body[data-volume="vol5"] {
+  --bg-paper: #111c28;
+  --bg-page: #0c141d;
+  --bg-raised: #182736;
+  --ink-primary: #eaf1f8;
+  --ink-secondary: #a8bdd2;
+  --ink-muted: #768fa8;
+  --accent: #7cc4fa;
+  --brass: #e0b868;
+  --hairline: rgba(234, 241, 248, 0.10);
+  --hairline-strong: rgba(234, 241, 248, 0.20);
+}
+
+body[data-volume="vol5"]::before {
+  opacity: 0;
+}
+
+body[data-volume="vol5"] .atmo-vol5 {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 50% 48% at 10% 34%, rgba(56, 189, 248, 0.14) 0%, rgba(26, 77, 122, 0.20) 40%, transparent 72%),
+    radial-gradient(ellipse 56% 52% at 92% 52%, rgba(30, 64, 118, 0.26) 0%, rgba(226, 185, 99, 0.06) 42%, transparent 74%),
+    linear-gradient(180deg, #060d16 0%, #0b1624 52%, #08111c 100%);
+}
+
+.quantum-spectral-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 26% 60% at 8% 45%, rgba(56, 189, 248, 0.09) 0%, transparent 68%),
+    radial-gradient(ellipse 30% 44% at 92% 48%, rgba(226, 185, 99, 0.08) 0%, transparent 66%);
+}
+
+.quantum-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Spectral Cobalt topbar & outline chrome for Vol.5 */
+body[data-volume="vol5"] .topbar {
+  background-color: rgba(8, 16, 26, 0.88);
+  border-bottom-color: rgba(96, 165, 250, 0.26);
+}
+
+body[data-volume="vol5"] .brand-seal {
+  border-color: #df6e5d;
+  color: #df6e5d;
+}
+
+body[data-volume="vol5"] .brand-name,
+body[data-volume="vol5"] .nav-tab.active {
+  color: #eef5fc;
+}
+
+body[data-volume="vol5"] .nav-tab {
+  color: #9bb3cb;
+}
+
+body[data-volume="vol5"] .nav-tab:hover {
+  color: #eef5fc;
+}
+
+body[data-volume="vol5"] .nav-tab.active::after {
+  background-color: #60a5fa;
+}
+
+body[data-volume="vol5"] .nav-count {
+  color: #88a4c0;
+}
+
+body[data-volume="vol5"] .topbar .tool-btn {
+  background-color: transparent;
+  border-color: transparent;
+  color: #c5d8eb;
+}
+
+body[data-volume="vol5"] .topbar .tool-btn:hover {
+  background-color: rgba(147, 197, 253, 0.12);
+  color: #ffffff;
+}
+
+body[data-volume="vol5"] .topbar .keycap {
+  background-color: rgba(147, 197, 253, 0.08);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #bcd2e8;
+}
+
+body[data-volume="vol5"] .reader-outline {
+  border-left-color: rgba(96, 165, 250, 0.30);
+}
+
+body[data-volume="vol5"] .outline-title {
+  color: #7cc4fa;
+}
+
+body[data-volume="vol5"] .outline-link {
+  color: #93acc4;
+}
+
+body[data-volume="vol5"] .outline-link:hover,
+body[data-volume="vol5"] .outline-link.active {
+  color: #f0f6fc;
+}
+
+body[data-volume="vol5"] .chapter-sheet {
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(96, 165, 250, 0.26);
+}
+
+body[data-volume="vol5"] .reading-progress {
+  background-color: #60a5fa;
+}
+
 /* Home Volume Cards: Thematic Banner Headers (Previewing each Volume's World) */
 .pub-vol-card {
   background-color: var(--bg-paper);
@@ -789,6 +920,24 @@ body[data-volume="vol4"] .reading-progress {
 
 .pub-vol-card.vol-theme-vol4 .pub-vol-sub {
   color: #c2b6d4;
+}
+
+.pub-vol-card.vol-theme-vol5 .pub-vol-banner {
+  background:
+    linear-gradient(90deg, transparent 74%, rgba(244, 114, 102, 0.26) 74.2%, transparent 74.7%, transparent 80%, rgba(56, 189, 248, 0.34) 80.2%, transparent 80.8%, transparent 85%, rgba(129, 140, 248, 0.30) 85.2%, transparent 85.7%, transparent 89%, rgba(167, 139, 250, 0.24) 89.2%, transparent 89.7%),
+    radial-gradient(ellipse 62% 88% at 84% 52%, rgba(37, 99, 235, 0.34) 0%, transparent 72%),
+    linear-gradient(135deg, #07101c 0%, #10243a 100%);
+  color: #eef5fc;
+  border-top: 3px solid #60a5fa;
+}
+
+.pub-vol-card.vol-theme-vol5 .pub-vol-num,
+.pub-vol-card.vol-theme-vol5 .pub-vol-head {
+  color: #7cc4fa;
+}
+
+.pub-vol-card.vol-theme-vol5 .pub-vol-sub {
+  color: #b1c7de;
 }
 
 .pub-ch-btn.upcoming {
@@ -2738,6 +2887,7 @@ a:focus-visible {
 .sources-chapter-card.vol-accent-vol2 { border-left-color: #9e4727; }
 .sources-chapter-card.vol-accent-vol3 { border-left-color: #1b6570; }
 .sources-chapter-card.vol-accent-vol4 { border-left-color: #6b4a91; }
+.sources-chapter-card.vol-accent-vol5 { border-left-color: #1a4d7a; }
 
 .src-ch-head {
   display: flex;

@@ -1036,6 +1036,85 @@
           "venue": "Princeton University Press（2019 完整考证 1919 日全食远征与数据分析全史）"
         }
       ]
+    },
+    "17": {
+      "evidence": [
+        {
+          "metric": "1900 年柏林 PTR 远红外黑体实测（波长延至 51.2 μm）",
+          "detail": "海因里希·鲁本斯与费迪南德·库尔鲍姆在柏林帝国物理技术研究所利用岩盐与萤石剩余射线法，在 24–51.2 μm 远红外区测得黑体辐射强度随绝对温度 T 呈线性增长，直接推翻了维恩分布律在长波段的指数预言，催生了 1900 年 10 月 7 日晚的普朗克公式。"
+        },
+        {
+          "metric": "1916 年密立根超真空钠/钾/锂光电实验：测得 h = 6.57 × 10⁻³⁴ J·s（误差约 0.5%）",
+          "detail": "罗伯特·密立根耗时十年在超高真空管内用内置刀片切削洁净碱金属表面，测量遏止电压与入射光频率关系，在六个不同汞灯谱线上得到极严格的直线斜率，直接测出普朗克常数 h 并无可辩驳地证实了爱因斯坦 1905 年光电效应方程 E_k = hν − W_0。"
+        },
+        {
+          "metric": "1923 年康普顿 X 射线石墨散射：波长偏移 Δλ = (h / m_e c)(1 − cos θ)",
+          "detail": "阿瑟·康普顿用钼 Kα 射线（λ ≈ 0.0709 nm）轰击石墨靶，在 90° 散射角处测得次级波长比入射波长精确增加约 0.00243 nm（康普顿波长 h/m_e c），以能量与动量双守恒铁证了单个光子携带粒子动量 p = h/λ。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "史学辨正",
+          "title": "普朗克 1900 年并非被“紫外灾难”逼出来的，该词 1911 年才被发明",
+          "text": "多数教科书习惯把量子论诞生写成“经典物理出现紫外灾难 → 普朗克提出量子救场”。但科学史档案考证（Martin Klein, 1962; Thomas Kuhn, 1978）表明：“紫外灾难”（Ultraviolettkatastrophe）这一生动术语直到 1911 年才由保罗·埃伦费斯特首次提出；瑞利 1900 年 6 月的短文当时几乎无人关注，真正直接触发普朗克 1900 年 10 月改写公式的，是 PTR 实验室在长波远红外区测出维恩公式系统偏低的一手实验数据。"
+        },
+        {
+          "tag": "史料考辨",
+          "title": "库恩之争：1900 年的普朗克是否真把能量当成了彻底离散的“量子”？",
+          "text": "著名科学史家托马斯·库恩在 1978 年专著《黑体理论与量子不连续性》中提出极具震撼力的考证：普朗克在 1900 年 12 月与 1901 年初的原始论文里，主要将 ε = hν 视作借用玻尔兹曼组合法分割能量总池的统计计数单位，甚至在 1906 年《热辐射讲义》中仍未明确断定单个振子能量不能连续变化；真正率先洞悉“光与振子能量本质不连续”并引发量子革命自觉的，是 1905—1906 年的爱因斯坦与埃伦费斯特。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1900",
+          "author": "Max Planck（马克斯·普朗克）",
+          "title": "Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum",
+          "zhTitle": "《论正常光谱能量分布定律的理论》",
+          "venue": "Verhandlungen der Deutschen Physikalischen Gesellschaft, Band 2, Nr. 17 (14 Dec. 1900), pp. 237–245"
+        },
+        {
+          "year": "1901",
+          "author": "Max Planck（马克斯·普朗克）",
+          "title": "Ueber das Gesetz der Energieverteilung im Normalspectrum",
+          "zhTitle": "《论正常光谱中的能量分布定律》",
+          "venue": "Annalen der Physik, 4. Folge, Band 4 (309), Nr. 3 (1901), pp. 553–563"
+        },
+        {
+          "year": "1905",
+          "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
+          "title": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt",
+          "zhTitle": "《关于光的产生和转化的一个试探性观点》",
+          "venue": "Annalen der Physik, 4. Folge, Band 17 (322) (1905), pp. 132–148"
+        },
+        {
+          "year": "1916",
+          "author": "Robert Andrews Millikan（罗伯特·密立根）",
+          "title": "A Direct Photoelectric Determination of Planck's 'h'",
+          "zhTitle": "《普朗克常数 h 的直接光电测定》",
+          "venue": "Physical Review, Series II, Vol. 7 (1916), pp. 355–388"
+        },
+        {
+          "year": "1923",
+          "author": "Arthur Holly Compton（阿瑟·康普顿）",
+          "title": "A Quantum Theory of the Scattering of X-Rays by Light Elements",
+          "zhTitle": "《轻元素散射 X 射线的量子理论》",
+          "venue": "Physical Review, Series II, Vol. 21 (1923), pp. 483–502"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "1978",
+          "author": "Thomas S. Kuhn（托马斯·库恩）",
+          "title": "Black-Body Theory and the Quantum Discontinuity, 1894–1912 / 《黑体理论与量子不连续性》",
+          "venue": "Oxford University Press（量子发端史最具影响力的档案研究专著）"
+        },
+        {
+          "year": "1982",
+          "author": "Jagdish Mehra & Helmut Rechenberg",
+          "title": "The Historical Development of Quantum Theory, Vol. 1: The Quantum Theory of Planck, Einstein, Bohr and Sommerfeld",
+          "venue": "Springer-Verlag"
+        }
+      ]
     }
   }
 }

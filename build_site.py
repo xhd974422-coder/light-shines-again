@@ -112,7 +112,7 @@ VOLUMES_META = [
         "subtitle": "量子力学的诞生与百年论战",
         "era": "20世纪前半叶",
         "chapters": [
-            {"id": "17", "file": None, "label": "第17回", "title": "绝望中的孤注一掷——普朗克劈开能量子", "era": "待更"},
+            {"id": "17", "file": "17-第五卷-第17回-绝望中的孤注一掷.md", "label": "第17回", "title": "绝望中的孤注一掷——普朗克劈开能量子", "hook": "一场周日下午茶与一只烧红的铁炉子，逼出最守旧绅士的“绝望之举”，从此能量不再连续", "era": "1900 — 1923"},
             {"id": "18", "file": None, "label": "第18回", "title": "原子内部的太阳系与“拼凑奇迹”", "era": "待更"},
             {"id": "19", "file": None, "label": "第19回", "title": "1925—1927群星闪耀时", "era": "待更"},
             {"id": "20", "file": None, "label": "第20回", "title": "上帝掷骰子吗？——世纪大辩论", "era": "待更"},
@@ -150,7 +150,7 @@ def classify_image(src: str, caption: str) -> str:
         return "portrait"
     if any(k in text for k in ["telescope", "quadrant", "steam-engine", "apparatus", "lens", "voltaic-pile", "leyden-jar", "iron-ring", "faraday-disk", "望远镜", "象限仪", "蒸汽机", "实验装置", "透镜", "电堆", "莱顿瓶", "铁环", "发电机", "实物"]):
         return "instrument"
-    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片"]):
+    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "ptr-berlin", "blackbody", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片", "老照片", "对比图"]):
         return "manuscript"
     return "portrait"
 

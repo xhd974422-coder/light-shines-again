@@ -314,6 +314,7 @@
       "1905-electrodynamics",
       "1905-emc2",
       "1916-gr-titlepage",
+      "blackbody-ultraviolet",
     ].some((k) => s.includes(k));
   }
 
@@ -330,6 +331,8 @@
       "platonic-solids",
       "cannonball",
       "olympia-academy",
+      "ptr-berlin",
+      "blackbody-ultraviolet",
     ].some((k) => s.includes(k));
   }
 
@@ -387,6 +390,33 @@
         <circle cx="352" cy="18" r="2.3" fill="currentColor" stroke="none" />
         <circle cx="242" cy="14" r="1.6" fill="currentColor" stroke="none" opacity="0.7" />
         <circle cx="438" cy="38" r="1.6" fill="currentColor" stroke="none" opacity="0.7" />
+      </svg>`,
+      vol5: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.95">
+        <!-- Vol. 5 Quantum Crest: Discrete Energy Steps, Bohr Quantized Orbits & Emitted Photon Wavepacket -->
+        <!-- Left quantized energy ladder -->
+        <line x1="20" y1="12" x2="112" y2="12" opacity="0.36" />
+        <line x1="70" y1="22" x2="178" y2="22" opacity="0.48" />
+        <line x1="124" y1="34" x2="256" y2="34" opacity="0.62" />
+        <line x1="184" y1="44" x2="294" y2="44" stroke-dasharray="2 4" opacity="0.40" />
+        <!-- Quantum jump drop indicator -->
+        <line x1="152" y1="22" x2="152" y2="33" stroke-width="1.2" opacity="0.85" />
+        <circle cx="152" cy="22" r="2" fill="currentColor" stroke="none" />
+        <!-- Central quantized atom & discrete shells -->
+        <circle cx="340" cy="26" r="22" stroke-dasharray="3 4" opacity="0.46" />
+        <circle cx="340" cy="26" r="14" opacity="0.72" />
+        <circle cx="340" cy="26" r="6.5" opacity="0.42" />
+        <circle cx="340" cy="26" r="2.8" fill="currentColor" stroke="none" />
+        <circle cx="354" cy="26" r="2.1" fill="currentColor" stroke="none" />
+        <circle cx="324" cy="12" r="1.8" fill="currentColor" stroke="none" opacity="0.8" />
+        <!-- Right emitted discrete photon wavepacket (hν) & spectral ticks -->
+        <path d="M 382 26 Q 394 14, 406 26 T 430 26 T 454 26 T 478 26 T 502 26" stroke-width="1.15" opacity="0.82" />
+        <polyline points="496 22 504 26 496 30" stroke-width="1.1" opacity="0.82" />
+        <!-- Discrete spectral lines on far right -->
+        <line x1="548" y1="10" x2="548" y2="42" stroke-width="1.4" opacity="0.65" />
+        <line x1="576" y1="13" x2="576" y2="39" stroke-width="1.1" opacity="0.52" />
+        <line x1="598" y1="16" x2="598" y2="36" stroke-width="0.95" opacity="0.42" />
+        <line x1="614" y1="18" x2="614" y2="34" stroke-width="0.8" opacity="0.34" />
+        <line x1="626" y1="20" x2="626" y2="32" stroke-width="0.7" opacity="0.28" />
       </svg>`,
     };
     crestEl.innerHTML = CRESTS[volumeId] || CRESTS.prologue;
@@ -551,7 +581,8 @@
       { year: "1887—1904", name: "以太失踪案", sub: "迈克耳孙 · 洛伦兹", chapterId: "14", milestone: false },
       { year: "1905—1908", name: "奇迹年与四维时空", sub: "爱因斯坦 · 闵可夫斯基", chapterId: "15", milestone: true },
       { year: "1915—1919", name: "弯曲时空与日全食", sub: "爱因斯坦 · 爱丁顿", chapterId: "16", milestone: true },
-      { year: "1900—1927", name: "量子狂飙", sub: "第五卷待启", chapterId: null, milestone: false },
+      { year: "1900—1905", name: "量子黎明与光子", sub: "普朗克 · 爱因斯坦", chapterId: "17", milestone: true },
+      { year: "1913—1927", name: "原子与量子论战", sub: "第五卷连载中", chapterId: null, milestone: false },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {
