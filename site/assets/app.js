@@ -95,10 +95,21 @@
   const lightbox = document.getElementById("lightbox");
   const lbStage = document.getElementById("lb-stage");
   const lbImg = document.getElementById("lb-img");
+  const lbDepthCanvas = document.getElementById("lb-depth-canvas");
+  const lb3dToggleBtn = document.getElementById("lb-3d-toggle");
+  const lb3dHint = document.getElementById("lb-3d-hint");
   const lbCaption = document.getElementById("lb-caption");
   const lbCounter = document.getElementById("lightbox-counter");
   const lbZoomBtn = document.getElementById("lb-zoom");
   const lbGotoBtn = document.getElementById("lb-goto-chapter");
+
+  const depthStage = window.DepthStage && lbDepthCanvas ? new window.DepthStage(lbDepthCanvas, lbStage) : null;
+  let lb3dActive = false;
+
+  function getDepthSrc(imgSrc) {
+    if (!imgSrc || !DATA || !DATA.depthMap) return null;
+    return DATA.depthMap[imgSrc] || null;
+  }
 
   // Archival Audio Guide Controller
   const audioGuide = document.getElementById("audio-guide");
@@ -612,13 +623,13 @@
       });
     }
 
-    // Build Curated Museum Highlights Showcase (5 iconic pieces)
+    // Build Curated Museum Highlights Showcase (5 iconic 3D-ready pieces)
     const HIGHLIGHT_SRCS = [
       "images/02-tycho-brahe.webp",
       "images/03-galileo-telescope.webp",
       "images/05-newton-portrait.webp",
-      "images/06-newton-fluxions-dots.webp",
-      "images/10-boltzmann-grave.webp",
+      "images/12-leyden-jar.webp",
+      "images/21-solvay-1927.webp",
     ];
     const hlEl = document.getElementById("highlights-strip");
     if (hlEl) {
@@ -630,9 +641,11 @@
         const card = document.createElement("div");
         card.className = "highlight-item";
         const etchingCls = isEtchingPlate(item.src) ? " plate-etching" : "";
+        const has3d = Boolean(getDepthSrc(item.src));
         const shortName = item.caption.split("（")[0].split("：")[0];
         card.innerHTML = `
-          <div class="highlight-frame${etchingCls}">
+          <div class="highlight-frame${etchingCls}${has3d ? " has-3d" : ""}">
+            ${has3d ? '<span class="badge-3d" title="点击进入 AI 深度 3D 立体鉴赏">3D 立体</span>' : ""}
             <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" loading="lazy" />
           </div>
           <div class="highlight-tag">${CATEGORY_NAMES[item.category] || "馆藏"} · ${escapeHtml(item.chapterLabel)}</div>
@@ -712,18 +725,23 @@
       if (isEtchingPlate(src)) cls.push("plate-etching");
       if (isWidePlate(src)) cls.push("plate-wide");
       else cls.push("plate-portrait");
+      const has3d = Boolean(getDepthSrc(src));
+      if (has3d) cls.push("has-3d");
       figure.className = cls.join(" ");
       figure.innerHTML = `
         <img src="${escapeHtml(src)}" alt="${escapeHtml(rawCaption)}" loading="lazy" />
         <figcaption>
           <span>${renderInlineMath(rawCaption)}</span>
-          <span class="fig-zoom-hint" title="点击全屏细赏" aria-label="全屏放大">
-            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px">
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <polyline points="9 21 3 21 3 15"></polyline>
-              <line x1="21" y1="3" x2="14" y2="10"></line>
-              <line x1="3" y1="21" x2="10" y2="14"></line>
-            </svg>
+          <span class="fig-actions">
+            ${has3d ? '<span class="fig-3d-tag" title="点击进入 AI 深度 3D 立体鉴赏">3D 立体</span>' : ""}
+            <span class="fig-zoom-hint" title="点击全屏细赏" aria-label="全屏放大">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </span>
           </span>
         </figcaption>
       `;
@@ -1034,15 +1052,19 @@
     const grid = document.getElementById("gallery-grid");
     const items = currentFilter === "all"
       ? DATA.gallery
-      : DATA.gallery.filter((g) => g.category === currentFilter);
+      : currentFilter === "3d"
+        ? DATA.gallery.filter((g) => Boolean(getDepthSrc(g.src)))
+        : DATA.gallery.filter((g) => g.category === currentFilter);
 
     grid.innerHTML = "";
     items.forEach((item, idx) => {
       const card = document.createElement("article");
       card.className = "gallery-card";
       const etchingCls = isEtchingPlate(item.src) ? " plate-etching" : "";
+      const has3d = Boolean(getDepthSrc(item.src));
       card.innerHTML = `
-        <div class="gallery-thumb${etchingCls}">
+        <div class="gallery-thumb${etchingCls}${has3d ? " has-3d" : ""}">
+          ${has3d ? '<span class="badge-3d" title="点击进入 AI 深度 3D 立体鉴赏">3D 立体</span>' : ""}
           <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" loading="lazy" />
         </div>
         <div class="gallery-card-meta">
@@ -1436,17 +1458,59 @@
     }
   });
 
-  // Lightbox
+  // Lightbox (+ 2.5D AI Depth Relief Stage)
+  function setLightbox3dMode(enable, item) {
+    if (!lb3dToggleBtn || !lbDepthCanvas) return;
+    const depthSrc = item ? getDepthSrc(item.src) : null;
+    if (!depthSrc || !depthStage || !depthStage.ready) {
+      lb3dActive = false;
+      if (depthStage) depthStage.stop();
+      lbDepthCanvas.hidden = true;
+      lbImg.hidden = false;
+      lb3dToggleBtn.hidden = true;
+      if (lb3dHint) lb3dHint.hidden = true;
+      return;
+    }
+
+    lb3dToggleBtn.hidden = false;
+    if (enable) {
+      lb3dActive = true;
+      lbStage.classList.remove("zoomed");
+      lbZoomBtn.textContent = "放大细节";
+      lb3dToggleBtn.classList.add("active");
+      lb3dToggleBtn.textContent = "切换平面原迹";
+      if (lb3dHint) lb3dHint.hidden = false;
+      depthStage.load(item.src, depthSrc).then((ok) => {
+        if (!ok || !lb3dActive || lightbox.hidden) return;
+        lbImg.hidden = true;
+        lbDepthCanvas.hidden = false;
+      });
+    } else {
+      lb3dActive = false;
+      depthStage.stop();
+      lbDepthCanvas.hidden = true;
+      lbImg.hidden = false;
+      lb3dToggleBtn.classList.remove("active");
+      lb3dToggleBtn.textContent = "3D 立体鉴赏";
+      if (lb3dHint) lb3dHint.hidden = true;
+    }
+  }
+
   function openLightbox(items, index) {
     lightboxItems = items;
     lightboxIndex = index;
-    renderLightbox();
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
+    renderLightbox();
   }
 
   function closeLightbox() {
     lightbox.hidden = true;
+    lb3dActive = false;
+    if (depthStage) depthStage.stop();
+    if (lbDepthCanvas) lbDepthCanvas.hidden = true;
+    lbImg.hidden = false;
+    if (lb3dHint) lb3dHint.hidden = true;
     lbStage.classList.remove("zoomed");
     lbZoomBtn.textContent = "放大细节";
     document.body.style.overflow = "";
@@ -1474,13 +1538,26 @@
     } else {
       lbGotoBtn.hidden = true;
     }
+
+    // Automatically enter 3D relief mode when an AI depth map is available
+    const hasDepth = Boolean(getDepthSrc(item.src));
+    setLightbox3dMode(hasDepth, item);
   }
 
   function toggleZoom() {
+    if (lb3dActive) {
+      setLightbox3dMode(false, lightboxItems[lightboxIndex]);
+    }
     const zoomed = lbStage.classList.toggle("zoomed");
     lbZoomBtn.textContent = zoomed ? "还原尺寸" : "放大细节";
   }
 
+  if (lb3dToggleBtn) {
+    lb3dToggleBtn.addEventListener("click", () => {
+      const item = lightboxItems[lightboxIndex];
+      setLightbox3dMode(!lb3dActive, item);
+    });
+  }
   lbZoomBtn.addEventListener("click", toggleZoom);
   lbImg.addEventListener("click", toggleZoom);
   document.getElementById("lb-close").addEventListener("click", closeLightbox);

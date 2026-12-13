@@ -3515,6 +3515,96 @@ a:focus-visible {
   }
 }
 
+/* ==========================================================================
+   2.5D AI DEPTH RELIEF & MUSEUM 3D STAGE
+   ========================================================================== */
+.highlight-frame,
+.gallery-thumb {
+  position: relative;
+}
+
+.badge-3d {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 2px 7px;
+  font-family: var(--font-latin), var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f6e7c1;
+  background: rgba(14, 18, 28, 0.78);
+  border: 1px solid rgba(212, 175, 106, 0.65);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.fig-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fig-3d-tag {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  color: var(--brass);
+  border: 1px solid color-mix(in srgb, var(--brass) 52%, transparent);
+  background-color: color-mix(in srgb, var(--brass) 8%, transparent);
+}
+
+.lb-stage {
+  position: relative;
+}
+
+.lb-depth-canvas {
+  display: block;
+  max-width: min(88vw, 1060px);
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 106, 0.28);
+  cursor: grab;
+}
+
+.lb-depth-canvas:active {
+  cursor: grabbing;
+}
+
+.lb-3d-btn {
+  border-color: rgba(212, 175, 106, 0.55) !important;
+  color: #f2dca8 !important;
+}
+
+.lb-3d-btn.active {
+  background-color: rgba(212, 175, 106, 0.22) !important;
+  border-color: #e4c174 !important;
+  color: #fff6dc !important;
+}
+
+.lb-3d-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: rgba(244, 238, 225, 0.86);
+  background: rgba(12, 14, 20, 0.68);
+  border: 1px solid rgba(212, 175, 106, 0.30);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

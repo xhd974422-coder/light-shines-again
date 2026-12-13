@@ -401,6 +401,7 @@
         </div>
         <div class="gallery-filters" role="tablist" aria-label="藏品分类">
           <button class="filter-btn active" data-filter="all">全部藏品</button>
+          <button class="filter-btn" data-filter="3d">3D 立体特展</button>
           <button class="filter-btn" data-filter="portrait">巨匠肖像</button>
           <button class="filter-btn" data-filter="manuscript">手稿与古籍</button>
           <button class="filter-btn" data-filter="instrument">科学仪器</button>
@@ -465,6 +466,7 @@
     <div class="lightbox-toolbar">
       <div id="lightbox-counter" class="lightbox-counter"></div>
       <div class="lightbox-tools">
+        <button id="lb-3d-toggle" class="lb-btn lb-3d-btn" hidden>3D 立体鉴赏</button>
         <button id="lb-zoom" class="lb-btn">放大细节</button>
         <button id="lb-close" class="lb-btn" aria-label="关闭预览">关闭</button>
       </div>
@@ -474,6 +476,8 @@
     </button>
     <div id="lb-stage" class="lb-stage">
       <img id="lb-img" src="" alt="" />
+      <canvas id="lb-depth-canvas" class="lb-depth-canvas" hidden></canvas>
+      <div id="lb-3d-hint" class="lb-3d-hint" hidden>移动鼠标或轻滑画面，感受 AI 深度立体跃出</div>
     </div>
     <button id="lb-next" class="lb-arrow lb-next" aria-label="下一张">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -484,6 +488,7 @@
     </div>
   </div>
 
+  <script src="assets/depth-stage.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

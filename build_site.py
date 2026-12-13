@@ -21,6 +21,8 @@ DATA_DIR = SITE_DIR / "data"
 CHAPTERS_DIR = DATA_DIR / "chapters"
 SITE_IMG_DIR = SITE_DIR / "images"
 SRC_IMG_DIR = ROOT / "images"
+SITE_DEPTH_DIR = SITE_DIR / "depth"
+SRC_DEPTH_DIR = ROOT / "depth"
 SITE_AUDIO_DIR = SITE_DIR / "audio"
 SRC_AUDIO_DIR = ROOT / "audio"
 AUDIO_MANIFEST_PATH = ROOT / "audio-manifest.json"
@@ -204,6 +206,26 @@ def sync_images_webp() -> dict:
     return src_to_webp
 
 
+def sync_depth_maps() -> dict:
+    """增量同步根目录 depth/*.webp 至 site/depth/，返回 'images/<stem>.webp' -> 'depth/<stem>.webp' 映射。"""
+    SITE_DEPTH_DIR.mkdir(parents=True, exist_ok=True)
+    depth_map = {}
+    valid_outputs = set()
+    if SRC_DEPTH_DIR.exists():
+        for dp in sorted(SRC_DEPTH_DIR.glob("*.webp")):
+            if not dp.is_file():
+                continue
+            out_path = SITE_DEPTH_DIR / dp.name
+            valid_outputs.add(dp.name)
+            depth_map[f"images/{dp.stem}.webp"] = f"depth/{dp.name}"
+            if (not out_path.exists()) or (out_path.stat().st_mtime < dp.stat().st_mtime):
+                shutil.copy2(dp, out_path)
+    for existing in list(SITE_DEPTH_DIR.iterdir()):
+        if existing.is_file() and existing.name not in valid_outputs:
+            existing.unlink()
+    return depth_map
+
+
 def sync_audio_m4a() -> dict:
     """
     增量将 audio/*.mp3 转为 Apple AAC (.m4a, 32kbps stereo + faststart)。
@@ -285,6 +307,7 @@ def build():
     CHAPTERS_DIR.mkdir(parents=True, exist_ok=True)
 
     img_map = sync_images_webp()
+    depth_map = sync_depth_maps()
     audio_map = sync_audio_m4a()
 
     sources_db = {}
@@ -396,14 +419,17 @@ def build():
                     caption, rel_src = m.group(1).strip(), m.group(2).strip()
                     if rel_src not in seen_gallery:
                         seen_gallery.add(rel_src)
-                        gallery.append({
+                        g_item = {
                             "src": rel_src,
                             "caption": caption,
                             "category": classify_image(rel_src, caption),
                             "chapterId": ch["id"],
                             "chapterLabel": f"{vol['num']} · {ch['label']}" if vol["id"] != "prologue" else ch["label"],
                             "chapterTitle": ch["title"],
-                        })
+                        }
+                        if rel_src in depth_map:
+                            g_item["depth"] = depth_map[rel_src]
+                        gallery.append(g_item)
             else:
                 ch_meta["published"] = False
                 ch_meta["wordCount"] = 0
@@ -425,7 +451,9 @@ def build():
             "sourceTotalCount": primary_count + secondary_count,
             "evidenceCount": evidence_count,
             "noteCount": note_count,
+            "depthCount": len(depth_map),
         },
+        "depthMap": depth_map,
         "volumes": volumes_out,
         "gallery": gallery,
     }
