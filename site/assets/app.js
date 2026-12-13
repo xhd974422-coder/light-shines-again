@@ -337,6 +337,7 @@
       "ptr-berlin",
       "blackbody-ultraviolet",
       "rutherford-lab",
+      "solvay-1927",
     ].some((k) => s.includes(k));
   }
 
@@ -588,7 +589,8 @@
       { year: "1900—1905", name: "量子黎明与光子", sub: "普朗克 · 爱因斯坦", chapterId: "17", milestone: true },
       { year: "1911—1914", name: "原子核与玻尔原子", sub: "卢瑟福 · 玻尔", chapterId: "18", milestone: false },
       { year: "1925—1932", name: "量子力学与反物质", sub: "海森堡 · 薛定谔 · 狄拉克", chapterId: "19", milestone: true },
-      { year: "1927—2022", name: "量子大论战与纠缠", sub: "第20回待启", chapterId: null, milestone: false },
+      { year: "1927—2022", name: "量子大论战与纠缠", sub: "爱因斯坦 · 玻尔 · 贝尔", chapterId: "20", milestone: true },
+      { year: "1948—2019", name: "标准模型与大爆炸", sub: "第六卷待启", chapterId: null, milestone: false },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {

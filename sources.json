@@ -1290,6 +1290,92 @@
           "venue": "Faber and Faber（详述狄拉克方程、反物质预言与量子黄金时代群像）"
         }
       ]
+    },
+    "20": {
+      "evidence": [
+        {
+          "metric": "1972 年弗里德曼-克劳泽首台贝尔实验：钙原子级联光子 6 个标准差违背局域隐变量",
+          "detail": "斯图尔特·弗里德曼与约翰·克劳泽利用钙原子级联辐射产生偏振纠缠光子对，在长达 200 小时数据采集中测得关联参数 δ = 0.050 ± 0.008（贝尔经典上限为 ≤ 0），以超过 6σ 置信度首次在实验室击碎局域隐变量预言。"
+        },
+        {
+          "metric": "1982 年阿斯佩高速动态切换实验：10 ns 声光开关堵死局域漏洞（违背 > 40σ）",
+          "detail": "阿兰·阿斯佩团队在 12 米光路（光飞行时间 40 ns）两端配置每 10 ns 切换一次的声光开关，使测量基矢选择严格处于类空间隔内；测得 CHSH 关联度远超经典上限 2、高度吻合量子力学预言（2√2 ≈ 2.828），直接奠基 2022 年诺贝尔物理学奖。"
+        },
+        {
+          "metric": "2015 年无漏洞贝尔检验与 2017 年“墨子号”1200 公里星地纠缠分发",
+          "detail": "代尔夫特、维也纳（蔡林格团队）与 NIST 三个团队于 2015 年同时闭合“局域性”与“探测效率”两大主要漏洞，再次证实贝尔不等式违背；中国“墨子号”量子卫星于 2017 年在 1200 公里星地尺度下以 4σ 以上置信度完成纠缠贝尔检验。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "史料考辨",
+          "title": "“爱因斯坦，别再告诉上帝该怎么做”并非 1927 索尔维会议现场速记",
+          "text": "诸多通俗读物生动渲染玻尔在 1927 年布鲁塞尔会场拍案回敬爱因斯坦“别再告诉上帝该怎么做”。考证历史原始会议纪要可知，该名言并未见于 1927 年官方速记，而是玻尔本人在 1949 年纪念爱因斯坦七十寿辰的长文《就原子物理学中的认识论问题与爱因斯坦的商榷》中，对两人多年私下辩论语境的精炼追述（原话为“我们不能替天意规定它应当如何治理世界”）。"
+        },
+        {
+          "tag": "物理辨正",
+          "title": "量子纠缠的“非局域关联”并不违背狭义相对论光速上限",
+          "text": "实验证实违背贝尔不等式，意味着自然界放弃了爱因斯坦所坚持的“局域实在论”，但绝不意味着人类可以用量子纠缠实现“超光速打电报”。按照量子信息中的“无通讯定理”（No-communication theorem），单独查看遥远一端探测器的测量序列永远呈现完全均匀的随机噪声，必须通过常规光速以内的经典信道比对两端结果，才能显现出超越经典上限的纠缠相关性。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1935",
+          "author": "Albert Einstein, Boris Podolsky & Nathan Rosen（爱因斯坦、波多尔斯基、罗森）",
+          "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?",
+          "zhTitle": "《能认为量子力学对物理实在的描述是完备的吗？》（EPR 论文）",
+          "venue": "Physical Review, Vol. 47, No. 10 (15 May 1935), pp. 777–780"
+        },
+        {
+          "year": "1935",
+          "author": "Niels Bohr（尼尔斯·玻尔）",
+          "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?",
+          "zhTitle": "《能认为量子力学对物理实在的描述是完备的吗？》（玻尔正式回应）",
+          "venue": "Physical Review, Vol. 48, No. 8 (15 Oct. 1935), pp. 696–702"
+        },
+        {
+          "year": "1935",
+          "author": "Erwin Schrödinger（埃尔温·薛定谔）",
+          "title": "Die gegenwärtige Situation in der Quantenmechanik",
+          "zhTitle": "《量子力学的现状》（首创“纠缠”术语并提出“薛定谔的猫”）",
+          "venue": "Naturwissenschaften, Band 23 (1935), pp. 807–812, 823–828, 844–849"
+        },
+        {
+          "year": "1964",
+          "author": "John Stewart Bell（约翰·斯图尔特·贝尔）",
+          "title": "On the Einstein Podolsky Rosen Paradox",
+          "zhTitle": "《论爱因斯坦-波多尔斯基-罗森佯谬》（贝尔不等式）",
+          "venue": "Physics Physique Fizika, Vol. 1, No. 3 (1964), pp. 195–200"
+        },
+        {
+          "year": "1972",
+          "author": "Stuart J. Freedman & John F. Clauser（弗里德曼、克劳泽）",
+          "title": "Experimental Test of Local Hidden-Variable Theories",
+          "zhTitle": "《局域隐变量理论的实验检验》",
+          "venue": "Physical Review Letters, Vol. 28, No. 14 (3 Apr. 1972), pp. 938–941"
+        },
+        {
+          "year": "1982",
+          "author": "Alain Aspect, Jean Dalibard & Gérard Roger（阿斯佩、达利巴尔、罗歇）",
+          "title": "Experimental Test of Bell's Inequalities Using Time-Varying Analyzers",
+          "zhTitle": "《使用高速时变分析器对贝尔不等式的实验检验》",
+          "venue": "Physical Review Letters, Vol. 49, No. 25 (20 Dec. 1982), pp. 1804–1807"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "2008",
+          "author": "Louisa Gilder（路易莎·吉尔德）",
+          "title": "The Age of Entanglement: When Quantum Physics Was Reborn / 《纠缠时代》",
+          "venue": "Alfred A. Knopf（以真实书信与访谈重现从索尔维到贝尔实验的百年纠缠史）"
+        },
+        {
+          "year": "2008",
+          "author": "Manjit Kumar（曼吉特·库马尔）",
+          "title": "Quantum: Einstein, Bohr, and the Great Debate about the Nature of Reality / 《量子：爱因斯坦、玻尔与关于实在本质的伟大争论》",
+          "venue": "Icon Books"
+        }
+      ]
     }
   }
 }
