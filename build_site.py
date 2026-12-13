@@ -102,7 +102,7 @@ VOLUMES_META = [
         "chapters": [
             {"id": "14", "file": "14-第四卷-第14回-最伟大的失败实验.md", "label": "第14回", "title": "最伟大的“失败实验”——以太失踪案", "hook": "泡在水银槽里的数吨砂岩转盘，测出一场震撼物理学的“零结果”", "era": "1887 — 1904"},
             {"id": "15", "file": "15-第四卷-第15回-专利局的奇迹年.md", "label": "第15回", "title": "专利局的奇迹年——时间不再绝对", "hook": "从磁铁与线圈的不对称到伯尔尼钟楼，二十六岁小职员半年劈开四维时空与质能方程", "era": "1905 — 1908"},
-            {"id": "16", "file": None, "label": "第16回", "title": "人生最快乐的思想——把引力变成时空弯曲", "era": "待更"},
+            {"id": "16", "file": "16-第四卷-第16回-人生最快乐的思想.md", "label": "第16回", "title": "人生最快乐的思想——把引力变成时空弯曲", "hook": "从屋顶下坠的粉刷匠到1919年跨越战火的日全食，把万有引力写成弯曲时空的几何交响", "era": "1907 — 1919"},
         ],
     },
     {
@@ -150,7 +150,7 @@ def classify_image(src: str, caption: str) -> str:
         return "portrait"
     if any(k in text for k in ["telescope", "quadrant", "steam-engine", "apparatus", "lens", "voltaic-pile", "leyden-jar", "iron-ring", "faraday-disk", "望远镜", "象限仪", "蒸汽机", "实验装置", "透镜", "电堆", "莱顿瓶", "铁环", "发电机", "实物"]):
         return "instrument"
-    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼"]):
+    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片"]):
         return "manuscript"
     return "portrait"
 

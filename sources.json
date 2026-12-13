@@ -957,6 +957,85 @@
           "venue": "Princeton University Press（《爱因斯坦奇迹年》经典导读本）"
         }
       ]
+    },
+    "16": {
+      "evidence": [
+        {
+          "metric": "水星近日点反常进动：理论预言 43.0″/世纪 vs. 天文实测 43″/世纪",
+          "detail": "勒维耶（1859）与纽康（1882）扣除其他行星摄动后，发现水星椭圆轨道每百年仍有约 43 角秒无法用牛顿力学解释的额外进动。爱因斯坦 1915 年 11 月 18 日以广义相对论近似解在无任何可调参数下直接算出 43″/世纪，成为新引力理论首项铁证。"
+        },
+        {
+          "metric": "1919 年 5 月 29 日日全食星光偏折：索布拉尔 1.98″ ± 0.16″、普林西比 1.61″ ± 0.40″",
+          "detail": "牛顿微粒/等效半值预言星光掠过太阳边缘偏折 0.875″，广义相对论（时间与空间双重弯曲）预言 1.75″。英国皇家学会两支远征队在 1919 年 11 月 6 日正式公布的实测结果均吻合 1.75″；当代射电甚长基线干涉仪（VLBI）已将该偏折系数验证至 0.02% 精度以内。"
+        },
+        {
+          "metric": "2015 年 LIGO 首次直测双黑洞引力波（GW150914）",
+          "detail": "距爱因斯坦发表广义相对论整整一百年后，LIGO 两台相距三千公里的 4 公里激光干涉仪于 2015 年 9 月 14 日探测到 13 亿光年外双黑洞并合产生的时空涟漪，臂长相对形变仅约 10⁻²¹（小于质子直径万分之一），波形与广义相对论数值解严丝合缝。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "史料考辨",
+          "title": "爱因斯坦与大卫·希尔伯特的 1915 年 11 月场方程优先权考证",
+          "text": "由于希尔伯特的论文标注宣读日期为 1915 年 11 月 20 日（比爱因斯坦 11 月 25 日早五天），学界曾长期猜测希尔伯特抢先写出了最终场方程。1997 年科学史家 Leo Corry、Jürgen Renn 与 John Stachel 在《Science》发表档案突破：他们查验了哥廷根大学馆藏的希尔伯特 1915 年 12 月 6 日原版校样（printer's proofs），证实希尔伯特 11 月 20 日原稿中并未给出显式迹项（−½g_μν R），而是在读到爱因斯坦 11 月 25 日发表的论文后才在清样中补齐最终形式。两位大师很快化解误会，各自以物理洞察与变分公理化共同铸就了广义相对论。"
+        },
+        {
+          "tag": "史料考辨",
+          "title": "1919 年爱丁顿“挑选底片”争议与 1979 年格林尼治现代复测平反",
+          "text": "后世曾有科学哲学讨论质疑爱丁顿带有“确认偏误”，因为索布拉尔另一台 13 英寸天体照相仪拍出的底片给出偏低的 0.93″ 结果而被观测队剔除。但 1979 年英国格林尼治皇家天文台（G. M. Harvey 等）用现代精密微密度计重测了 1919 年原版玻璃底片，证实那台望远镜确因热带午后定天镜受热形变导致星像拉长失焦，主持数据分析的皇家天文学家戴森当年剔除该组劣质底片完全合乎严谨实验规范。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1915",
+          "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
+          "title": "Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie",
+          "zhTitle": "《用广义相对论解释水星近日点运动》",
+          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 18 Nov. 1915, pp. 831–839"
+        },
+        {
+          "year": "1915",
+          "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
+          "title": "Die Feldgleichungen der Gravitation",
+          "zhTitle": "《引力场方程》",
+          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 25 Nov. 1915, pp. 844–847"
+        },
+        {
+          "year": "1916",
+          "author": "Karl Schwarzschild（卡尔·史瓦西）",
+          "title": "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie",
+          "zhTitle": "《按爱因斯坦理论求质点的引力场》",
+          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 1916, pp. 189–196"
+        },
+        {
+          "year": "1916",
+          "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
+          "title": "Die Grundlage der allgemeinen Relativitätstheorie",
+          "zhTitle": "《广义相对论的基础》",
+          "venue": "Annalen der Physik, 4. Folge, Band 49, Nr. 7 (1916), pp. 769–822"
+        },
+        {
+          "year": "1920",
+          "author": "F. W. Dyson, A. S. Eddington & C. Davidson（戴森、爱丁顿、戴维森）",
+          "title": "A Determination of the Deflection of Light by the Sun's Gravitational Field, from Observations Made at the Total Eclipse of May 29, 1919",
+          "zhTitle": "《由 1919 年 5 月 29 日日全食观测测定太阳引力场对光线的偏折》",
+          "venue": "Philosophical Transactions of the Royal Society of London, Series A, Vol. 220 (1920), pp. 291–333"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "1997",
+          "author": "Leo Corry, Jürgen Renn & John Stachel",
+          "title": "Belated Decision in the Hilbert-Einstein Priority Dispute",
+          "venue": "Science, Vol. 278, No. 5341 (14 Nov. 1997), pp. 1270–1273（凭哥廷根校样档案厘清希尔伯特-爱因斯坦优先权）"
+        },
+        {
+          "year": "2017",
+          "author": "Daniel Kennefick（丹尼尔·肯尼菲克）",
+          "title": "No Shadow of a Doubt: The 1919 Eclipse That Confirmed Einstein's Theory of Relativity",
+          "venue": "Princeton University Press（2019 完整考证 1919 日全食远征与数据分析全史）"
+        }
+      ]
     }
   }
 }
