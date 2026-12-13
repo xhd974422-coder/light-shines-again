@@ -1,0 +1,1105 @@
+(async () => {
+  let DATA;
+  try {
+    const resp = await fetch("data/catalog.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    DATA = await resp.json();
+  } catch (err) {
+    console.error("Failed to load catalog.json:", err);
+    return;
+  }
+
+  const chapterCache = new Map();
+  let searchIndex = null;
+  let searchIndexPromise = null;
+
+  async function loadChapterMarkdown(chapterId) {
+    if (chapterCache.has(chapterId)) return chapterCache.get(chapterId);
+    const resp = await fetch(`data/chapters/${encodeURIComponent(chapterId)}.json`);
+    if (!resp.ok) throw new Error(`Failed to load chapter ${chapterId}`);
+    const payload = await resp.json();
+    const md = payload.markdown || "";
+    chapterCache.set(chapterId, md);
+    return md;
+  }
+
+  async function ensureSearchIndex() {
+    if (searchIndex) return searchIndex;
+    if (!searchIndexPromise) {
+      searchIndexPromise = fetch("data/search-index.json")
+        .then((r) => (r.ok ? r.json() : []))
+        .then((arr) => {
+          searchIndex = new Map(arr.map((item) => [item.id, item.plain || ""]));
+          return searchIndex;
+        })
+        .catch(() => {
+          searchIndex = new Map();
+          return searchIndex;
+        });
+    }
+    return searchIndexPromise;
+  }
+
+  const ALL_CHAPTERS = [];
+  DATA.volumes.forEach((vol) => {
+    vol.chapters.forEach((ch) => {
+      ALL_CHAPTERS.push({ ...ch, volumeNum: vol.num, volumeTitle: vol.title, volumeId: vol.id });
+    });
+  });
+  const PUBLISHED_CHAPTERS = ALL_CHAPTERS.filter((c) => c.published);
+
+  // State
+  let currentView = "home";
+  let currentChapterId = localStorage.getItem("phys_last_chapter") || (PUBLISHED_CHAPTERS[0] && PUBLISHED_CHAPTERS[0].id) || "00";
+  let currentFilter = "all";
+  let currentFontSize = parseInt(localStorage.getItem("phys_font_size") || "18", 10);
+  let lightboxItems = [];
+  let lightboxIndex = 0;
+
+  // DOM Elements
+  const progressBar = document.getElementById("reading-progress");
+  const navTabs = document.querySelectorAll(".nav-tab");
+  const viewHome = document.getElementById("view-home");
+  const viewReader = document.getElementById("view-reader");
+  const viewGallery = document.getElementById("view-gallery");
+
+  const tocDrawer = document.getElementById("toc-drawer");
+  const tocBackdrop = document.getElementById("toc-backdrop");
+  const tocList = document.getElementById("toc-list");
+
+  const lightbox = document.getElementById("lightbox");
+  const lbStage = document.getElementById("lb-stage");
+  const lbImg = document.getElementById("lb-img");
+  const lbCaption = document.getElementById("lb-caption");
+  const lbCounter = document.getElementById("lightbox-counter");
+  const lbZoomBtn = document.getElementById("lb-zoom");
+  const lbGotoBtn = document.getElementById("lb-goto-chapter");
+
+  // Archival Audio Guide Controller
+  const audioGuide = document.getElementById("audio-guide");
+  const chapterAudio = document.getElementById("chapter-audio");
+  const btnAudioPlay = document.getElementById("btn-audio-play");
+  const audioIconPlay = document.getElementById("audio-icon-play");
+  const audioIconPause = document.getElementById("audio-icon-pause");
+  const audioTitleEl = document.getElementById("audio-title");
+  const audioTimeEl = document.getElementById("audio-time");
+  const audioSeek = document.getElementById("audio-seek");
+  const btnAudioRate = document.getElementById("btn-audio-rate");
+  const AUDIO_RATES = [1.0, 1.25, 1.5, 0.85];
+  let audioRateIdx = 0;
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "--:--";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function syncAudioUI() {
+    if (!chapterAudio) return;
+    const playing = !chapterAudio.paused && !chapterAudio.ended;
+    audioIconPlay.toggleAttribute("hidden", playing);
+    audioIconPause.toggleAttribute("hidden", !playing);
+    btnAudioPlay.setAttribute("aria-label", playing ? "暂停有声演播" : "播放有声演播");
+  }
+
+  function stopChapterAudio() {
+    if (!chapterAudio) return;
+    chapterAudio.pause();
+    syncAudioUI();
+  }
+
+  function setSeekPct(pct) {
+    if (!audioSeek) return;
+    const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+    audioSeek.value = String(clamped);
+    audioSeek.style.setProperty("--seek-pct", `${clamped}%`);
+  }
+
+  function setupChapterAudio(ch) {
+    if (!audioGuide || !chapterAudio) return;
+    chapterAudio.pause();
+    if (ch && ch.audio) {
+      audioGuide.hidden = false;
+      audioTitleEl.textContent = `纪录片广播剧演播 · ${ch.label}全篇`;
+      audioTimeEl.textContent = "00:00 / --:--";
+      setSeekPct(0);
+      chapterAudio.src = ch.audio;
+      chapterAudio.playbackRate = AUDIO_RATES[audioRateIdx];
+      chapterAudio.load();
+    } else {
+      audioGuide.hidden = true;
+      chapterAudio.removeAttribute("src");
+    }
+    syncAudioUI();
+  }
+
+  if (btnAudioPlay && chapterAudio) {
+    let isSeeking = false;
+
+    const commitSeek = () => {
+      if (Number.isFinite(chapterAudio.duration) && chapterAudio.duration > 0) {
+        const target = (parseFloat(audioSeek.value) / 100) * chapterAudio.duration;
+        chapterAudio.currentTime = Math.max(0, Math.min(chapterAudio.duration, target));
+        audioTimeEl.textContent = `${formatTime(chapterAudio.currentTime)} / ${formatTime(chapterAudio.duration)}`;
+      }
+      isSeeking = false;
+    };
+
+    btnAudioPlay.addEventListener("click", () => {
+      if (chapterAudio.paused) {
+        chapterAudio.play().catch(() => {});
+      } else {
+        chapterAudio.pause();
+      }
+    });
+    chapterAudio.addEventListener("play", syncAudioUI);
+    chapterAudio.addEventListener("pause", syncAudioUI);
+    chapterAudio.addEventListener("ended", syncAudioUI);
+    const updateDuration = () => {
+      audioTimeEl.textContent = `${formatTime(chapterAudio.currentTime)} / ${formatTime(chapterAudio.duration)}`;
+    };
+    chapterAudio.addEventListener("loadedmetadata", updateDuration);
+    chapterAudio.addEventListener("durationchange", updateDuration);
+    chapterAudio.addEventListener("timeupdate", () => {
+      if (isSeeking) return;
+      if (Number.isFinite(chapterAudio.duration) && chapterAudio.duration > 0) {
+        setSeekPct((chapterAudio.currentTime / chapterAudio.duration) * 100);
+      }
+      audioTimeEl.textContent = `${formatTime(chapterAudio.currentTime)} / ${formatTime(chapterAudio.duration)}`;
+    });
+
+    audioSeek.addEventListener("pointerdown", () => { isSeeking = true; });
+    audioSeek.addEventListener("mousedown", () => { isSeeking = true; });
+    audioSeek.addEventListener("touchstart", () => { isSeeking = true; }, { passive: true });
+    audioSeek.addEventListener("input", () => {
+      isSeeking = true;
+      const val = parseFloat(audioSeek.value) || 0;
+      audioSeek.style.setProperty("--seek-pct", `${val}%`);
+      if (Number.isFinite(chapterAudio.duration) && chapterAudio.duration > 0) {
+        const preview = (val / 100) * chapterAudio.duration;
+        audioTimeEl.textContent = `${formatTime(preview)} / ${formatTime(chapterAudio.duration)}`;
+      }
+    });
+    audioSeek.addEventListener("change", commitSeek);
+    audioSeek.addEventListener("pointerup", commitSeek);
+
+    btnAudioRate.addEventListener("click", () => {
+      audioRateIdx = (audioRateIdx + 1) % AUDIO_RATES.length;
+      const rate = AUDIO_RATES[audioRateIdx];
+      chapterAudio.playbackRate = rate;
+      btnAudioRate.textContent = `${rate.toFixed(rate === 1 || rate === 1.5 ? 1 : 2)}×`;
+    });
+  }
+
+  // Theme & Font
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("phys_theme", theme);
+    const moon = document.getElementById("theme-icon-moon");
+    const sun = document.getElementById("theme-icon-sun");
+    const label = document.getElementById("theme-label");
+    if (theme === "night") {
+      moon.toggleAttribute("hidden", true);
+      sun.toggleAttribute("hidden", false);
+      label.textContent = "日读";
+    } else {
+      moon.toggleAttribute("hidden", false);
+      sun.toggleAttribute("hidden", true);
+      label.textContent = "夜读";
+    }
+  }
+
+  function applyFontSize(size) {
+    currentFontSize = Math.max(15, Math.min(24, size));
+    document.documentElement.style.setProperty("--reader-font-size", `${currentFontSize}px`);
+    localStorage.setItem("phys_font_size", String(currentFontSize));
+  }
+
+  applyTheme(localStorage.getItem("phys_theme") || "day");
+  applyFontSize(currentFontSize);
+
+  // TOC Drawer
+  function openToc() {
+    tocDrawer.classList.add("open");
+    tocBackdrop.hidden = false;
+  }
+
+  function closeToc() {
+    tocDrawer.classList.remove("open");
+    tocBackdrop.hidden = true;
+  }
+
+  document.getElementById("btn-toc-toggle").addEventListener("click", () => {
+    tocDrawer.classList.contains("open") ? closeToc() : openToc();
+  });
+  document.getElementById("btn-toc-close").addEventListener("click", closeToc);
+  tocBackdrop.addEventListener("click", closeToc);
+
+  // Escape & Math Helpers
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderInlineMath(text) {
+    const safe = escapeHtml(text);
+    return safe.replace(/(?<!\$)\$(?!\$)([^\n$]+?)(?<!\$)\$(?!\$)/g, (_, expr) => {
+      const rawExpr = expr
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"');
+      if (window.katex) {
+        try {
+          return window.katex.renderToString(rawExpr.trim(), { displayMode: false, throwOnError: false });
+        } catch {
+          return `$${expr}$`;
+        }
+      }
+      return `$${expr}$`;
+    });
+  }
+
+  function isEtchingPlate(src) {
+    const s = String(src || "").toLowerCase();
+    return [
+      "manuscript",
+      "platonic-solids",
+      "mars-orbit",
+      "moon-sketches",
+      "cannonball",
+      "principia-title",
+      "fluxions-dots",
+      "principia-geometry",
+      "1684-calculus",
+      "carnot-titlepage",
+      "mayer-portrait",
+      "young-interference",
+      "coulomb-torsion-balance",
+      "faraday-disk",
+      "maxwell-vortices",
+      "fresnel-portrait",
+      "maxwell-portrait",
+      "hertz-apparatus",
+      "poincare-portrait",
+    ].some((k) => s.includes(k));
+  }
+
+  function isWidePlate(src) {
+    const s = String(src || "").toLowerCase();
+    return [
+      "young-interference",
+      "faraday-field-lines",
+      "faraday-lecture",
+      "faraday-disk",
+      "michelson-morley-apparatus",
+      "maxwell-tartan-ribbon",
+      "moon-sketches",
+      "platonic-solids",
+      "cannonball",
+    ].some((k) => s.includes(k));
+  }
+
+  function renderChapterCrest(volumeId) {
+    const crestEl = document.getElementById("chapter-atmo-crest");
+    if (!crestEl) return;
+    const CRESTS = {
+      prologue: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.9">
+        <line x1="20" y1="26" x2="280" y2="26" opacity="0.32" />
+        <line x1="400" y1="26" x2="660" y2="26" opacity="0.32" />
+        <circle cx="340" cy="26" r="18" opacity="0.65" />
+        <circle cx="340" cy="26" r="10" stroke-dasharray="2 3" opacity="0.55" />
+        <circle cx="340" cy="26" r="2.2" fill="currentColor" stroke="none" />
+        <line x1="312" y1="26" x2="368" y2="26" opacity="0.45" />
+        <line x1="340" y1="4" x2="340" y2="48" opacity="0.45" />
+      </svg>`,
+      vol1: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.9">
+        <line x1="16" y1="26" x2="255" y2="26" opacity="0.28" />
+        <line x1="425" y1="26" x2="664" y2="26" opacity="0.28" />
+        <ellipse cx="340" cy="26" rx="76" ry="18" transform="rotate(-8 340 26)" opacity="0.55" />
+        <ellipse cx="340" cy="26" rx="44" ry="18" stroke-dasharray="2 4" opacity="0.45" />
+        <circle cx="340" cy="26" r="4.5" fill="currentColor" stroke="none" />
+        <circle cx="404" cy="18" r="2.5" fill="currentColor" stroke="none" />
+        <circle cx="282" cy="34" r="2" fill="currentColor" stroke="none" opacity="0.7" />
+        <polyline points="110,18 148,26 184,15 222,29" opacity="0.42" />
+        <circle cx="110" cy="18" r="1.6" fill="currentColor" stroke="none" />
+        <circle cx="184" cy="15" r="2" fill="currentColor" stroke="none" />
+        <polyline points="462,28 504,16 544,27 578,19" opacity="0.42" />
+        <circle cx="504" cy="16" r="2" fill="currentColor" stroke="none" />
+      </svg>`,
+      vol2: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.95">
+        <line x1="16" y1="38" x2="664" y2="38" opacity="0.24" />
+        <path d="M 272 38 C 288 14, 314 10, 340 12 C 368 14, 392 24, 408 38" opacity="0.68" />
+        <path d="M 294 38 C 306 20, 326 17, 344 18 C 364 20, 378 28, 390 38" stroke-dasharray="3 3" opacity="0.52" />
+        <path d="M 326 38 Q 332 24, 340 10 Q 348 24, 354 38" opacity="0.82" />
+        <circle cx="340" cy="10" r="2" fill="currentColor" stroke="none" />
+        <circle cx="242" cy="26" r="1.6" fill="currentColor" stroke="none" opacity="0.5" />
+        <circle cx="438" cy="24" r="1.6" fill="currentColor" stroke="none" opacity="0.5" />
+      </svg>`,
+      vol3: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.9">
+        <path d="M 24 26 Q 54 8, 84 26 T 144 26 T 204 26 T 264 26 T 324 26 T 384 26 T 444 26 T 504 26 T 564 26 T 624 26 T 656 26" opacity="0.42" />
+        <path d="M 24 26 Q 54 44, 84 26 T 144 26 T 204 26 T 264 26 T 324 26 T 384 26 T 444 26 T 504 26 T 564 26 T 624 26 T 656 26" stroke-dasharray="3 4" opacity="0.32" />
+        <circle cx="340" cy="26" r="18" opacity="0.55" />
+        <circle cx="340" cy="26" r="11" opacity="0.45" />
+        <circle cx="340" cy="26" r="2.2" fill="currentColor" stroke="none" />
+      </svg>`,
+      vol4: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.95">
+        <!-- Full Uncropped 1919 Solar Eclipse Disk, Corona Ring & Deflected Starlight Geodesics -->
+        <path d="M 16 14 Q 340 2, 664 14" opacity="0.42" />
+        <path d="M 16 38 Q 340 50, 664 38" opacity="0.42" />
+        <line x1="16" y1="26" x2="294" y2="26" stroke-dasharray="2 5" opacity="0.32" />
+        <line x1="386" y1="26" x2="664" y2="26" stroke-dasharray="2 5" opacity="0.32" />
+        <circle cx="340" cy="26" r="21" stroke-dasharray="2 4" opacity="0.5" />
+        <circle cx="340" cy="26" r="14" fill="var(--ink-primary)" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="352" cy="18" r="2.3" fill="currentColor" stroke="none" />
+        <circle cx="242" cy="14" r="1.6" fill="currentColor" stroke="none" opacity="0.7" />
+        <circle cx="438" cy="38" r="1.6" fill="currentColor" stroke="none" opacity="0.7" />
+      </svg>`,
+    };
+    crestEl.innerHTML = CRESTS[volumeId] || CRESTS.prologue;
+  }
+
+  // Init Home & TOC
+  function initStaticViews() {
+    document.getElementById("nav-gallery-count").textContent = DATA.stats.galleryCount;
+    document.getElementById("toc-progress-text").textContent =
+      `已更 ${DATA.stats.publishedChapters} / ${DATA.stats.totalChapters} 回 · 图录 ${DATA.stats.galleryCount} 幅`;
+
+    document.getElementById("hero-meta").innerHTML = `
+      <span><strong>${DATA.stats.publishedChapters}</strong> 回已成稿</span>
+      <span><strong>${DATA.stats.galleryCount}</strong> 幅博物馆真品图录</span>
+      <span><strong>${(DATA.stats.totalWords / 10000).toFixed(1)} 万</strong> 字评书正文</span>
+    `;
+
+    // Single primary hero CTA (resume if reader has visited a later chapter)
+    const primaryBtn = document.getElementById("btn-primary-read");
+    const saved = localStorage.getItem("phys_last_chapter");
+    const savedCh = saved ? PUBLISHED_CHAPTERS.find((c) => c.id === saved) : null;
+    if (savedCh && savedCh.id !== "00") {
+      primaryBtn.textContent = `继续阅读 · ${savedCh.label}`;
+      primaryBtn.onclick = () => openChapter(savedCh.id);
+    } else {
+      primaryBtn.textContent = "翻开序幕";
+      primaryBtn.onclick = () => openChapter("00");
+    }
+
+    // Build TOC
+    tocList.innerHTML = "";
+    DATA.volumes.forEach((vol) => {
+      const volEl = document.createElement("div");
+      volEl.className = "toc-volume";
+      volEl.innerHTML = `
+        <div class="toc-volume-title">
+          <span>${vol.num} · ${vol.title}</span>
+          <span class="toc-volume-era">${vol.era}</span>
+        </div>
+      `;
+      vol.chapters.forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.className = "toc-item";
+        btn.dataset.chapterId = ch.id;
+        btn.disabled = !ch.published;
+        btn.innerHTML = `
+          <span class="toc-item-label">${ch.label}</span>
+          <span>${ch.title}${ch.published ? "" : "（待更）"}</span>
+        `;
+        if (ch.published) {
+          btn.addEventListener("click", () => {
+            openChapter(ch.id);
+            closeToc();
+          });
+        }
+        volEl.appendChild(btn);
+      });
+      tocList.appendChild(volEl);
+    });
+
+    // Build Published Volumes vs Upcoming Index
+    const pubContainer = document.getElementById("published-volumes");
+    const upContainer = document.getElementById("upcoming-list");
+    pubContainer.innerHTML = "";
+    upContainer.innerHTML = "";
+
+    const publishedVols = DATA.volumes.filter((v) => v.chapters.some((c) => c.published));
+    const upcomingVols = DATA.volumes.filter((v) => !v.chapters.some((c) => c.published));
+
+    const nonPrologueCount = publishedVols.filter((v) => v.id !== "prologue").length;
+    publishedVols.forEach((vol, idx) => {
+      const card = document.createElement("article");
+      const isPrologue = vol.id === "prologue";
+      const isOddTrailing = !isPrologue && idx === publishedVols.length - 1 && nonPrologueCount % 2 === 1;
+      card.className = `pub-vol-card vol-theme-${vol.id}${isPrologue || isOddTrailing ? " span-full" : ""}`;
+
+      const itemsHtml = vol.chapters
+        .map((ch) =>
+          ch.published
+            ? `
+          <li>
+            <button class="pub-ch-btn" data-chapter-id="${ch.id}">
+              <span class="pub-ch-left">
+                <span class="pub-ch-label">${ch.label}</span>
+                <span class="pub-ch-main">
+                  <span>${ch.title}</span>
+                  ${ch.hook ? `<span class="pub-ch-hook">${escapeHtml(ch.hook)}</span>` : ""}
+                </span>
+              </span>
+              <span class="pub-ch-time">${ch.audio ? '<span class="audio-badge">有声</span>' : ""}${ch.readMinutes} 分钟</span>
+            </button>
+          </li>`
+            : `
+          <li>
+            <button class="pub-ch-btn upcoming" disabled>
+              <span class="pub-ch-left">
+                <span class="pub-ch-label">${ch.label}</span>
+                <span class="pub-ch-main">
+                  <span>${ch.title}</span>
+                </span>
+              </span>
+              <span class="pub-ch-time">待更</span>
+            </button>
+          </li>`
+        )
+        .join("");
+
+      card.innerHTML = `
+        <div class="pub-vol-banner">
+          <div class="pub-vol-head">
+            <span class="pub-vol-num">${vol.num}</span>
+            <span>${vol.era}</span>
+          </div>
+          <h3 class="pub-vol-title">${vol.title}</h3>
+          <p class="pub-vol-sub">${vol.subtitle}</p>
+        </div>
+        <div class="pub-vol-body">
+          <ul class="pub-ch-list">${itemsHtml}</ul>
+        </div>
+      `;
+
+      card.querySelectorAll(".pub-ch-btn[data-chapter-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openChapter(btn.dataset.chapterId));
+      });
+      pubContainer.appendChild(card);
+    });
+
+    upcomingVols.forEach((vol) => {
+      const row = document.createElement("div");
+      row.className = "upcoming-row";
+      const chNames = vol.chapters.map((c) => `${c.label} ${c.title}`).join(" / ");
+      row.innerHTML = `
+        <span class="upcoming-num">${vol.num}</span>
+        <span class="upcoming-title">${vol.title} · ${vol.subtitle}</span>
+        <span class="upcoming-chapters">${chNames}</span>
+        <span class="upcoming-era">${vol.era}</span>
+      `;
+      upContainer.appendChild(row);
+    });
+
+    // Build 2500-Year Interactive Chronology Ribbon
+    const CHRONOLOGY = [
+      { year: "前6世纪", name: "自然哲学黎明", sub: "泰勒斯 · 阿基米德", chapterId: "00", milestone: false },
+      { year: "1543", name: "日心说问世", sub: "哥白尼 · 第谷", chapterId: "01", milestone: false },
+      { year: "1609", name: "天空与斜面立法", sub: "开普勒 · 伽利略", chapterId: "02", milestone: false },
+      { year: "1687", name: "第一次大统一", sub: "牛顿《原理》", chapterId: "04", milestone: true },
+      { year: "1788", name: "分析力学巅峰", sub: "欧拉 · 拉格朗日", chapterId: "05", milestone: false },
+      { year: "1801—1819", name: "光的波动大胜", sub: "托马斯·杨 · 菲涅耳", chapterId: "10", milestone: false },
+      { year: "1820", name: "电能生磁破冰", sub: "奥斯特 · 安培", chapterId: "11", milestone: false },
+      { year: "1831", name: "电磁感应与“场”", sub: "迈克尔·法拉第", chapterId: "12", milestone: true },
+      { year: "1824—1847", name: "热机与能量守恒", sub: "卡诺 · 迈尔 · 焦耳", chapterId: "07", milestone: true },
+      { year: "1865—1877", name: "熵增与统计概率", sub: "克劳修斯 · 玻尔兹曼", chapterId: "09", milestone: true },
+      { year: "1865—1888", name: "第二次大统一", sub: "麦克斯韦 · 赫兹", chapterId: "13", milestone: true },
+      { year: "1887—1904", name: "以太失踪案", sub: "迈克耳孙 · 洛伦兹", chapterId: "14", milestone: false },
+      { year: "1905—1927", name: "相对论与量子", sub: "后续卷目待启", chapterId: null, milestone: false },
+    ];
+    const chronoEl = document.getElementById("chronology-track");
+    if (chronoEl) {
+      chronoEl.innerHTML = "";
+      CHRONOLOGY.forEach((n) => {
+        const btn = document.createElement("button");
+        btn.className = `chrono-node${n.milestone ? " milestone" : ""}`;
+        btn.disabled = !n.chapterId;
+        btn.innerHTML = `
+          <span class="chrono-dot" aria-hidden="true"></span>
+          <span class="chrono-year">${n.year}</span>
+          <span class="chrono-name">${n.name}</span>
+          <span class="chrono-sub">${n.sub}</span>
+        `;
+        if (n.chapterId) {
+          btn.addEventListener("click", () => openChapter(n.chapterId));
+        }
+        chronoEl.appendChild(btn);
+      });
+    }
+
+    // Build Curated Museum Highlights Showcase (5 iconic pieces)
+    const HIGHLIGHT_SRCS = [
+      "images/02-tycho-brahe.webp",
+      "images/03-galileo-telescope.webp",
+      "images/05-newton-portrait.webp",
+      "images/06-newton-fluxions-dots.webp",
+      "images/10-boltzmann-grave.webp",
+    ];
+    const hlEl = document.getElementById("highlights-strip");
+    if (hlEl) {
+      const picks = HIGHLIGHT_SRCS
+        .map((src) => DATA.gallery.find((g) => g.src === src))
+        .filter(Boolean);
+      hlEl.innerHTML = "";
+      picks.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "highlight-item";
+        const etchingCls = isEtchingPlate(item.src) ? " plate-etching" : "";
+        const shortName = item.caption.split("（")[0].split("：")[0];
+        card.innerHTML = `
+          <div class="highlight-frame${etchingCls}">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+          </div>
+          <div class="highlight-tag">${CATEGORY_NAMES[item.category] || "馆藏"} · ${escapeHtml(item.chapterLabel)}</div>
+          <div class="highlight-name">${escapeHtml(shortName)}</div>
+        `;
+        card.addEventListener("click", () => openLightbox(picks, idx));
+        hlEl.appendChild(card);
+      });
+    }
+    const allGalBtn = document.getElementById("btn-view-all-gallery");
+    if (allGalBtn) {
+      allGalBtn.addEventListener("click", () => switchView("gallery"));
+    }
+  }
+
+  // Markdown + LaTeX Parser
+  function renderMarkdownWithMath(md) {
+    let pre = md.replace(/\*\*([“‘《（【][^*\n]+?[”’》）】])\*\*/g, "<strong>$1</strong>");
+
+    const imageTokens = [];
+    pre = pre.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+      const idx = imageTokens.length;
+      imageTokens.push({ alt: alt.trim(), src: src.trim() });
+      return `@@IMG_TOKEN_${idx}@@`;
+    });
+
+    const mathBlocks = [];
+    pre = pre.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+      const idx = mathBlocks.length;
+      mathBlocks.push({ display: true, expr: expr.trim() });
+      return `@@MATH_BLOCK_${idx}@@`;
+    });
+    pre = pre.replace(/(?<!\$)\$(?!\$)([^\n$]+?)(?<!\$)\$(?!\$)/g, (_, expr) => {
+      const idx = mathBlocks.length;
+      mathBlocks.push({ display: false, expr: expr.trim() });
+      return `@@MATH_INLINE_${idx}@@`;
+    });
+
+    let html = window.marked ? window.marked.parse(pre) : pre;
+
+    html = html.replace(/@@MATH_(BLOCK|INLINE)_(\d+)@@/g, (_, kind, idxStr) => {
+      const item = mathBlocks[Number(idxStr)];
+      if (!item) return "";
+      if (window.katex) {
+        try {
+          return window.katex.renderToString(item.expr, {
+            displayMode: item.display,
+            throwOnError: false,
+          });
+        } catch {
+          return item.display ? `$$${item.expr}$$` : `$${item.expr}$`;
+        }
+      }
+      return item.display ? `$$${item.expr}$$` : `$${item.expr}$`;
+    });
+
+    html = html.replace(/@@IMG_TOKEN_(\d+)@@/g, (_, idxStr) => {
+      const img = imageTokens[Number(idxStr)];
+      if (!img) return "";
+      return `<img src="${escapeHtml(img.src)}" data-raw-caption="${escapeHtml(img.alt)}" alt="${escapeHtml(img.alt)}" />`;
+    });
+
+    return html;
+  }
+
+  function enhanceChapterBody(container, chapter) {
+    const chapterImages = [];
+    container.querySelectorAll("p > img").forEach((img) => {
+      const p = img.parentElement;
+      const rawCaption = img.getAttribute("data-raw-caption") || img.getAttribute("alt") || "";
+      const src = img.getAttribute("src");
+      const figIndex = chapterImages.length;
+      chapterImages.push({ src, caption: rawCaption, chapterId: chapter.id });
+
+      const figure = document.createElement("figure");
+      const cls = ["museum-figure"];
+      if (isEtchingPlate(src)) cls.push("plate-etching");
+      if (isWidePlate(src)) cls.push("plate-wide");
+      else cls.push("plate-portrait");
+      figure.className = cls.join(" ");
+      figure.innerHTML = `
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(rawCaption)}" loading="lazy" />
+        <figcaption>
+          <span>${renderInlineMath(rawCaption)}</span>
+          <span class="fig-zoom-hint" title="点击全屏细赏" aria-label="全屏放大">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </span>
+        </figcaption>
+      `;
+      const figImg = figure.querySelector("img");
+      figImg.addEventListener("load", () => {
+        if (figImg.naturalWidth > 0 && figImg.naturalHeight > 0) {
+          const ratio = figImg.naturalWidth / figImg.naturalHeight;
+          if (ratio > 1.2) {
+            figure.classList.add("plate-wide");
+            figure.classList.remove("plate-portrait");
+          }
+        }
+      });
+      figure.addEventListener("click", () => openLightbox(chapterImages, figIndex));
+      p.replaceWith(figure);
+    });
+
+    const headings = Array.from(container.querySelectorAll("h3"));
+    headings.forEach((h3) => {
+      if (h3.textContent.includes("本回物理家底")) {
+        const box = document.createElement("div");
+        box.className = "takeaways-box";
+        h3.parentNode.insertBefore(box, h3);
+        box.appendChild(h3);
+        let next = box.nextElementSibling;
+        while (next && next.tagName !== "HR" && next.tagName !== "H3") {
+          const toMove = next;
+          next = next.nextElementSibling;
+          box.appendChild(toMove);
+        }
+      }
+    });
+
+    container.querySelectorAll("table").forEach((tbl) => {
+      const headers = Array.from(tbl.querySelectorAll("thead th")).map((th) => th.textContent.trim());
+      tbl.querySelectorAll("tbody tr").forEach((tr) => {
+        Array.from(tr.children).forEach((td, i) => {
+          if (headers[i]) td.setAttribute("data-label", headers[i]);
+        });
+      });
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+
+    // Apply classic fine-press drop cap only when first paragraph starts with a CJK character
+    const firstP = container.querySelector(":scope > p");
+    if (firstP && /^[\u4e00-\u9fff]/.test(firstP.textContent.trim())) {
+      firstP.classList.add("has-dropcap");
+    }
+
+    // Build desktop right-hand section outline
+    const outlineEl = document.getElementById("outline-links");
+    if (outlineEl) {
+      outlineEl.innerHTML = "";
+      const secHeads = Array.from(container.querySelectorAll("h3"));
+      secHeads.forEach((h3, i) => {
+        const anchorId = `sec-${chapter.id}-${i}`;
+        h3.id = anchorId;
+        const btn = document.createElement("button");
+        btn.className = i === 0 ? "outline-link active" : "outline-link";
+        btn.dataset.target = anchorId;
+        btn.textContent = h3.textContent.replace(/^【|】$/g, "");
+        btn.addEventListener("click", () => {
+          const top = h3.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top, behavior: "smooth" });
+        });
+        outlineEl.appendChild(btn);
+      });
+    }
+  }
+
+  async function openChapter(chapterId, updateHash = true) {
+    const idx = PUBLISHED_CHAPTERS.findIndex((c) => c.id === chapterId);
+    const ch = idx >= 0 ? PUBLISHED_CHAPTERS[idx] : PUBLISHED_CHAPTERS[0];
+    if (!ch) return;
+
+    currentChapterId = ch.id;
+    localStorage.setItem("phys_last_chapter", ch.id);
+
+    document.getElementById("chapter-breadcrumb").textContent =
+      ch.volumeId === "prologue" ? `${ch.volumeNum} · ${ch.volumeTitle}` : `${ch.volumeNum} · ${ch.volumeTitle} · ${ch.label}`;
+    document.getElementById("chapter-title").textContent = ch.title;
+    document.getElementById("chapter-meta").innerHTML = `
+      <span>年代：${ch.era}</span>
+      <span>约 ${ch.wordCount.toLocaleString()} 字</span>
+      <span>阅读约 ${ch.readMinutes} 分钟</span>
+    `;
+
+    setupChapterAudio(ch);
+
+    const prevBtn = document.getElementById("btn-prev-chapter");
+    const nextBtn = document.getElementById("btn-next-chapter");
+    if (idx > 0) {
+      const prev = PUBLISHED_CHAPTERS[idx - 1];
+      prevBtn.hidden = false;
+      document.getElementById("prev-chapter-name").textContent = `${prev.label} · ${prev.title}`;
+      prevBtn.onclick = () => openChapter(prev.id);
+    } else {
+      prevBtn.hidden = true;
+    }
+    if (idx < PUBLISHED_CHAPTERS.length - 1) {
+      const next = PUBLISHED_CHAPTERS[idx + 1];
+      nextBtn.hidden = false;
+      document.getElementById("next-chapter-name").textContent = `${next.label} · ${next.title}`;
+      nextBtn.onclick = () => openChapter(next.id);
+    } else {
+      nextBtn.hidden = true;
+    }
+
+    tocList.querySelectorAll(".toc-item").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.chapterId === ch.id);
+    });
+
+    switchView("reader", false);
+    const volId = ch.volumeId || "prologue";
+    document.body.dataset.volume = volId;
+    renderChapterCrest(volId);
+    if (updateHash) {
+      history.replaceState(null, "", `#chapter-${ch.id}`);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    const bodyEl = document.getElementById("chapter-body");
+    if (!chapterCache.has(ch.id)) {
+      bodyEl.innerHTML = `<p style="color:var(--ink-muted);text-align:center;padding:40px 0;">正在展开卷帙…</p>`;
+    }
+    try {
+      const md = await loadChapterMarkdown(ch.id);
+      if (currentChapterId !== ch.id) return;
+      bodyEl.innerHTML = renderMarkdownWithMath(md);
+      enhanceChapterBody(bodyEl, ch);
+    } catch (err) {
+      if (currentChapterId !== ch.id) return;
+      bodyEl.innerHTML = `<p style="color:var(--seal-red);text-align:center;padding:40px 0;">章节加载失败，请刷新重试。</p>`;
+    }
+  }
+
+  // Gallery View
+  const CATEGORY_NAMES = {
+    portrait: "巨匠肖像",
+    manuscript: "手稿与古籍",
+    instrument: "科学仪器",
+  };
+
+  function renderGallery() {
+    const grid = document.getElementById("gallery-grid");
+    const items = currentFilter === "all"
+      ? DATA.gallery
+      : DATA.gallery.filter((g) => g.category === currentFilter);
+
+    grid.innerHTML = "";
+    items.forEach((item, idx) => {
+      const card = document.createElement("article");
+      card.className = "gallery-card";
+      const etchingCls = isEtchingPlate(item.src) ? " plate-etching" : "";
+      card.innerHTML = `
+        <div class="gallery-thumb${etchingCls}">
+          <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+        </div>
+        <div class="gallery-card-meta">
+          <span>${CATEGORY_NAMES[item.category] || "馆藏"}</span>
+          <span>${escapeHtml(item.chapterLabel)}</span>
+        </div>
+        <p class="gallery-card-caption">${renderInlineMath(item.caption)}</p>
+        <button class="gallery-card-link">阅读：${escapeHtml(item.chapterTitle)}</button>
+      `;
+      card.querySelector(".gallery-thumb").addEventListener("click", () => openLightbox(items, idx));
+      card.querySelector(".gallery-card-link").addEventListener("click", () => openChapter(item.chapterId));
+      grid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderGallery();
+    });
+  });
+
+  // View Switching
+  function switchView(view, updateHash = true) {
+    currentView = view;
+    viewHome.hidden = view !== "home";
+    viewReader.hidden = view !== "reader";
+    viewGallery.hidden = view !== "gallery";
+
+    navTabs.forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.view === view);
+    });
+
+    if (view === "gallery") renderGallery();
+    if (view !== "reader") {
+      stopChapterAudio();
+      progressBar.style.transform = "scaleX(0)";
+      delete document.body.dataset.volume;
+    }
+    if (updateHash) history.replaceState(null, "", `#${view}`);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  navTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const v = tab.dataset.view;
+      if (v === "reader") openChapter(currentChapterId);
+      else switchView(v);
+    });
+  });
+
+  document.getElementById("brand-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    switchView("home");
+  });
+  document.getElementById("btn-open-gallery").addEventListener("click", () => switchView("gallery"));
+
+  const heroPlate = document.querySelector(".museum-frame-hero, .hero-plate");
+  if (heroPlate) {
+    heroPlate.addEventListener("click", () => {
+      openLightbox([{
+        src: heroPlate.dataset.lightboxSrc,
+        caption: heroPlate.dataset.lightboxCaption,
+        chapterId: "01",
+      }], 0);
+    });
+  }
+
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night";
+    applyTheme(next);
+  });
+  document.getElementById("btn-font-dec").addEventListener("click", () => applyFontSize(currentFontSize - 1));
+  document.getElementById("btn-font-inc").addEventListener("click", () => applyFontSize(currentFontSize + 1));
+
+  // GPU scaleX Reading Progress + Outline Scroll Spy
+  window.addEventListener("scroll", () => {
+    if (currentView !== "reader") return;
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+
+    const outlineLinks = document.querySelectorAll(".outline-link");
+    if (outlineLinks.length) {
+      let activeId = outlineLinks[0].dataset.target;
+      outlineLinks.forEach((link) => {
+        const el = document.getElementById(link.dataset.target);
+        if (el && el.getBoundingClientRect().top <= 120) {
+          activeId = link.dataset.target;
+        }
+      });
+      outlineLinks.forEach((link) => {
+        link.classList.toggle("active", link.dataset.target === activeId);
+      });
+    }
+  }, { passive: true });
+
+  // Full-Text & Gallery Instant Archive Search
+  const searchModal = document.getElementById("search-modal");
+  const searchInput = document.getElementById("search-input");
+  const searchResults = document.getElementById("search-results");
+
+  function openSearch() {
+    searchModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    searchInput.value = "";
+    renderSearchResults("");
+    ensureSearchIndex().then(() => {
+      if (!searchModal.hidden && searchInput.value.trim()) {
+        renderSearchResults(searchInput.value);
+      }
+    });
+    setTimeout(() => searchInput.focus(), 20);
+  }
+
+  function closeSearch() {
+    searchModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function highlightTerm(text, query) {
+    const safe = escapeHtml(text);
+    const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(escapedQ, "gi"), (m) => `<mark>${m}</mark>`);
+  }
+
+  function renderSearchResults(rawQuery) {
+    const q = rawQuery.trim();
+    if (!q) {
+      searchResults.innerHTML = `
+        <div class="search-empty">
+          试试检索：<strong>牛顿</strong>、<strong>熵</strong>、<strong>八角分</strong>、<strong>望远镜</strong>、<strong>拉格朗日</strong>、<strong>卡诺</strong>
+        </div>
+      `;
+      return;
+    }
+    const lowerQ = q.toLowerCase();
+    const hits = [];
+
+    PUBLISHED_CHAPTERS.forEach((ch) => {
+      const plain = (searchIndex && searchIndex.get(ch.id)) || "";
+      const inTitle = ch.title.toLowerCase().includes(lowerQ) || (ch.hook && ch.hook.toLowerCase().includes(lowerQ));
+      const idx = plain.toLowerCase().indexOf(lowerQ);
+      if (inTitle || idx >= 0) {
+        let snippet = ch.hook || plain.slice(0, 90);
+        if (idx >= 0) {
+          const start = Math.max(0, idx - 32);
+          const end = Math.min(plain.length, idx + q.length + 56);
+          snippet = (start > 0 ? "…" : "") + plain.slice(start, end) + (end < plain.length ? "…" : "");
+        }
+        hits.push({
+          type: "chapter",
+          tag: `${ch.volumeNum} · ${ch.label}`,
+          title: ch.title,
+          snippet,
+          chapterId: ch.id,
+        });
+      }
+    });
+
+    DATA.gallery.forEach((g) => {
+      if (g.caption.toLowerCase().includes(lowerQ)) {
+        hits.push({
+          type: "gallery",
+          tag: `馆藏图录 · ${CATEGORY_NAMES[g.category] || "藏品"}`,
+          title: g.caption.split("（")[0].split("：")[0],
+          snippet: g.caption,
+          item: g,
+        });
+      }
+    });
+
+    if (!hits.length) {
+      searchResults.innerHTML = `<div class="search-empty">未在已成稿的 ${DATA.stats.publishedChapters} 回与 ${DATA.stats.galleryCount} 幅馆藏中找到“${escapeHtml(q)}”</div>`;
+      return;
+    }
+
+    searchResults.innerHTML = "";
+    hits.slice(0, 14).forEach((h) => {
+      const btn = document.createElement("button");
+      btn.className = "search-hit";
+      btn.innerHTML = `
+        <div class="search-hit-head">
+          <span>${highlightTerm(h.title, q)}</span>
+          <span class="search-hit-tag">${escapeHtml(h.tag)}</span>
+        </div>
+        <div class="search-hit-snippet">${highlightTerm(h.snippet, q)}</div>
+      `;
+      btn.addEventListener("click", () => {
+        closeSearch();
+        if (h.type === "chapter") openChapter(h.chapterId);
+        else openLightbox([h.item], 0);
+      });
+      searchResults.appendChild(btn);
+    });
+  }
+
+  document.getElementById("btn-search-open").addEventListener("click", openSearch);
+  document.getElementById("btn-search-close").addEventListener("click", closeSearch);
+  document.getElementById("search-backdrop").addEventListener("click", closeSearch);
+  searchInput.addEventListener("input", (e) => renderSearchResults(e.target.value));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && searchModal.hidden && lightbox.hidden && document.activeElement.tagName !== "INPUT") {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === "Escape" && !searchModal.hidden) {
+      closeSearch();
+    }
+  });
+
+  // Lightbox
+  function openLightbox(items, index) {
+    lightboxItems = items;
+    lightboxIndex = index;
+    renderLightbox();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lbStage.classList.remove("zoomed");
+    lbZoomBtn.textContent = "放大细节";
+    document.body.style.overflow = "";
+  }
+
+  function renderLightbox() {
+    const item = lightboxItems[lightboxIndex];
+    if (!item) return;
+    lbStage.classList.remove("zoomed");
+    lbZoomBtn.textContent = "放大细节";
+    lbImg.src = item.src;
+    lbImg.alt = item.caption || "";
+    lbCaption.innerHTML = renderInlineMath(item.caption || "");
+    lbCounter.textContent = lightboxItems.length > 1 ? `${lightboxIndex + 1} / ${lightboxItems.length}` : "高清藏品";
+
+    document.getElementById("lb-prev").hidden = lightboxItems.length <= 1;
+    document.getElementById("lb-next").hidden = lightboxItems.length <= 1;
+
+    if (item.chapterId && currentView !== "reader") {
+      lbGotoBtn.hidden = false;
+      lbGotoBtn.onclick = () => {
+        closeLightbox();
+        openChapter(item.chapterId);
+      };
+    } else {
+      lbGotoBtn.hidden = true;
+    }
+  }
+
+  function toggleZoom() {
+    const zoomed = lbStage.classList.toggle("zoomed");
+    lbZoomBtn.textContent = zoomed ? "还原尺寸" : "放大细节";
+  }
+
+  lbZoomBtn.addEventListener("click", toggleZoom);
+  lbImg.addEventListener("click", toggleZoom);
+  document.getElementById("lb-close").addEventListener("click", closeLightbox);
+  document.getElementById("lb-prev").addEventListener("click", () => {
+    lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+    renderLightbox();
+  });
+  document.getElementById("lb-next").addEventListener("click", () => {
+    lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+    renderLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft" && lightboxItems.length > 1) {
+      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+      renderLightbox();
+    }
+    if (e.key === "ArrowRight" && lightboxItems.length > 1) {
+      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+      renderLightbox();
+    }
+  });
+
+  // Boot
+  initStaticViews();
+
+  function handleHash() {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash.startsWith("chapter-")) openChapter(hash.replace("chapter-", ""), false);
+    else if (hash === "gallery") switchView("gallery", false);
+    else if (hash === "reader") openChapter(currentChapterId, false);
+    else switchView("home", false);
+  }
+
+  if (document.readyState === "complete") handleHash();
+  else window.addEventListener("load", handleHash);
+})();

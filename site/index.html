@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宇宙的底层代码 · Light Shines Again — DSH 物理学史典藏馆</title>
+  <meta name="description" content="一部讲给大众听的物理学史评书，配以世界各大博物馆公有领域人物肖像、传世手稿与科学仪器本体。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d3554'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23d4af6a' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f4eee1'%3EDSH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Archival Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <!-- Marked -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <!-- Dynamic Volume Atmosphere Backdrop (Starfield for Vol.1, Hearth Embers for Vol.2) -->
+  <div id="volume-backdrop" class="volume-backdrop" aria-hidden="true">
+    <!-- Vol. 1: Starry Night Sky & Celestial Astrolabe -->
+    <div class="atmo-layer atmo-vol1">
+      <div class="stars-sm"></div>
+      <div class="stars-md"></div>
+      <div class="stars-lg"></div>
+      <div class="milky-way"></div>
+      <svg class="celestial-grid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <circle cx="220" cy="180" r="340" fill="none" stroke="rgba(212,175,106,0.14)" stroke-width="0.8" stroke-dasharray="3 6" />
+        <circle cx="1240" cy="700" r="420" fill="none" stroke="rgba(165,196,245,0.14)" stroke-width="0.8" />
+        <circle cx="1240" cy="700" r="280" fill="none" stroke="rgba(212,175,106,0.12)" stroke-width="0.6" stroke-dasharray="2 8" />
+        <ellipse cx="720" cy="450" rx="680" ry="260" transform="rotate(-14 720 450)" fill="none" stroke="rgba(212,175,106,0.10)" stroke-width="0.7" />
+        <!-- Subtle constellation lines (Ursa Major / Cassiopeia homage to Tycho's Supernova) -->
+        <polyline points="110,120 175,148 232,126 286,162 342,134" fill="none" stroke="rgba(235,242,255,0.22)" stroke-width="0.7" />
+        <circle cx="110" cy="120" r="2" fill="#f5e6c4" />
+        <circle cx="175" cy="148" r="1.8" fill="#dbeafe" />
+        <circle cx="232" cy="126" r="2.6" fill="#fde68a" />
+        <circle cx="286" cy="162" r="1.8" fill="#dbeafe" />
+        <circle cx="342" cy="134" r="2" fill="#f5e6c4" />
+        <polyline points="1140,180 1205,155 1260,202 1330,178" fill="none" stroke="rgba(235,242,255,0.18)" stroke-width="0.7" />
+        <circle cx="1140" cy="180" r="1.8" fill="#dbeafe" />
+        <circle cx="1205" cy="155" r="2.2" fill="#fde68a" />
+        <circle cx="1260" cy="202" r="1.8" fill="#dbeafe" />
+        <circle cx="1330" cy="178" r="2" fill="#f5e6c4" />
+      </svg>
+    </div>
+
+    <!-- Vol. 2: Hearth Fire & Rising Foundry Embers -->
+    <div class="atmo-layer atmo-vol2">
+      <div class="hearth-glow-base"></div>
+      <div class="hearth-flame-licks"></div>
+      <div class="embers-layer embers-1"></div>
+      <div class="embers-layer embers-2"></div>
+    </div>
+
+    <!-- Vol. 3: Optical Interference Waves & Electromagnetic Field Lines -->
+    <div class="atmo-layer atmo-vol3">
+      <div class="em-aura"></div>
+      <svg class="wave-field-grid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <!-- Left & right coherent interference wavefront arcs -->
+        <g fill="none" stroke="rgba(94, 234, 212, 0.14)" stroke-width="0.9">
+          <circle cx="90" cy="300" r="110" />
+          <circle cx="90" cy="300" r="180" />
+          <circle cx="90" cy="300" r="250" />
+          <circle cx="90" cy="300" r="320" stroke-dasharray="4 6" />
+          <circle cx="90" cy="580" r="110" />
+          <circle cx="90" cy="580" r="180" />
+          <circle cx="90" cy="580" r="250" />
+          <circle cx="90" cy="580" r="320" stroke-dasharray="4 6" />
+        </g>
+        <!-- Faraday dipole magnetic field loops on right margin -->
+        <g fill="none" stroke="rgba(125, 211, 252, 0.15)" stroke-width="0.9">
+          <ellipse cx="1350" cy="450" rx="140" ry="210" />
+          <ellipse cx="1350" cy="450" rx="220" ry="320" stroke-dasharray="3 7" />
+          <ellipse cx="1350" cy="450" rx="300" ry="420" />
+          <path d="M 1120 140 C 1220 260, 1220 640, 1120 760" />
+          <path d="M 1180 90 C 1280 250, 1280 650, 1180 810" stroke-dasharray="2 6" />
+        </g>
+        <!-- Subtle transverse sine wave ribbon near bottom -->
+        <path d="M 0 790 Q 90 735, 180 790 T 360 790 T 540 790 T 720 790 T 900 790 T 1080 790 T 1260 790 T 1440 790" fill="none" stroke="rgba(56, 189, 248, 0.14)" stroke-width="1" />
+      </svg>
+    </div>
+
+    <!-- Vol. 4: Solar Eclipse Obsidian & Curved Spacetime Geodesics (Balanced Margins, Zero Edge-Chop) -->
+    <div class="atmo-layer atmo-vol4">
+      <div class="eclipse-corona-glow"></div>
+      <svg class="spacetime-grid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <!-- Left margin: Subtle curved spacetime arcs & light-cone -->
+        <g fill="none" stroke="rgba(226, 185, 99, 0.13)" stroke-width="0.8">
+          <path d="M -20 170 Q 130 220, 290 185" />
+          <path d="M -20 320 Q 145 395, 310 335" stroke="rgba(226, 185, 99, 0.18)" />
+          <path d="M -20 480 Q 130 560, 290 495" />
+          <path d="M -20 650 Q 120 715, 270 660" />
+          <path d="M 90 40 Q 135 450, 85 860" stroke="rgba(214, 198, 236, 0.11)" />
+          <path d="M 195 40 Q 225 450, 190 860" stroke="rgba(214, 198, 236, 0.11)" />
+        </g>
+        <!-- Right margin: Curved spacetime metric lattice dipping into a gravity well -->
+        <g fill="none" stroke="rgba(214, 198, 236, 0.13)" stroke-width="0.8">
+          <path d="M 1060 150 Q 1260 180, 1460 140" />
+          <path d="M 1060 250 Q 1260 315, 1460 245" />
+          <path d="M 1060 360 Q 1260 465, 1460 365" />
+          <path d="M 1060 480 Q 1260 610, 1460 490" stroke="rgba(226, 185, 99, 0.20)" />
+          <path d="M 1060 610 Q 1260 725, 1460 615" />
+          <path d="M 1060 735 Q 1260 805, 1460 740" />
+          <path d="M 1140 80 Q 1185 450, 1135 840" />
+          <path d="M 1245 80 Q 1275 470, 1240 840" stroke="rgba(226, 185, 99, 0.16)" />
+          <path d="M 1350 80 Q 1320 470, 1355 840" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- GPU Reading Progress Hairline -->
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Archival Masthead Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button id="btn-toc-toggle" class="tool-btn" aria-label="展开全书目录" title="全书目录">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="15" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <span class="tool-label">卷目</span>
+        </button>
+        <a href="#home" id="brand-link" class="brand">
+          <span class="brand-seal" aria-hidden="true">DSH</span>
+          <span class="brand-name">宇宙的底层代码</span>
+        </a>
+      </div>
+
+      <nav class="topbar-nav" aria-label="主导航">
+        <button class="nav-tab active" data-view="home">特展序厅</button>
+        <button class="nav-tab" data-view="reader">评书正文</button>
+        <button class="nav-tab" data-view="gallery">馆藏图录 <span id="nav-gallery-count" class="nav-count"></span></button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="btn-search-open" class="tool-btn" aria-label="检索全书人物与定律" title="检索全书（快捷键 /）">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="tool-label">检索</span>
+          <kbd class="keycap">/</kbd>
+        </button>
+        <div class="font-group" aria-label="正文字号">
+          <button id="btn-font-dec" class="tool-btn icon-only" aria-label="缩小字号" title="缩小字号">A-</button>
+          <button id="btn-font-inc" class="tool-btn icon-only" aria-label="增大字号" title="增大字号">A+</button>
+        </div>
+        <button id="btn-theme" class="tool-btn" aria-label="切换阅读模式" title="切换羊皮纸 / 观星夜读">
+          <svg id="theme-icon-moon" class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+          <span id="theme-label" class="tool-label">夜读</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar Drawer -->
+  <div id="toc-backdrop" class="toc-backdrop" hidden></div>
+  <aside id="toc-drawer" class="toc-drawer" aria-label="全书卷目">
+    <div class="toc-header">
+      <div>
+        <div class="toc-title">全书卷目</div>
+        <div id="toc-progress-text" class="toc-subtitle"></div>
+      </div>
+      <button id="btn-toc-close" class="tool-btn icon-only" aria-label="关闭目录">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="toc-list" class="toc-list"></div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main id="app-main" class="app-main">
+
+    <!-- VIEW 1: MUSEUM FRONTISPIECE HOME -->
+    <section id="view-home" class="view view-home active">
+
+      <!-- Subtle Astronomical Astrolabe Arc Watermark (Architectural, Quiet) -->
+      <div class="frontispiece">
+        <svg class="astrolabe-bg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <circle cx="460" cy="240" r="280" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 5" />
+          <circle cx="460" cy="240" r="220" stroke="currentColor" stroke-width="0.6" />
+          <circle cx="460" cy="240" r="150" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 6" />
+          <line x1="140" y1="240" x2="600" y2="240" stroke="currentColor" stroke-width="0.5" />
+          <line x1="460" y1="0" x2="460" y2="560" stroke="currentColor" stroke-width="0.5" />
+        </svg>
+
+        <div class="frontispiece-copy">
+          <div class="edition-line">
+            <span class="edition-en">Light Shines Again</span>
+            <span class="edition-sep">/</span>
+            <span>物理学史评书 · 博物馆插图典藏本</span>
+          </div>
+          <h1 class="hero-title">宇宙的底层代码</h1>
+          <p class="hero-lead">
+            戴金属假鼻子憋死在宴会上的观星霸主，度蜜月把新娘晾在马车里拿温度计测瀑布的酿酒商，
+            把一行概率公式刻上墓碑的孤独老教授——这里没有枯燥课本，只有两千五百年来，一群不信邪的人如何一步步揪出宇宙的底牌。
+          </p>
+          <div class="hero-actions">
+            <button id="btn-primary-read" class="btn-primary">翻开序幕</button>
+            <button id="btn-open-gallery" class="btn-secondary">步入馆藏图录</button>
+          </div>
+          <div id="hero-meta" class="hero-meta"></div>
+        </div>
+
+        <figure class="museum-frame-hero" data-lightbox-src="images/01-copernicus-manuscript.webp" data-lightbox-caption="哥白尼《天体运行论》亲笔手稿（波兰克拉科夫雅盖隆大学图书馆藏，约1520—1541年，正中亲笔写着拉丁文 Sol）">
+          <div class="frame-outer">
+            <div class="frame-passepartout">
+              <img src="images/01-copernicus-manuscript.webp" alt="哥白尼《天体运行论》亲笔手稿" loading="eager" />
+            </div>
+          </div>
+          <figcaption class="museum-plaque">
+            <span class="plaque-no">藏品 01 · 约1520—1541</span>
+            <span class="plaque-title">哥白尼《天体运行论》亲笔手稿（雅盖隆大学图书馆藏）</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 2500-Year Interactive Chronology Ribbon -->
+      <section class="chronology-band" aria-label="物理学史二千五百年编年星轨">
+        <div class="band-head">
+          <h2>二千五百年编年星轨</h2>
+          <span class="band-note">点击已点亮的年代坐标，直抵历史现场</span>
+        </div>
+        <div id="chronology-track" class="chronology-track"></div>
+      </section>
+
+      <!-- Published Volumes: Architectural Double-Rule Catalog -->
+      <section class="catalog-section">
+        <div class="band-head">
+          <h2>已成稿卷目</h2>
+          <span class="band-note">第一卷《天地归一》、第二卷《火与秩序》与第三卷《无形之网》现已完结</span>
+        </div>
+        <div id="published-volumes" class="published-volumes"></div>
+      </section>
+
+      <!-- Curated Museum Highlights Strip (Dark Indigo Observatory Gallery Band) -->
+      <section class="highlights-theater" aria-label="镇馆珍品精选展柜">
+        <div class="theater-inner">
+          <div class="band-head theater-head">
+            <div>
+              <h2>镇馆珍品暗室特展</h2>
+              <span class="band-note">原版古籍、馆藏油画与科学仪器实物，点击即可全屏放大细节</span>
+            </div>
+            <button id="btn-view-all-gallery" class="text-link-btn theater-link">查看全部馆藏</button>
+          </div>
+          <div id="highlights-strip" class="highlights-strip"></div>
+        </div>
+      </section>
+
+      <!-- Upcoming Volumes: Compact Archival Index -->
+      <section class="upcoming-section">
+        <div class="band-head">
+          <h2>后续连载编目</h2>
+          <span class="band-note">全书七卷二十五回，持续更新</span>
+        </div>
+        <div id="upcoming-list" class="upcoming-list"></div>
+      </section>
+
+      <!-- DSH Signature Ex-Libris Colophon -->
+      <footer class="dsh-colophon" aria-label="DSH 专属藏书印记">
+        <div class="ex-libris-box">
+          <span class="dsh-seal" aria-hidden="true">DSH</span>
+          <div class="ex-libris-text">
+            <div class="ex-libris-title">Light Shines Again · 光芒再次闪耀</div>
+            <div class="ex-libris-meta">D · S · H 物理学史评书典藏馆 · 致敬两千五百年追问宇宙秩序的人</div>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- VIEW 2: CHAPTER READER (with Desktop Section Outline) -->
+    <section id="view-reader" class="view view-reader" hidden>
+      <div class="reader-layout">
+        <article class="chapter-sheet">
+          <div id="chapter-atmo-crest" class="chapter-atmo-crest" aria-hidden="true"></div>
+          <header class="chapter-header">
+            <div id="chapter-breadcrumb" class="chapter-breadcrumb"></div>
+            <h1 id="chapter-title" class="chapter-title"></h1>
+            <div id="chapter-meta" class="chapter-meta"></div>
+          </header>
+
+          <!-- Museum Archival Audio Guide Bar (shown for narrated chapters) -->
+          <div id="audio-guide" class="audio-guide" hidden>
+            <button id="btn-audio-play" class="audio-play-btn" aria-label="播放有声演播" title="播放 / 暂停">
+              <svg id="audio-icon-play" class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none"></polygon>
+              </svg>
+              <svg id="audio-icon-pause" class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"></rect>
+                <rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"></rect>
+              </svg>
+            </button>
+            <div class="audio-track-area">
+              <div class="audio-head-row">
+                <span id="audio-title" class="audio-title">纪录片有声演播 · 声学导览</span>
+                <span id="audio-time" class="audio-time">00:00 / --:--</span>
+              </div>
+              <input id="audio-seek" class="audio-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="音频进度" />
+            </div>
+            <button id="btn-audio-rate" class="audio-rate-btn" title="切换语速">1.0×</button>
+            <audio id="chapter-audio" preload="metadata"></audio>
+          </div>
+
+          <div id="chapter-body" class="chapter-body"></div>
+
+          <div class="chapter-end-seal" aria-hidden="true">
+            <span class="dsh-seal small">DSH</span>
+            <span class="end-seal-caption">Light Shines Again</span>
+          </div>
+
+          <footer class="chapter-footer">
+            <button id="btn-prev-chapter" class="chapter-nav-btn prev" hidden>
+              <span class="nav-dir">上一回</span>
+              <span id="prev-chapter-name" class="nav-name"></span>
+            </button>
+            <button id="btn-next-chapter" class="chapter-nav-btn next" hidden>
+              <span class="nav-dir">下一回</span>
+              <span id="next-chapter-name" class="nav-name"></span>
+            </button>
+          </footer>
+        </article>
+
+        <aside id="reader-outline" class="reader-outline" aria-label="本回小节导览">
+          <div class="outline-title">本回导览</div>
+          <nav id="outline-links" class="outline-links"></nav>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MUSEUM GALLERY -->
+    <section id="view-gallery" class="view view-gallery" hidden>
+      <div class="gallery-header">
+        <div>
+          <h1>物理学史馆藏图录</h1>
+          <p>收录全书人物真迹肖像、原版古籍手稿与科学仪器本体，点击任意藏品可全屏放大细赏。</p>
+        </div>
+        <div class="gallery-filters" role="tablist" aria-label="藏品分类">
+          <button class="filter-btn active" data-filter="all">全部藏品</button>
+          <button class="filter-btn" data-filter="portrait">巨匠肖像</button>
+          <button class="filter-btn" data-filter="manuscript">手稿与古籍</button>
+          <button class="filter-btn" data-filter="instrument">科学仪器</button>
+        </div>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Full-Text & Law Search Modal -->
+  <div id="search-modal" class="search-modal" hidden role="dialog" aria-modal="true" aria-label="全书档案检索">
+    <div id="search-backdrop" class="search-backdrop"></div>
+    <div class="search-panel">
+      <div class="search-input-row">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" type="search" placeholder="检索物理学家、定律或典故（如：熵、牛顿、八角分、望远镜）" autocomplete="off" />
+        <button id="btn-search-close" class="tool-btn icon-only" aria-label="关闭检索">Esc</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Museum Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="高清藏品预览">
+    <div class="lightbox-toolbar">
+      <div id="lightbox-counter" class="lightbox-counter"></div>
+      <div class="lightbox-tools">
+        <button id="lb-zoom" class="lb-btn">放大细节</button>
+        <button id="lb-close" class="lb-btn" aria-label="关闭预览">关闭</button>
+      </div>
+    </div>
+    <button id="lb-prev" class="lb-arrow lb-prev" aria-label="上一张">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div id="lb-stage" class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <button id="lb-next" class="lb-arrow lb-next" aria-label="下一张">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+    <div class="lightbox-footer">
+      <p id="lb-caption" class="lb-caption"></p>
+      <button id="lb-goto-chapter" class="lb-goto" hidden>前往所在回目</button>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
