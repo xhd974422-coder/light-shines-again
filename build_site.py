@@ -114,7 +114,7 @@ VOLUMES_META = [
         "chapters": [
             {"id": "17", "file": "17-第五卷-第17回-绝望中的孤注一掷.md", "label": "第17回", "title": "绝望中的孤注一掷——普朗克劈开能量子", "hook": "一场周日下午茶与一只烧红的铁炉子，逼出最守旧绅士的“绝望之举”，从此能量不再连续", "era": "1900 — 1923"},
             {"id": "18", "file": "18-第五卷-第18回-原子内部的太阳系.md", "label": "第18回", "title": "原子内部的太阳系与“拼凑奇迹”", "hook": "重型炮弹被薄金箔弹回脸上，卢瑟福轰出原子核，玻尔凭三条蛮横禁令破译氢光谱密码", "era": "1897 — 1914"},
-            {"id": "19", "file": None, "label": "第19回", "title": "1925—1927群星闪耀时", "era": "待更"},
+            {"id": "19", "file": "19-第五卷-第19回-群星闪耀时.md", "label": "第19回", "title": "1925—1927群星闪耀时", "hook": "北海孤岛矩阵、雪山木屋波函数、概率脚注与预言反物质的孤高天才，三年重写微观法则", "era": "1924 — 1932"},
             {"id": "20", "file": None, "label": "第20回", "title": "上帝掷骰子吗？——世纪大辩论", "era": "待更"},
         ],
     },
@@ -150,7 +150,7 @@ def classify_image(src: str, caption: str) -> str:
         return "portrait"
     if any(k in text for k in ["telescope", "quadrant", "steam-engine", "apparatus", "lens", "voltaic-pile", "leyden-jar", "iron-ring", "faraday-disk", "望远镜", "象限仪", "蒸汽机", "实验装置", "透镜", "电堆", "莱顿瓶", "铁环", "发电机", "实物"]):
         return "instrument"
-    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "ptr-berlin", "blackbody", "rutherford-lab", "bohr-atom-model", "franck-hertz-curve", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片", "老照片", "对比图", "示意图", "曲线"]):
+    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "ptr-berlin", "blackbody", "rutherford-lab", "bohr-atom-model", "franck-hertz-curve", "anderson-positron", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片", "老照片", "对比图", "示意图", "曲线"]):
         return "manuscript"
     return "portrait"
 

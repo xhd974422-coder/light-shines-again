@@ -1194,6 +1194,102 @@
           "venue": "Historical Studies in the Physical Sciences, Vol. 1 (1969), pp. 211–290（考证玻尔 1912–1913 思想演进的权威史学名篇）"
         }
       ]
+    },
+    "19": {
+      "evidence": [
+        {
+          "metric": "1927 年戴维孙-革末与 G. P. 汤姆孙电子衍射：54 V 电子束在 50° 现峰值（λ ≈ 0.167 nm）",
+          "detail": "贝尔实验室戴维孙与革末用 54 eV 电子束轰击退火镍单晶，在 50° 散射角测得尖锐布拉格衍射主峰，对应波长 0.165 nm，与德布罗意公式 λ = h/p 算出的 0.167 nm 高度吻合；同年乔治·汤姆孙用高速电子穿透薄金属箔拍得同心衍射环，铁证电子的波动性。"
+        },
+        {
+          "metric": "1932 年 8 月 2 日安德森云室正电子照片：6 mm 铅板上下曲率突变",
+          "detail": "卡尔·安德森在 1.5 特斯拉强磁场云室中央放置 6 mm 铅板，清晰拍到一颗与电子质量相当的宇宙线粒子自下而上穿透铅板、能量从约 63 MeV 降至 23 MeV 后曲率明显变大，按洛伦兹力偏转方向无可辩驳地证实其带正电荷（正电子），验证狄拉克方程预言。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "史料考辨",
+          "title": "玻恩 1926 年论文正稿原写成“波函数本身正比于概率”，校样时紧急加脚注改为 |Ψ|²",
+          "text": "查验 1926 年《物理学杂志》第 37 卷第 866 页原刊可见，马克斯·玻恩在正文里原本误写为波函数振幅 Φ 本身给出跃迁概率；在论文付印前的清样校对阶段，他猛然意识到概率必须非负且与波强对应，匆忙在页底补加一条短短的脚注：“更仔细的思考表明，概率正比于振幅的平方（|Φ|²）。”——物理学史上最著名的一条脚注由此诞生。"
+        },
+        {
+          "tag": "史料考辨",
+          "title": "狄拉克最初曾把负能空穴猜成“质子”，经外尔与奥本海默指正才于 1931 年预言反电子",
+          "text": "1928 年写出狄拉克方程后，狄拉克起初也忌惮凭空引入一种全新未知粒子。1929—1930 年他曾设想“狄拉克海”里的负能空穴就是带正电的质子；但数学家赫尔曼·外尔证明由方程对称性决定的空穴质量必须与电子严格相等，奥本海默也算出若空穴是质子则氢原子会在百亿分之一秒内湮灭。被逼到墙角的狄拉克终于在 1931 年 5 月正式预言了质量同电子、电荷相反的新粒子——“反电子”，短短一年后便被安德森捕获。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1925",
+          "author": "Louis de Broglie（路易·德布罗意）",
+          "title": "Recherches sur la théorie des quanta（1924 年博士论文正式刊本）",
+          "zhTitle": "《量子理论研究》",
+          "venue": "Annales de Physique, 10e série, Vol. 3 (1925), pp. 22–128"
+        },
+        {
+          "year": "1925",
+          "author": "Wolfgang Pauli（沃尔夫冈·泡利）",
+          "title": "Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren",
+          "zhTitle": "《论原子中电子群的闭合与光谱复杂结构的联系》（泡利不相容原理）",
+          "venue": "Zeitschrift für Physik, Band 31 (1925), pp. 765–783"
+        },
+        {
+          "year": "1925",
+          "author": "Werner Heisenberg（维尔纳·海森堡）",
+          "title": "Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen",
+          "zhTitle": "《关于运动学和力学关系的量子理论重新诠释》（矩阵力学奠基）",
+          "venue": "Zeitschrift für Physik, Band 33 (1925), pp. 879–893"
+        },
+        {
+          "year": "1926",
+          "author": "Erwin Schrödinger（埃尔温·薛定谔）",
+          "title": "Quantisierung als Eigenwertproblem (I–IV)",
+          "zhTitle": "《作为本征值问题的量子化》（波动力学四部曲）",
+          "venue": "Annalen der Physik, Band 79 (1926), pp. 361–376, 489–527; Band 80, pp. 437–490"
+        },
+        {
+          "year": "1926",
+          "author": "Max Born（马克斯·玻恩）",
+          "title": "Zur Quantenmechanik der Stoßvorgänge",
+          "zhTitle": "《论碰撞过程的量子力学》（含概率诠释著名脚注）",
+          "venue": "Zeitschrift für Physik, Band 37 (1926), pp. 863–867; 全文 Band 38, pp. 803–827"
+        },
+        {
+          "year": "1927",
+          "author": "Werner Heisenberg（维尔纳·海森堡）",
+          "title": "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik",
+          "zhTitle": "《论量子理论运动学与力学的直观内容》（不确定性原理）",
+          "venue": "Zeitschrift für Physik, Band 43 (1927), pp. 172–198"
+        },
+        {
+          "year": "1928",
+          "author": "Paul A. M. Dirac（保罗·狄拉克）",
+          "title": "The Quantum Theory of the Electron",
+          "zhTitle": "《电子的量子理论》（狄拉克方程）",
+          "venue": "Proceedings of the Royal Society of London, Series A, Vol. 117, No. 778 (1928), pp. 610–624"
+        },
+        {
+          "year": "1933",
+          "author": "Carl D. Anderson（卡尔·安德森）",
+          "title": "The Positive Electron",
+          "zhTitle": "《正电子》",
+          "venue": "Physical Review, Vol. 43, No. 6 (1933), pp. 491–494"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "1966",
+          "author": "Max Jammer（马克斯·雅默）",
+          "title": "The Conceptual Development of Quantum Mechanics / 《量子力学的概念发展》",
+          "venue": "McGraw-Hill（量子力学概念史最具权威性的经典通史）"
+        },
+        {
+          "year": "2009",
+          "author": "Graham Farmelo（格雷厄姆·法梅洛）",
+          "title": "The Strangest Man: The Hidden Life of Paul Dirac / 《最奇怪的人：狄拉克传》",
+          "venue": "Faber and Faber（详述狄拉克方程、反物质预言与量子黄金时代群像）"
+        }
+      ]
     }
   }
 }
