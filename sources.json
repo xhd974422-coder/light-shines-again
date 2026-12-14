@@ -33,28 +33,36 @@
           "author": "Plato（柏拉图）",
           "title": "Theaetetus (174a)",
           "zhTitle": "《泰阿泰德篇》",
-          "venue": "古希腊雅典手稿传本（泰勒斯坠井典故最早书面来源）"
+          "venue": "古希腊雅典手稿传本（泰勒斯坠井典故最早书面来源）",
+          "url": "https://archive.org/details/theaetetus00plat",
+          "linkLabel": "Internet Archive 典藏本"
         },
         {
           "year": "约前 350 年",
           "author": "Aristotle（亚里士多德）",
           "title": "Physica & De Caelo",
           "zhTitle": "《物理学》《论天》",
-          "venue": "商务印书馆汉译世界学术名著丛书（张竹明译，1982）"
+          "venue": "商务印书馆汉译世界学术名著丛书（张竹明译，1982）",
+          "url": "https://archive.org/details/aristotle_physics",
+          "linkLabel": "Internet Archive 典藏本"
         },
         {
           "year": "约前 250 年",
           "author": "Archimedes（阿基米德）",
           "title": "On Floating Bodies (Περὶ ὀχουμένων) & The Method",
           "zhTitle": "《论浮体》《机械定理的方法》",
-          "venue": "T. L. Heath 编注《The Works of Archimedes》，Cambridge University Press, 1897 / 1912"
+          "venue": "T. L. Heath 编注《The Works of Archimedes》，Cambridge University Press, 1897 / 1912",
+          "url": "https://archive.org/details/worksofarchimede029517mbp",
+          "linkLabel": "Internet Archive 原版全集"
         },
         {
           "year": "约前 30—前 15 年",
           "author": "Vitruvius（维特鲁威）",
           "title": "De Architectura, Book IX, Introduction",
           "zhTitle": "《建筑十书》第九卷导言",
-          "venue": "古罗马建筑文献（金冠与“Eureka”故事最早文献出处）"
+          "venue": "古罗马建筑文献（金冠与“Eureka”故事最早文献出处）",
+          "url": "https://archive.org/details/vitruviustenbook00vitruoft",
+          "linkLabel": "Internet Archive 典藏英译本"
         }
       ],
       "secondary": [
@@ -101,21 +109,27 @@
           "author": "Nicolaus Copernicus（尼古拉·哥白尼）",
           "title": "De revolutionibus orbium coelestium",
           "zhTitle": "《天体运行论》",
-          "venue": "Nuremberg: Johannes Petreius, 1543（叶式煇译，北京大学出版社）"
+          "venue": "Nuremberg: Johannes Petreius, 1543（叶式煇译，北京大学出版社）",
+          "url": "https://archive.org/details/nicolaicopernici00cope_1",
+          "linkLabel": "1543 初版原件扫描"
         },
         {
           "year": "1573",
           "author": "Tycho Brahe（第谷·布拉赫）",
           "title": "De nova et nullius aevi memoria prius visa stella",
           "zhTitle": "《论前所未见的新星》",
-          "venue": "Copenhagen: Lorenz Benedicht, 1573"
+          "venue": "Copenhagen: Lorenz Benedicht, 1573",
+          "url": "https://archive.org/details/operumprimitiasd00brahuoft",
+          "linkLabel": "1573 超新星原著影印"
         },
         {
           "year": "1598",
           "author": "Tycho Brahe（第谷·布拉赫）",
           "title": "Astronomiae instauratae mechanica",
           "zhTitle": "《新天文学仪器》",
-          "venue": "Wandesburgi, 1598（详录纹堡墙象限仪等精密天文仪器图纸）"
+          "venue": "Wandesburgi, 1598（详录纹堡墙象限仪等精密天文仪器图纸）",
+          "url": "https://archive.org/details/TychonisBraheAs00BrahA",
+          "linkLabel": "1602 仪器图谱原版扫描"
         }
       ],
       "secondary": [
@@ -157,21 +171,27 @@
           "author": "Johannes Kepler（约翰内斯·开普勒）",
           "title": "Mysterium Cosmographicum",
           "zhTitle": "《宇宙的奥秘》",
-          "venue": "Tübingen: Georg Gruppenbach, 1596"
+          "venue": "Tübingen: Georg Gruppenbach, 1596",
+          "url": "https://archive.org/details/1596-kepler-prodromus-dissertationum-cosmographicarum-continens-mysterium-cosmographicum",
+          "linkLabel": "1596 初版原件扫描"
         },
         {
           "year": "1609",
           "author": "Johannes Kepler（约翰内斯·开普勒）",
           "title": "Astronomia Nova (Chapter 19 & 58)",
           "zhTitle": "《新天文学》",
-          "venue": "Heidelberg: Gotthard Vögelin, 1609（英文全译本：W. H. Donahue, Cambridge University Press, 1992）"
+          "venue": "Heidelberg: Gotthard Vögelin, 1609（英文全译本：W. H. Donahue, Cambridge University Press, 1992）",
+          "url": "https://archive.org/details/Astronomianovaa00Kepl",
+          "linkLabel": "1609 初版原件扫描"
         },
         {
           "year": "1619",
           "author": "Johannes Kepler（约翰内斯·开普勒）",
           "title": "Harmonices Mundi, Liber V",
           "zhTitle": "《世界的和谐》第五卷",
-          "venue": "Linz: Johann Planck, 1619"
+          "venue": "Linz: Johann Planck, 1619",
+          "url": "https://archive.org/details/ioanniskepplerih00kepl",
+          "linkLabel": "1619 初版原件扫描"
         }
       ],
       "secondary": [
@@ -218,21 +238,27 @@
           "author": "Galileo Galilei（伽利略·伽利莱）",
           "title": "Sidereus Nuncius",
           "zhTitle": "《星际信使》",
-          "venue": "Venice: Thomas Baglioni, March 1610"
+          "venue": "Venice: Thomas Baglioni, March 1610",
+          "url": "https://archive.org/details/Sidereusnuncius00Gali",
+          "linkLabel": "1610 威尼斯初版扫描"
         },
         {
           "year": "1632",
           "author": "Galileo Galilei（伽利略·伽利莱）",
           "title": "Dialogo sopra i due massimi sistemi del mondo",
           "zhTitle": "《关于托勒密和哥白尼两大世界体系的对话》",
-          "venue": "Florence: Gio. Batista Landini, 1632（周熙良等译，北京大学出版社）"
+          "venue": "Florence: Gio. Batista Landini, 1632（周熙良等译，北京大学出版社）",
+          "url": "https://archive.org/details/dialogodigalileo00gali",
+          "linkLabel": "1632 佛罗伦萨初版扫描"
         },
         {
           "year": "1638",
           "author": "Galileo Galilei（伽利略·伽利莱）",
           "title": "Discorsi e dimostrazioni matematiche intorno a due nuove scienze",
           "zhTitle": "《关于两门新科学的对话》",
-          "venue": "Leiden: Elzevir, 1638（武际可译，北京大学出版社）"
+          "venue": "Leiden: Elzevir, 1638（武际可译，北京大学出版社）",
+          "url": "https://archive.org/details/dialoguesconcern00galiuoft",
+          "linkLabel": "Internet Archive 全译本"
         }
       ],
       "secondary": [
@@ -279,14 +305,18 @@
           "author": "Isaac Newton（艾萨克·牛顿）",
           "title": "Philosophiæ Naturalis Principia Mathematica",
           "zhTitle": "《自然哲学的数学原理》",
-          "venue": "London: Jussu Societatis Regiae ac Typis Josephi Streater, 1687（王克迪译，北京大学出版社）"
+          "venue": "London: Jussu Societatis Regiae ac Typis Josephi Streater, 1687（王克迪译，北京大学出版社）",
+          "url": "https://archive.org/details/philosophiaenatu00newt_0",
+          "linkLabel": "1687《原理》初版扫描"
         },
         {
           "year": "1752",
           "author": "William Stukeley（威廉·斯图克利）",
           "title": "Memoirs of Sir Isaac Newton's Life",
           "zhTitle": "《艾萨克·牛顿爵士生平回忆录》",
-          "venue": "Royal Society Archive MS/142（苹果故事最早权威口述记录）"
+          "venue": "Royal Society Archive MS/142（苹果故事最早权威口述记录）",
+          "url": "https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00001",
+          "linkLabel": "牛津大学牛顿计划原件"
         }
       ],
       "secondary": [
@@ -328,28 +358,36 @@
           "author": "Gottfried Wilhelm Leibniz（戈特弗里德·威廉·莱布尼茨）",
           "title": "Nova Methodus pro Maximis et Minimis",
           "zhTitle": "《求极大值与极小值的新方法》",
-          "venue": "Acta Eruditorum, October 1684, pp. 467–473（历史上首篇公开发表的微积分论文）"
+          "venue": "Acta Eruditorum, October 1684, pp. 467–473（历史上首篇公开发表的微积分论文）",
+          "url": "https://archive.org/details/s1id13206500",
+          "linkLabel": "1684《学者学报》原刊扫描"
         },
         {
           "year": "1744",
           "author": "Leonhard Euler（莱昂哈德·欧拉）",
           "title": "Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes",
           "zhTitle": "《求具有某种极大或极小性质的曲线的技巧》",
-          "venue": "Lausanne & Geneva: Marc-Michel Bousquet, 1744（变分法奠基专著）"
+          "venue": "Lausanne & Geneva: Marc-Michel Bousquet, 1744（变分法奠基专著）",
+          "url": "https://archive.org/details/methodusinvenie00eule",
+          "linkLabel": "1744 初版原件扫描"
         },
         {
           "year": "1788",
           "author": "Joseph-Louis Lagrange（约瑟夫-路易·拉格朗日）",
           "title": "Mécanique analytique",
           "zhTitle": "《分析力学》",
-          "venue": "Paris: Veuve Desaint, 1788"
+          "venue": "Paris: Veuve Desaint, 1788",
+          "url": "https://archive.org/details/mcaniqueanalyt01lagr",
+          "linkLabel": "《分析力学》原版扫描"
         },
         {
           "year": "1834",
           "author": "William Rowan Hamilton（威廉·罗恩·哈密顿）",
           "title": "On a General Method in Dynamics",
           "zhTitle": "《论动力学中的一种普遍方法》",
-          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 124 (1834), pp. 247–308"
+          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 124 (1834), pp. 247–308",
+          "url": "https://doi.org/10.1098/rstl.1834.0017",
+          "linkLabel": "皇家学会原刊 DOI"
         }
       ],
       "secondary": [
@@ -391,14 +429,18 @@
           "author": "Sadi Carnot（萨迪·卡诺）",
           "title": "Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance",
           "zhTitle": "《关于火的动力以及适于发展这种动力的机器的思考》",
-          "venue": "Paris: Bachelier, 1824（初版仅印行 600 册）"
+          "venue": "Paris: Bachelier, 1824（初版仅印行 600 册）",
+          "url": "https://archive.org/details/bub_gb_QX9iIWF3yOMC",
+          "linkLabel": "1824 巴黎初版扫描"
         },
         {
           "year": "1834",
           "author": "Émile Clapeyron（埃米尔·克拉珀龙）",
           "title": "Mémoire sur la puissance motrice de la chaleur",
           "zhTitle": "《论热的动力》",
-          "venue": "Journal de l'École Polytechnique, Vol. 14 (1834), pp. 153–190（首次用 P-V 指示图将卡诺思想数学化）"
+          "venue": "Journal de l'École Polytechnique, Vol. 14 (1834), pp. 153–190（首次用 P-V 指示图将卡诺思想数学化）",
+          "url": "https://en.wikisource.org/wiki/Scientific_Memoirs/1/Memoir_on_the_Motive_Power_of_Heat",
+          "linkLabel": "Wikisource 1837 译本全文"
         }
       ],
       "secondary": [
@@ -440,21 +482,27 @@
           "author": "Julius Robert Mayer（尤利乌斯·罗伯特·迈尔）",
           "title": "Bemerkungen über die Kräfte der unbelebten Natur",
           "zhTitle": "《论无机界的力》",
-          "venue": "Annalen der Chemie und Pharmacie, Band 42 (1842), pp. 233–240"
+          "venue": "Annalen der Chemie und Pharmacie, Band 42 (1842), pp. 233–240",
+          "url": "https://doi.org/10.1002/jlac.18420420212",
+          "linkLabel": "1842 原刊 DOI"
         },
         {
           "year": "1847",
           "author": "Hermann von Helmholtz（赫尔曼·冯·亥姆霍兹）",
           "title": "Über die Erhaltung der Kraft",
           "zhTitle": "《论力的守恒》",
-          "venue": "Berlin: Georg Reimer, 1847（将能量守恒提升为普遍数学物理原理）"
+          "venue": "Berlin: Georg Reimer, 1847（将能量守恒提升为普遍数学物理原理）",
+          "url": "https://archive.org/details/berdieerhaltun00helmuoft",
+          "linkLabel": "Internet Archive 德文原著"
         },
         {
           "year": "1850",
           "author": "James Prescott Joule（詹姆斯·普雷斯科特·焦耳）",
           "title": "On the Mechanical Equivalent of Heat",
           "zhTitle": "《论热功当量》",
-          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 140 (1850), pp. 61–82"
+          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 140 (1850), pp. 61–82",
+          "url": "https://doi.org/10.1098/rstl.1850.0004",
+          "linkLabel": "皇家学会原刊 DOI"
         }
       ],
       "secondary": [
@@ -496,21 +544,27 @@
           "author": "Rudolf Clausius（鲁道夫·克劳修斯）",
           "title": "Ueber die bewegende Kraft der Wärme",
           "zhTitle": "《论热的动力》",
-          "venue": "Annalen der Physik und Chemie, Band 79 (1850), pp. 368–397, 500–524"
+          "venue": "Annalen der Physik und Chemie, Band 79 (1850), pp. 368–397, 500–524",
+          "url": "https://doi.org/10.1002/andp.18501550403",
+          "linkLabel": "1850 原刊 DOI"
         },
         {
           "year": "1852",
           "author": "William Thomson, Lord Kelvin（威廉·汤姆孙 / 开尔文）",
           "title": "On a Universal Tendency in Nature to the Dissipation of Mechanical Energy",
           "zhTitle": "《论自然界中机械能耗散的普遍趋势》",
-          "venue": "Philosophical Magazine, Series 4, Vol. 4 (1852), pp. 304–306"
+          "venue": "Philosophical Magazine, Series 4, Vol. 4 (1852), pp. 304–306",
+          "url": "https://doi.org/10.1080/14786445208647126",
+          "linkLabel": "1852 原刊 DOI"
         },
         {
           "year": "1865",
           "author": "Rudolf Clausius（鲁道夫·克劳修斯）",
           "title": "Ueber verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie",
           "zhTitle": "《论机械热理论基本方程的几种便于应用的形式》",
-          "venue": "Annalen der Physik und Chemie, Band 125 (1865), pp. 353–400"
+          "venue": "Annalen der Physik und Chemie, Band 125 (1865), pp. 353–400",
+          "url": "https://doi.org/10.1002/andp.18652010702",
+          "linkLabel": "1865 熵定义原刊 DOI"
         }
       ],
       "secondary": [
@@ -552,21 +606,27 @@
           "author": "Ludwig Boltzmann（路德维希·玻尔兹曼）",
           "title": "Weitere Studien über das Wärmegleichgewicht unter Gasmolekülen",
           "zhTitle": "《气体分子热平衡的进一步研究》（含玻尔兹曼方程与 H 定理）",
-          "venue": "Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien, Band 66 (1872), pp. 275–370"
+          "venue": "Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien, Band 66 (1872), pp. 275–370",
+          "url": "https://doi.org/10.1007/978-3-322-84986-1_3",
+          "linkLabel": "Springer 原文 DOI"
         },
         {
           "year": "1877",
           "author": "Ludwig Boltzmann（路德维希·玻尔兹曼）",
           "title": "Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung",
           "zhTitle": "《论热力学第二定律与概率论的关系》",
-          "venue": "Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien, Band 76, Abt. II (1877), pp. 373–435"
+          "venue": "Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien, Band 76, Abt. II (1877), pp. 373–435",
+          "url": "https://archive.org/details/sitzungsberichte76kais",
+          "linkLabel": "1877 维也纳科学院原刊"
         },
         {
           "year": "1909",
           "author": "Jean Perrin（让·佩兰）",
           "title": "Mouvement brownien et réalité moléculaire",
           "zhTitle": "《布朗运动与分子实在》",
-          "venue": "Annales de Chimie et de Physique, 8e série, Vol. 18 (1909), pp. 5–114"
+          "venue": "Annales de Chimie et de Physique, 8e série, Vol. 18 (1909), pp. 5–114",
+          "url": "https://archive.org/details/perrin-jean-les-atomes-ed.-librairie-felix-alcan-paris-1913",
+          "linkLabel": "佩兰 1913 原著扫描"
         }
       ],
       "secondary": [
@@ -608,28 +668,36 @@
           "author": "Christiaan Huygens（克里斯蒂安·惠更斯）",
           "title": "Traité de la Lumière",
           "zhTitle": "《光论》",
-          "venue": "Leiden: Pierre van der Aa, 1690"
+          "venue": "Leiden: Pierre van der Aa, 1690",
+          "url": "https://archive.org/details/treatiseonlight031310mbp",
+          "linkLabel": "Internet Archive 经典译本"
         },
         {
           "year": "1704",
           "author": "Isaac Newton（艾萨克·牛顿）",
           "title": "Opticks: or, A Treatise of the Reflexions, Refractions, Inflexions and Colours of Light",
           "zhTitle": "《光学》",
-          "venue": "London: Samuel Smith & Benjamin Walford, 1704"
+          "venue": "London: Samuel Smith & Benjamin Walford, 1704",
+          "url": "https://archive.org/details/optickstreatise00newta",
+          "linkLabel": "1704《光学》初版扫描"
         },
         {
           "year": "1804",
           "author": "Thomas Young（托马斯·杨）",
           "title": "The Bakerian Lecture: Experiments and Calculations Relative to Physical Optics",
           "zhTitle": "《关于物理光学的实验与计算》",
-          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 94 (1804), pp. 1–16"
+          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 94 (1804), pp. 1–16",
+          "url": "https://doi.org/10.1098/rstl.1804.0001",
+          "linkLabel": "皇家学会原刊 DOI"
         },
         {
           "year": "1826",
           "author": "Augustin-Jean Fresnel（奥古斯丁-让·菲涅耳）",
           "title": "Mémoire sur la diffraction de la lumière（1819 年获奖论文正式刊本）",
           "zhTitle": "《论光的衍射》",
-          "venue": "Mémoires de l'Académie Royale des Sciences de l'Institut de France, Vol. 5 (1826), pp. 339–475"
+          "venue": "Mémoires de l'Académie Royale des Sciences de l'Institut de France, Vol. 5 (1826), pp. 339–475",
+          "url": "https://archive.org/details/oeuvrescomplte02fresuoft",
+          "linkLabel": "菲涅耳全集原版扫描"
         }
       ],
       "secondary": [
@@ -671,28 +739,36 @@
           "author": "Benjamin Franklin（本杰明·富兰克林）",
           "title": "Experiments and Observations on Electricity, Made at Philadelphia in America",
           "zhTitle": "《电学实验与观测》",
-          "venue": "London: E. Cave, 1751（1767 年普里斯特利《The History and Present State of Electricity》补录风筝实验详情）"
+          "venue": "London: E. Cave, 1751（1767 年普里斯特利《The History and Present State of Electricity》补录风筝实验详情）",
+          "url": "https://archive.org/details/experimentsobser00fran",
+          "linkLabel": "1751 伦敦初版扫描"
         },
         {
           "year": "1785",
           "author": "Charles-Augustin de Coulomb（夏尔·库仑）",
           "title": "Premier mémoire sur l'électricité et le magnétisme",
           "zhTitle": "《电学与磁学第一论文》",
-          "venue": "Histoire de l'Académie Royale des Sciences, année 1785 (1788), pp. 569–577"
+          "venue": "Histoire de l'Académie Royale des Sciences, année 1785 (1788), pp. 569–577",
+          "url": "https://archive.org/details/mmoiressurllectr00coul",
+          "linkLabel": "1789 库仑原版文集扫描"
         },
         {
           "year": "1800",
           "author": "Alessandro Volta（亚历山德罗·伏打）",
           "title": "On the Electricity Excited by the Mere Contact of Conducting Substances of Different Kinds",
           "zhTitle": "《论仅凭不同导体接触激发的电》",
-          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 90 (1800), pp. 403–431"
+          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 90 (1800), pp. 403–431",
+          "url": "https://doi.org/10.1098/rstl.1800.0018",
+          "linkLabel": "皇家学会原刊 DOI"
         },
         {
           "year": "1820",
           "author": "Hans Christian Ørsted（汉斯·克里斯蒂安·奥斯特）",
           "title": "Experimenta circa effectum conflictus electrici in acum magneticam",
           "zhTitle": "《关于电冲突对磁针作用的实验》",
-          "venue": "Copenhagen, 21 July 1820（四页拉丁文快报，旋即译载于全欧主要期刊）"
+          "venue": "Copenhagen, 21 July 1820（四页拉丁文快报，旋即译载于全欧主要期刊）",
+          "url": "https://archive.org/details/Experimentacirc00Orst",
+          "linkLabel": "1820 拉丁文快报原件"
         }
       ],
       "secondary": [
@@ -734,21 +810,27 @@
           "author": "Michael Faraday（迈克尔·法拉第）",
           "title": "Experimental Researches in Electricity (First Series)",
           "zhTitle": "《电学实验研究》（第一辑：电磁感应）",
-          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 122 (1832), pp. 125–162"
+          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 122 (1832), pp. 125–162",
+          "url": "https://doi.org/10.1098/rstl.1832.0006",
+          "linkLabel": "皇家学会原刊 DOI"
         },
         {
           "year": "1846",
           "author": "Michael Faraday（迈克尔·法拉第）",
           "title": "Experimental Researches in Electricity (Nineteenth Series: Magnetization of Light)",
           "zhTitle": "《电学实验研究》（第十九辑：光的磁化与磁力线的照明）",
-          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 136 (1846), pp. 1–20"
+          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 136 (1846), pp. 1–20",
+          "url": "https://doi.org/10.1098/rstl.1846.0001",
+          "linkLabel": "皇家学会原刊 DOI"
         },
         {
           "year": "1932–1936",
           "author": "Michael Faraday（Thomas Martin 编）",
           "title": "Faraday's Diary (1820–1862), 7 Vols.",
           "zhTitle": "《法拉第实验室日记》全七卷",
-          "venue": "London: G. Bell & Sons（皇家研究院原始手稿影印整理本）"
+          "venue": "London: G. Bell & Sons（皇家研究院原始手稿影印整理本）",
+          "url": "https://archive.org/details/faradaysdiarybei00fara_1",
+          "linkLabel": "1932 皇家研究院日记原件"
         }
       ],
       "secondary": [
@@ -790,28 +872,36 @@
           "author": "James Clerk Maxwell（詹姆斯·克拉克·麦克斯韦）",
           "title": "On Physical Lines of Force",
           "zhTitle": "《论物理力线》",
-          "venue": "Philosophical Magazine, Series 4, Vols. 21 & 23 (1861–1862)（首次引入位移电流并算出电磁波速）"
+          "venue": "Philosophical Magazine, Series 4, Vols. 21 & 23 (1861–1862)（首次引入位移电流并算出电磁波速）",
+          "url": "https://doi.org/10.1080/14786446108643067",
+          "linkLabel": "1861 原刊 DOI"
         },
         {
           "year": "1865",
           "author": "James Clerk Maxwell（詹姆斯·克拉克·麦克斯韦）",
           "title": "A Dynamical Theory of the Electromagnetic Field",
           "zhTitle": "《电磁场的动力学理论》",
-          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 155 (1865), pp. 459–512"
+          "venue": "Philosophical Transactions of the Royal Society of London, Vol. 155 (1865), pp. 459–512",
+          "url": "https://doi.org/10.1098/rstl.1865.0008",
+          "linkLabel": "皇家学会原刊 DOI"
         },
         {
           "year": "1873",
           "author": "James Clerk Maxwell（詹姆斯·克拉克·麦克斯韦）",
           "title": "A Treatise on Electricity and Magnetism (2 Vols.)",
           "zhTitle": "《电磁通论》",
-          "venue": "Oxford: Clarendon Press, 1873（戈革译，武汉出版社）"
+          "venue": "Oxford: Clarendon Press, 1873（戈革译，武汉出版社）",
+          "url": "https://archive.org/details/electricandmagne01maxwrich",
+          "linkLabel": "1873 牛津初版扫描"
         },
         {
           "year": "1888",
           "author": "Heinrich Hertz（海因里希·赫兹）",
           "title": "Ueber elektrodynamische Wellen im Luftraume und deren Reflexion",
           "zhTitle": "《论空气中的电动力学波及其反射》",
-          "venue": "Annalen der Physik, Band 270 / N.F. 34 (1888), No. 8, pp. 609–623"
+          "venue": "Annalen der Physik, Band 270 / N.F. 34 (1888), No. 8, pp. 609–623",
+          "url": "https://doi.org/10.1002/andp.18882700802",
+          "linkLabel": "1888 原刊 DOI"
         }
       ],
       "secondary": [
@@ -858,21 +948,27 @@
           "author": "Albert A. Michelson & Edward W. Morley（迈克耳孙、莫雷）",
           "title": "On the Relative Motion of the Earth and the Luminiferous Ether",
           "zhTitle": "《论地球与光以太的相对运动》",
-          "venue": "American Journal of Science, 3rd Series, Vol. 34, No. 203 (Nov. 1887), pp. 333–345"
+          "venue": "American Journal of Science, 3rd Series, Vol. 34, No. 203 (Nov. 1887), pp. 333–345",
+          "url": "https://doi.org/10.2475/ajs.s3-34.203.333",
+          "linkLabel": "1887 原刊 DOI"
         },
         {
           "year": "1901",
           "author": "William Thomson, Lord Kelvin（开尔文勋爵）",
           "title": "Nineteenth Century Clouds over the Dynamical Theory of Heat and Light（1900 年 4 月 27 日演讲刊本）",
           "zhTitle": "《十九世纪热和光动力学理论上的乌云》",
-          "venue": "Philosophical Magazine, Series 6, Vol. 2 (July 1901), pp. 1–40"
+          "venue": "Philosophical Magazine, Series 6, Vol. 2 (July 1901), pp. 1–40",
+          "url": "https://doi.org/10.1080/14786440109462664",
+          "linkLabel": "1901 原刊 DOI"
         },
         {
           "year": "1904",
           "author": "Hendrik Antoon Lorentz（亨德里克·洛伦兹）",
           "title": "Electromagnetic phenomena in a system moving with any velocity smaller than that of light",
           "zhTitle": "《在以小于光速的任意速度运动的系统中的电磁现象》",
-          "venue": "Proceedings of the Royal Netherlands Academy of Arts and Sciences (KNAW), Vol. 6 (1904), pp. 809–831"
+          "venue": "Proceedings of the Royal Netherlands Academy of Arts and Sciences (KNAW), Vol. 6 (1904), pp. 809–831",
+          "url": "https://en.wikisource.org/wiki/Electromagnetic_phenomena",
+          "linkLabel": "Wikisource 1904 原文"
         }
       ],
       "secondary": [
@@ -919,28 +1015,36 @@
           "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
           "title": "Zur Elektrodynamik bewegter Körper",
           "zhTitle": "《论动体的电动力学》",
-          "venue": "Annalen der Physik, 4. Folge, Band 17 (1905), pp. 891–921（1905 年 6 月 30 日收稿，9 月 26 日刊出）"
+          "venue": "Annalen der Physik, 4. Folge, Band 17 (1905), pp. 891–921（1905 年 6 月 30 日收稿，9 月 26 日刊出）",
+          "url": "https://doi.org/10.1002/andp.19053221004",
+          "linkLabel": "1905 原刊 DOI"
         },
         {
           "year": "1905",
           "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
           "title": "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?",
           "zhTitle": "《物体的惯性同它所含的能量有关吗？》",
-          "venue": "Annalen der Physik, 4. Folge, Band 18, Nr. 13 (1905), pp. 639–641（1905 年 9 月 27 日收稿，11 月 21 日刊出）"
+          "venue": "Annalen der Physik, 4. Folge, Band 18, Nr. 13 (1905), pp. 639–641（1905 年 9 月 27 日收稿，11 月 21 日刊出）",
+          "url": "https://doi.org/10.1002/andp.19053231314",
+          "linkLabel": "1905 原刊 DOI"
         },
         {
           "year": "1909",
           "author": "Hermann Minkowski（赫尔曼·闵可夫斯基）",
           "title": "Raum und Zeit（1908 年 9 月 21 日科隆演讲刊本）",
           "zhTitle": "《空间与时间》",
-          "venue": "Physikalische Zeitschrift, Band 10 (1909), pp. 104–111"
+          "venue": "Physikalische Zeitschrift, Band 10 (1909), pp. 104–111",
+          "url": "https://de.wikisource.org/wiki/Raum_und_Zeit_(Minkowski)",
+          "linkLabel": "Wikisource 德文全文"
         },
         {
           "year": "1941",
           "author": "Bruno Rossi & David B. Hall（布鲁诺·罗西、戴维·霍尔）",
           "title": "Variation of the Rate of Decay of Mesotrons with Momentum",
           "zhTitle": "《介子（缪子）衰变率随动量的变化》",
-          "venue": "Physical Review, Vol. 59, No. 3 (1941), pp. 223–228"
+          "venue": "Physical Review, Vol. 59, No. 3 (1941), pp. 223–228",
+          "url": "https://doi.org/10.1103/physrev.59.223",
+          "linkLabel": "Physical Review DOI"
         }
       ],
       "secondary": [
@@ -991,35 +1095,45 @@
           "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
           "title": "Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie",
           "zhTitle": "《用广义相对论解释水星近日点运动》",
-          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 18 Nov. 1915, pp. 831–839"
+          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 18 Nov. 1915, pp. 831–839",
+          "url": "https://ui.adsabs.harvard.edu/abs/1915SPAW...47..831E",
+          "linkLabel": "NASA ADS 1915 档案"
         },
         {
           "year": "1915",
           "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
           "title": "Die Feldgleichungen der Gravitation",
           "zhTitle": "《引力场方程》",
-          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 25 Nov. 1915, pp. 844–847"
+          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 25 Nov. 1915, pp. 844–847",
+          "url": "https://de.wikisource.org/wiki/Die_Feldgleichungen_der_Gravitation",
+          "linkLabel": "Wikisource 1915 原文"
         },
         {
           "year": "1916",
           "author": "Karl Schwarzschild（卡尔·史瓦西）",
           "title": "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie",
           "zhTitle": "《按爱因斯坦理论求质点的引力场》",
-          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 1916, pp. 189–196"
+          "venue": "Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 1916, pp. 189–196",
+          "url": "https://arxiv.org/abs/physics/9905030",
+          "linkLabel": "arXiv 经典译本与档案"
         },
         {
           "year": "1916",
           "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
           "title": "Die Grundlage der allgemeinen Relativitätstheorie",
           "zhTitle": "《广义相对论的基础》",
-          "venue": "Annalen der Physik, 4. Folge, Band 49, Nr. 7 (1916), pp. 769–822"
+          "venue": "Annalen der Physik, 4. Folge, Band 49, Nr. 7 (1916), pp. 769–822",
+          "url": "https://doi.org/10.1002/andp.19163540702",
+          "linkLabel": "1916 原刊 DOI"
         },
         {
           "year": "1920",
           "author": "F. W. Dyson, A. S. Eddington & C. Davidson（戴森、爱丁顿、戴维森）",
           "title": "A Determination of the Deflection of Light by the Sun's Gravitational Field, from Observations Made at the Total Eclipse of May 29, 1919",
           "zhTitle": "《由 1919 年 5 月 29 日日全食观测测定太阳引力场对光线的偏折》",
-          "venue": "Philosophical Transactions of the Royal Society of London, Series A, Vol. 220 (1920), pp. 291–333"
+          "venue": "Philosophical Transactions of the Royal Society of London, Series A, Vol. 220 (1920), pp. 291–333",
+          "url": "https://doi.org/10.1098/rsta.1920.0009",
+          "linkLabel": "皇家学会原刊 DOI"
         }
       ],
       "secondary": [
@@ -1070,35 +1184,45 @@
           "author": "Max Planck（马克斯·普朗克）",
           "title": "Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum",
           "zhTitle": "《论正常光谱能量分布定律的理论》",
-          "venue": "Verhandlungen der Deutschen Physikalischen Gesellschaft, Band 2, Nr. 17 (14 Dec. 1900), pp. 237–245"
+          "venue": "Verhandlungen der Deutschen Physikalischen Gesellschaft, Band 2, Nr. 17 (14 Dec. 1900), pp. 237–245",
+          "url": "https://doi.org/10.1002/phbl.19480040404",
+          "linkLabel": "德国物理学会原件影印 DOI"
         },
         {
           "year": "1901",
           "author": "Max Planck（马克斯·普朗克）",
           "title": "Ueber das Gesetz der Energieverteilung im Normalspectrum",
           "zhTitle": "《论正常光谱中的能量分布定律》",
-          "venue": "Annalen der Physik, 4. Folge, Band 4 (309), Nr. 3 (1901), pp. 553–563"
+          "venue": "Annalen der Physik, 4. Folge, Band 4 (309), Nr. 3 (1901), pp. 553–563",
+          "url": "https://doi.org/10.1002/andp.19013090310",
+          "linkLabel": "1901 原刊 DOI"
         },
         {
           "year": "1905",
           "author": "Albert Einstein（阿尔伯特·爱因斯坦）",
           "title": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt",
           "zhTitle": "《关于光的产生和转化的一个试探性观点》",
-          "venue": "Annalen der Physik, 4. Folge, Band 17 (322) (1905), pp. 132–148"
+          "venue": "Annalen der Physik, 4. Folge, Band 17 (322) (1905), pp. 132–148",
+          "url": "https://doi.org/10.1002/andp.19053220607",
+          "linkLabel": "1905 原刊 DOI"
         },
         {
           "year": "1916",
           "author": "Robert Andrews Millikan（罗伯特·密立根）",
           "title": "A Direct Photoelectric Determination of Planck's 'h'",
           "zhTitle": "《普朗克常数 h 的直接光电测定》",
-          "venue": "Physical Review, Series II, Vol. 7 (1916), pp. 355–388"
+          "venue": "Physical Review, Series II, Vol. 7 (1916), pp. 355–388",
+          "url": "https://doi.org/10.1103/physrev.7.355",
+          "linkLabel": "Physical Review DOI"
         },
         {
           "year": "1923",
           "author": "Arthur Holly Compton（阿瑟·康普顿）",
           "title": "A Quantum Theory of the Scattering of X-Rays by Light Elements",
           "zhTitle": "《轻元素散射 X 射线的量子理论》",
-          "venue": "Physical Review, Series II, Vol. 21 (1923), pp. 483–502"
+          "venue": "Physical Review, Series II, Vol. 21 (1923), pp. 483–502",
+          "url": "https://doi.org/10.1103/physrev.21.483",
+          "linkLabel": "Physical Review DOI"
         }
       ],
       "secondary": [
@@ -1149,35 +1273,45 @@
           "author": "Johann Jakob Balmer（约翰·巴尔默）",
           "title": "Notiz über die Spectrallinien des Wasserstoffs",
           "zhTitle": "《关于氢光谱线的注记》",
-          "venue": "Annalen der Physik und Chemie, Band 25, Nr. 5 (1885), pp. 80–87"
+          "venue": "Annalen der Physik und Chemie, Band 25, Nr. 5 (1885), pp. 80–87",
+          "url": "https://doi.org/10.1002/andp.18852610506",
+          "linkLabel": "1885 原刊 DOI"
         },
         {
           "year": "1897",
           "author": "Joseph John Thomson（J. J. 汤姆孙）",
           "title": "Cathode Rays",
           "zhTitle": "《阴极射线》",
-          "venue": "Philosophical Magazine, Series 5, Vol. 44, No. 269 (Oct. 1897), pp. 293–316"
+          "venue": "Philosophical Magazine, Series 5, Vol. 44, No. 269 (Oct. 1897), pp. 293–316",
+          "url": "https://doi.org/10.1080/14786449708621070",
+          "linkLabel": "1897 原刊 DOI"
         },
         {
           "year": "1911",
           "author": "Ernest Rutherford（欧内斯特·卢瑟福）",
           "title": "The Scattering of α and β Particles by Matter and the Structure of the Atom",
           "zhTitle": "《物质对 α 与 β 粒子的散射与原子的结构》",
-          "venue": "Philosophical Magazine, Series 6, Vol. 21, No. 125 (May 1911), pp. 669–688"
+          "venue": "Philosophical Magazine, Series 6, Vol. 21, No. 125 (May 1911), pp. 669–688",
+          "url": "https://doi.org/10.1080/14786440508637080",
+          "linkLabel": "1911 原刊 DOI"
         },
         {
           "year": "1913",
           "author": "Niels Bohr（尼尔斯·玻尔）",
           "title": "On the Constitution of Atoms and Molecules (Parts I–III)",
           "zhTitle": "《论原子和分子的构造》（三部曲）",
-          "venue": "Philosophical Magazine, Series 6, Vol. 26 (1913), pp. 1–25, 476–502, 857–875"
+          "venue": "Philosophical Magazine, Series 6, Vol. 26 (1913), pp. 1–25, 476–502, 857–875",
+          "url": "https://doi.org/10.1080/14786441308634955",
+          "linkLabel": "1913 原刊 DOI"
         },
         {
           "year": "1914",
           "author": "James Franck & Gustav Hertz（詹姆斯·弗兰克、古斯塔夫·赫兹）",
           "title": "Über Zusammenstöße zwischen Elektronen und Molekülen des Quecksilberdampfes und die Ionisierungsspannung desselben",
           "zhTitle": "《论电子与汞蒸气分子的碰撞及其电离电位》",
-          "venue": "Verhandlungen der Deutschen Physikalischen Gesellschaft, Band 16 (1914), pp. 457–467"
+          "venue": "Verhandlungen der Deutschen Physikalischen Gesellschaft, Band 16 (1914), pp. 457–467",
+          "url": "https://doi.org/10.1002/phbl.19670230702",
+          "linkLabel": "德国物理学会原件影印 DOI"
         }
       ],
       "secondary": [
@@ -1224,56 +1358,72 @@
           "author": "Louis de Broglie（路易·德布罗意）",
           "title": "Recherches sur la théorie des quanta（1924 年博士论文正式刊本）",
           "zhTitle": "《量子理论研究》",
-          "venue": "Annales de Physique, 10e série, Vol. 3 (1925), pp. 22–128"
+          "venue": "Annales de Physique, 10e série, Vol. 3 (1925), pp. 22–128",
+          "url": "https://doi.org/10.1051/anphys/192510030022",
+          "linkLabel": "1925 原刊 DOI"
         },
         {
           "year": "1925",
           "author": "Wolfgang Pauli（沃尔夫冈·泡利）",
           "title": "Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren",
           "zhTitle": "《论原子中电子群的闭合与光谱复杂结构的联系》（泡利不相容原理）",
-          "venue": "Zeitschrift für Physik, Band 31 (1925), pp. 765–783"
+          "venue": "Zeitschrift für Physik, Band 31 (1925), pp. 765–783",
+          "url": "https://doi.org/10.1007/bf02980631",
+          "linkLabel": "1925 原刊 DOI"
         },
         {
           "year": "1925",
           "author": "Werner Heisenberg（维尔纳·海森堡）",
           "title": "Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen",
           "zhTitle": "《关于运动学和力学关系的量子理论重新诠释》（矩阵力学奠基）",
-          "venue": "Zeitschrift für Physik, Band 33 (1925), pp. 879–893"
+          "venue": "Zeitschrift für Physik, Band 33 (1925), pp. 879–893",
+          "url": "https://doi.org/10.1007/bf01328377",
+          "linkLabel": "1925 原刊 DOI"
         },
         {
           "year": "1926",
           "author": "Erwin Schrödinger（埃尔温·薛定谔）",
           "title": "Quantisierung als Eigenwertproblem (I–IV)",
           "zhTitle": "《作为本征值问题的量子化》（波动力学四部曲）",
-          "venue": "Annalen der Physik, Band 79 (1926), pp. 361–376, 489–527; Band 80, pp. 437–490"
+          "venue": "Annalen der Physik, Band 79 (1926), pp. 361–376, 489–527; Band 80, pp. 437–490",
+          "url": "https://doi.org/10.1002/andp.19263840404",
+          "linkLabel": "1926 原刊 DOI"
         },
         {
           "year": "1926",
           "author": "Max Born（马克斯·玻恩）",
           "title": "Zur Quantenmechanik der Stoßvorgänge",
           "zhTitle": "《论碰撞过程的量子力学》（含概率诠释著名脚注）",
-          "venue": "Zeitschrift für Physik, Band 37 (1926), pp. 863–867; 全文 Band 38, pp. 803–827"
+          "venue": "Zeitschrift für Physik, Band 37 (1926), pp. 863–867; 全文 Band 38, pp. 803–827",
+          "url": "https://doi.org/10.1007/bf01397477",
+          "linkLabel": "1926 原刊 DOI"
         },
         {
           "year": "1927",
           "author": "Werner Heisenberg（维尔纳·海森堡）",
           "title": "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik",
           "zhTitle": "《论量子理论运动学与力学的直观内容》（不确定性原理）",
-          "venue": "Zeitschrift für Physik, Band 43 (1927), pp. 172–198"
+          "venue": "Zeitschrift für Physik, Band 43 (1927), pp. 172–198",
+          "url": "https://doi.org/10.1007/bf01397280",
+          "linkLabel": "1927 原刊 DOI"
         },
         {
           "year": "1928",
           "author": "Paul A. M. Dirac（保罗·狄拉克）",
           "title": "The Quantum Theory of the Electron",
           "zhTitle": "《电子的量子理论》（狄拉克方程）",
-          "venue": "Proceedings of the Royal Society of London, Series A, Vol. 117, No. 778 (1928), pp. 610–624"
+          "venue": "Proceedings of the Royal Society of London, Series A, Vol. 117, No. 778 (1928), pp. 610–624",
+          "url": "https://doi.org/10.1098/rspa.1928.0023",
+          "linkLabel": "皇家学会原刊 DOI"
         },
         {
           "year": "1933",
           "author": "Carl D. Anderson（卡尔·安德森）",
           "title": "The Positive Electron",
           "zhTitle": "《正电子》",
-          "venue": "Physical Review, Vol. 43, No. 6 (1933), pp. 491–494"
+          "venue": "Physical Review, Vol. 43, No. 6 (1933), pp. 491–494",
+          "url": "https://doi.org/10.1103/physrev.43.491",
+          "linkLabel": "Physical Review DOI"
         }
       ],
       "secondary": [
@@ -1324,42 +1474,54 @@
           "author": "Albert Einstein, Boris Podolsky & Nathan Rosen（爱因斯坦、波多尔斯基、罗森）",
           "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?",
           "zhTitle": "《能认为量子力学对物理实在的描述是完备的吗？》（EPR 论文）",
-          "venue": "Physical Review, Vol. 47, No. 10 (15 May 1935), pp. 777–780"
+          "venue": "Physical Review, Vol. 47, No. 10 (15 May 1935), pp. 777–780",
+          "url": "https://doi.org/10.1103/physrev.47.777",
+          "linkLabel": "Physical Review DOI"
         },
         {
           "year": "1935",
           "author": "Niels Bohr（尼尔斯·玻尔）",
           "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?",
           "zhTitle": "《能认为量子力学对物理实在的描述是完备的吗？》（玻尔正式回应）",
-          "venue": "Physical Review, Vol. 48, No. 8 (15 Oct. 1935), pp. 696–702"
+          "venue": "Physical Review, Vol. 48, No. 8 (15 Oct. 1935), pp. 696–702",
+          "url": "https://doi.org/10.1103/physrev.48.696",
+          "linkLabel": "Physical Review DOI"
         },
         {
           "year": "1935",
           "author": "Erwin Schrödinger（埃尔温·薛定谔）",
           "title": "Die gegenwärtige Situation in der Quantenmechanik",
           "zhTitle": "《量子力学的现状》（首创“纠缠”术语并提出“薛定谔的猫”）",
-          "venue": "Naturwissenschaften, Band 23 (1935), pp. 807–812, 823–828, 844–849"
+          "venue": "Naturwissenschaften, Band 23 (1935), pp. 807–812, 823–828, 844–849",
+          "url": "https://doi.org/10.1007/bf01491891",
+          "linkLabel": "1935 原刊 DOI"
         },
         {
           "year": "1964",
           "author": "John Stewart Bell（约翰·斯图尔特·贝尔）",
           "title": "On the Einstein Podolsky Rosen Paradox",
           "zhTitle": "《论爱因斯坦-波多尔斯基-罗森佯谬》（贝尔不等式）",
-          "venue": "Physics Physique Fizika, Vol. 1, No. 3 (1964), pp. 195–200"
+          "venue": "Physics Physique Fizika, Vol. 1, No. 3 (1964), pp. 195–200",
+          "url": "https://doi.org/10.1103/physicsphysiquefizika.1.195",
+          "linkLabel": "1964 原刊 DOI"
         },
         {
           "year": "1972",
           "author": "Stuart J. Freedman & John F. Clauser（弗里德曼、克劳泽）",
           "title": "Experimental Test of Local Hidden-Variable Theories",
           "zhTitle": "《局域隐变量理论的实验检验》",
-          "venue": "Physical Review Letters, Vol. 28, No. 14 (3 Apr. 1972), pp. 938–941"
+          "venue": "Physical Review Letters, Vol. 28, No. 14 (3 Apr. 1972), pp. 938–941",
+          "url": "https://doi.org/10.1103/physrevlett.28.938",
+          "linkLabel": "PRL 原刊 DOI"
         },
         {
           "year": "1982",
           "author": "Alain Aspect, Jean Dalibard & Gérard Roger（阿斯佩、达利巴尔、罗歇）",
           "title": "Experimental Test of Bell's Inequalities Using Time-Varying Analyzers",
           "zhTitle": "《使用高速时变分析器对贝尔不等式的实验检验》",
-          "venue": "Physical Review Letters, Vol. 49, No. 25 (20 Dec. 1982), pp. 1804–1807"
+          "venue": "Physical Review Letters, Vol. 49, No. 25 (20 Dec. 1982), pp. 1804–1807",
+          "url": "https://doi.org/10.1103/physrevlett.49.1804",
+          "linkLabel": "PRL 原刊 DOI"
         }
       ],
       "secondary": [

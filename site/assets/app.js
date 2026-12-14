@@ -967,26 +967,37 @@
         </div>`
       : "";
 
+    const renderPrimaryBibItem = (p) => {
+      const safeTitle = escapeHtml(p.title);
+      const safeUrl = p.url ? escapeHtml(p.url) : "";
+      const titleHtml = safeUrl
+        ? `<a class="bib-title-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer" title="在新标签页查阅原始文献"><em class="bib-orig-title">${safeTitle}</em></a>`
+        : `<em class="bib-orig-title">${safeTitle}</em>`;
+      const linkBtnHtml = safeUrl
+        ? `<a class="bib-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.linkLabel || "查阅原文")} <span class="bib-link-arrow" aria-hidden="true">↗</span></a>`
+        : "";
+      return `
+        <li class="dossier-bib-item">
+          <span class="bib-year">${escapeHtml(p.year)}</span>
+          <div class="bib-body">
+            <div class="bib-main">
+              <span class="bib-author">${escapeHtml(p.author)}</span>
+              ${titleHtml}
+              ${p.zhTitle ? `<span class="bib-zh-title">${escapeHtml(p.zhTitle)}</span>` : ""}
+            </div>
+            <div class="bib-venue-row">
+              <span class="bib-venue">${escapeHtml(p.venue)}</span>
+              ${linkBtnHtml}
+            </div>
+          </div>
+        </li>`;
+    };
+
     const primaryHtml = priList.length
       ? `<div class="dossier-section">
           <h4 class="dossier-subhead"><span>一手原始文献</span><span class="dossier-subhead-en">PRIMARY SOURCES</span></h4>
           <ul class="dossier-bib-list">
-            ${priList
-              .map(
-                (p) => `
-              <li class="dossier-bib-item">
-                <span class="bib-year">${escapeHtml(p.year)}</span>
-                <div class="bib-body">
-                  <div class="bib-main">
-                    <span class="bib-author">${escapeHtml(p.author)}</span>
-                    <em class="bib-orig-title">${escapeHtml(p.title)}</em>
-                    ${p.zhTitle ? `<span class="bib-zh-title">${escapeHtml(p.zhTitle)}</span>` : ""}
-                  </div>
-                  <div class="bib-venue">${escapeHtml(p.venue)}</div>
-                </div>
-              </li>`
-              )
-              .join("")}
+            ${priList.map(renderPrimaryBibItem).join("")}
           </ul>
         </div>`
       : "";
@@ -1173,20 +1184,31 @@
             <div class="src-group-label">一手原始文献 · Primary Sources</div>
             <ul class="dossier-bib-list">
               ${pList
-                .map(
-                  (p) => `
+                .map((p) => {
+                  const safeTitle = escapeHtml(p.title);
+                  const safeUrl = p.url ? escapeHtml(p.url) : "";
+                  const titleHtml = safeUrl
+                    ? `<a class="bib-title-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer" title="在新标签页查阅原始文献"><em class="bib-orig-title">${safeTitle}</em></a>`
+                    : `<em class="bib-orig-title">${safeTitle}</em>`;
+                  const linkBtnHtml = safeUrl
+                    ? `<a class="bib-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.linkLabel || "查阅原文")} <span class="bib-link-arrow" aria-hidden="true">↗</span></a>`
+                    : "";
+                  return `
                 <li class="dossier-bib-item">
                   <span class="bib-year">${escapeHtml(p.year)}</span>
                   <div class="bib-body">
                     <div class="bib-main">
                       <span class="bib-author">${escapeHtml(p.author)}</span>
-                      <em class="bib-orig-title">${escapeHtml(p.title)}</em>
+                      ${titleHtml}
                       ${p.zhTitle ? `<span class="bib-zh-title">${escapeHtml(p.zhTitle)}</span>` : ""}
                     </div>
-                    <div class="bib-venue">${escapeHtml(p.venue)}</div>
+                    <div class="bib-venue-row">
+                      <span class="bib-venue">${escapeHtml(p.venue)}</span>
+                      ${linkBtnHtml}
+                    </div>
                   </div>
-                </li>`
-                )
+                </li>`;
+                })
                 .join("")}
             </ul>
           </div>
