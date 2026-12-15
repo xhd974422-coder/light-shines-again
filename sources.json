@@ -1770,6 +1770,131 @@
           "venue": "上海：复旦大学出版社（详实记录钴-60 宇称不守恒实验的台前幕后）"
         }
       ]
+    },
+    "23": {
+      "evidence": [
+        {
+          "metric": "COBE FIRAS 宇宙微波背景黑体光谱：T = 2.7255 ± 0.0006 K（偏差 < 5 × 10⁻⁵）",
+          "detail": "1989–1990 年 COBE 卫星在大气层外实测 2–21 cm⁻¹ 波段微波背景强度，所有数据点与普朗克黑体辐射公式完美贴合，成为实验物理学史上精度最高的黑体辐射实测曲线；1992 年 COBE DMR 进而首次探测到 ΔT/T ≈ 10⁻⁵ 的原初各向异性涟漪。"
+        },
+        {
+          "metric": "普朗克卫星（2018 终版）精测宇宙户口本：年龄 137.97 ± 0.21 亿年",
+          "detail": "欧空局 Planck 卫星对全天 CMB 温度与偏振功率谱的精密拟合给出 ΛCDM 宇宙学标准参数：宇宙年龄 13.797 ± 0.021 Gyr，普通重子物质占 4.9%，冷暗物质占 26.8%，暗能量占 68.3%，空间曲率 |Ω_K| < 0.005（高度平坦）。"
+        },
+        {
+          "metric": "大爆炸原初核合成（BBN）丰度吻合：约 75% 氢 + 25% 氦-4（按质量）",
+          "detail": "热大爆炸诞生后约 10 秒至 20 分钟内，高温高密宇宙核反应精准预测出原初轻元素丰度（约 75% ¹H、25% ⁴He 及微量氘 ²H、³He 与 ⁷Li），与最古老贫金属恒星及高红移原始气体云的光谱观测高度吻合。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "历史正名",
+          "title": "2018 年国际天文学联合会正式将“哈勃定律”更名为“哈勃–勒梅特定律”",
+          "text": "1927 年比利时神父乔治·勒梅特已在《布鲁塞尔科学学会年刊》用法文推导出膨胀宇宙的速度-距离线性关系并估算膨胀率，比哈勃 1929 年 PNAS 论文早整整两年。1931 年该文译成英文刊于《皇家天文学会月刊》（MNRAS）时，勒梅特本人主动删去了 1927 年那段初算膨胀常数的段落（认为哈勃 1929 年已有更新数据），导致英语学界长期忽视其优先权。2018 年 10 月 IAU 经全体会员投票通过决议，正式更名为“哈勃–勒梅特定律”。"
+        },
+        {
+          "tag": "史料辨伪",
+          "title": "爱因斯坦真的亲口说过宇宙学常数是“一生最大失误”吗？",
+          "text": "“最大的失误（biggest blunder）”一语出自乔治·伽莫夫 1956 年的科普文章与 1970 年自传《我的世界线》中的转述，在爱因斯坦留存的所有书面信件与手稿中并未直接出现该原词。但历史学家考证确认，1931 年访问威尔逊山后，爱因斯坦确实多次在公开论文与书信（包括 1947 年致勒梅特信）中明确放弃了静态宇宙学常数 Λ——富有戏剧性的是，1998 年宇宙加速膨胀的发现又以“暗能量”的新身份让 Λ 重返宇宙学核心方程。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1912",
+          "author": "Henrietta Swan Leavitt & Edward C. Pickering（勒维特、皮克林）",
+          "title": "Periods of 25 Variable Stars in the Small Magellanic Cloud",
+          "zhTitle": "《小麦哲伦星云中 25 颗变星的周期》（发现造父变星周光关系）",
+          "venue": "Harvard College Observatory Circular, No. 173 (3 Mar. 1912), pp. 1–3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1912HarCi.173....1L",
+          "linkLabel": "NASA ADS 1912 原刊"
+        },
+        {
+          "year": "1922",
+          "author": "Alexander Friedmann（亚历山大·弗里德曼）",
+          "title": "Über die Krümmung des Raumes",
+          "zhTitle": "《论空间的曲率》（广义相对论膨胀宇宙首解）",
+          "venue": "Zeitschrift für Physik, Band 10 (1922), pp. 377–386",
+          "url": "https://doi.org/10.1007/bf01332580",
+          "linkLabel": "1922 原刊 DOI"
+        },
+        {
+          "year": "1929",
+          "author": "Edwin Hubble（埃德温·哈勃）",
+          "title": "A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae",
+          "zhTitle": "《河外星云距离与视向速度之间的关系》（哈勃定律原刊）",
+          "venue": "Proceedings of the National Academy of Sciences (PNAS), Vol. 15, No. 3 (15 Mar. 1929), pp. 168–173",
+          "url": "https://doi.org/10.1073/pnas.15.3.168",
+          "linkLabel": "PNAS 原刊 DOI"
+        },
+        {
+          "year": "1931",
+          "author": "Georges Lemaître（乔治·勒梅特）",
+          "title": "A Homogeneous Universe of Constant Mass and Increasing Radius / The Beginning of the World from the Point of View of Quantum Theory",
+          "zhTitle": "《半径递增的均匀宇宙》与《从量子论看世界之开端》（原生原子假说）",
+          "venue": "Monthly Notices of the Royal Astronomical Society, Vol. 91 (1931), pp. 483–490; Nature, Vol. 127 (9 May 1931), p. 706",
+          "url": "https://doi.org/10.1038/127706b0",
+          "linkLabel": "Nature 1931 DOI"
+        },
+        {
+          "year": "1948",
+          "author": "R. A. Alpher, H. Bethe & G. Gamow（阿尔菲、贝特、伽莫夫）",
+          "title": "The Origin of Chemical Elements",
+          "zhTitle": "《化学元素的起源》（热大爆炸 αβγ 经典论文）",
+          "venue": "Physical Review, Vol. 73, No. 7 (1 Apr. 1948), pp. 803–804",
+          "url": "https://doi.org/10.1103/physrev.73.803",
+          "linkLabel": "Physical Review DOI"
+        },
+        {
+          "year": "1948",
+          "author": "Ralph A. Alpher & Robert Herman（阿尔菲、赫尔曼）",
+          "title": "Evolution of the Universe",
+          "zhTitle": "《宇宙的演化》（首次定量预言约 5 K 宇宙微波背景辐射）",
+          "venue": "Nature, Vol. 162, No. 4124 (13 Nov. 1948), pp. 774–775",
+          "url": "https://doi.org/10.1038/162774b0",
+          "linkLabel": "Nature 1948 DOI"
+        },
+        {
+          "year": "1965",
+          "author": "Arno A. Penzias & Robert W. Wilson（彭齐亚斯、威尔逊）",
+          "title": "A Measurement of Excess Antenna Temperature at 4080 Mc/s",
+          "zhTitle": "《4080 兆周/秒下多余天线温度的测量》（发现宇宙微波背景辐射）",
+          "venue": "The Astrophysical Journal, Vol. 142 (July 1965), pp. 419–421",
+          "url": "https://doi.org/10.1086/148307",
+          "linkLabel": "ApJ 原刊 DOI"
+        },
+        {
+          "year": "1981",
+          "author": "Alan H. Guth（阿兰·古斯）",
+          "title": "Inflationary Universe: A Possible Solution to the Horizon and Flatness Problems",
+          "zhTitle": "《暴胀宇宙：视界问题与平坦性问题的一个可能解》",
+          "venue": "Physical Review D, Vol. 23, No. 2 (15 Jan. 1981), pp. 347–356",
+          "url": "https://doi.org/10.1103/physrevd.23.347",
+          "linkLabel": "PRD 原刊 DOI"
+        },
+        {
+          "year": "1992",
+          "author": "G. F. Smoot et al.（COBE 科学团队）",
+          "title": "Structure in the COBE Differential Microwave Radiometer First-Year Maps",
+          "zhTitle": "《COBE 差分微波辐射计首年全天图中的结构》（首次捕获原初温度涟漪）",
+          "venue": "The Astrophysical Journal Letters, Vol. 396 (1 Sept. 1992), pp. L1–L5",
+          "url": "https://doi.org/10.1086/186504",
+          "linkLabel": "ApJ Letters DOI"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "1977",
+          "author": "Steven Weinberg（史蒂文·温伯格）",
+          "title": "The First Three Minutes: A Modern View of the Origin of the Universe / 《最初三分钟》",
+          "venue": "Basic Books（大爆炸宇宙学科普与思想史传世经典）"
+        },
+        {
+          "year": "2004",
+          "author": "Simon Singh（西蒙·辛格）",
+          "title": "Big Bang: The Origin of the Universe / 《大爆炸：宇宙的起源》",
+          "venue": "Fourth Estate（从古希腊到 COBE 详述大爆炸范式逆袭史）"
+        }
+      ]
     }
   }
 }

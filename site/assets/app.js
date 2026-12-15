@@ -635,7 +635,8 @@
       { year: "1927—2022", name: "量子大论战与纠缠", sub: "爱因斯坦 · 玻尔 · 贝尔", chapterId: "20", milestone: true },
       { year: "1918—2012", name: "对称、规范场与希格斯", sub: "诺特 · 杨振宁 · 希格斯", chapterId: "21", milestone: true },
       { year: "1956—2012", name: "宇称破缺与标准模型", sub: "吴健雄 · 盖尔曼 · 温伯格", chapterId: "22", milestone: true },
-      { year: "1929—2019", name: "大爆炸、黑洞与引力波", sub: "第六卷连载中", chapterId: null, milestone: false },
+      { year: "1912—2018", name: "宇宙膨胀与创世余晖", sub: "勒维特 · 哈勃 · 普朗克卫星", chapterId: "23", milestone: true },
+      { year: "1974—2019", name: "黑洞、引力波与暗面", sub: "第六卷终回待启", chapterId: null, milestone: false },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {
