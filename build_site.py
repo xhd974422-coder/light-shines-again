@@ -135,7 +135,7 @@ VOLUMES_META = [
         "era": "20世纪中后期至今",
         "chapters": [
             {"id": "21", "file": "21-第六卷-第21回-对称性的终极密码.md", "label": "第21回", "title": "对称性的终极密码——诺特、杨-米尔斯与希格斯", "hook": "从无薪讲师的一纸守恒密码、费曼火柴棒与泡利冷场拷问，到四十八年苦寻终现的125 GeV希格斯粒子", "era": "1918 — 2012"},
-            {"id": "22", "file": None, "label": "第22回", "title": "镜子里的世界不对称——夸克与标准模型", "era": "待更"},
+            {"id": "22", "file": "22-第六卷-第22回-镜子里的世界不对称.md", "label": "第22回", "title": "镜子里的世界不对称——夸克与标准模型", "hook": "低温钴-60一击震碎镜像铁律，从盖尔曼夸克、电弱统一到渐近自由，17种基本粒子终成标准模型", "era": "1956 — 2012"},
             {"id": "23", "file": None, "label": "第23回", "title": "膨胀的星海与创世余晖", "era": "待更"},
             {"id": "24", "file": None, "label": "第24回", "title": "黑洞、引力波与宇宙的暗面", "era": "待更"},
         ],
@@ -159,7 +159,7 @@ def classify_image(src: str, caption: str) -> str:
         return "portrait"
     if any(k in text for k in ["telescope", "quadrant", "steam-engine", "apparatus", "lens", "voltaic-pile", "leyden-jar", "iron-ring", "faraday-disk", "望远镜", "象限仪", "蒸汽机", "实验装置", "透镜", "电堆", "莱顿瓶", "铁环", "发电机", "实物"]):
         return "instrument"
-    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "ptr-berlin", "blackbody", "rutherford-lab", "bohr-atom-model", "franck-hertz-curve", "anderson-positron", "feynman-diagram", "higgs-cms-event", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片", "老照片", "对比图", "示意图", "曲线", "费曼图", "重建图"]):
+    if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "ptr-berlin", "blackbody", "rutherford-lab", "bohr-atom-model", "franck-hertz-curve", "anderson-positron", "feynman-diagram", "higgs-cms-event", "omega-minus-bubble", "standard-model", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片", "老照片", "对比图", "示意图", "曲线", "费曼图", "重建图", "周期表"]):
         return "manuscript"
     return "portrait"
 

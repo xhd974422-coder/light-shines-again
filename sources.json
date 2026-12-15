@@ -1654,6 +1654,122 @@
           "venue": "Princeton University Press"
         }
       ]
+    },
+    "22": {
+      "evidence": [
+        {
+          "metric": "1957 年极低温 ⁶⁰Co 实验：0.01 K 下 β 电子强烈偏向核自旋反方向",
+          "detail": "吴健雄与美国国家标准局（NBS）安布勒等团队利用绝热退磁将 ⁶⁰Co 冷却至约 0.01 K 并以磁场极化核自旋，实测 β 衰变放出的高速电子强烈集中于与核自旋相反的半球（左手螺旋），不对称度接近理论极大值，直接终结“宇称普遍守恒”的百年共识。"
+        },
+        {
+          "metric": "1964 年 Ω⁻ 粒子发现：质量 1672.5 MeV/c² 精准兑现八重道预言",
+          "detail": "布鲁克海文国家实验室 80 英寸液氢气泡室在近十万张底片中捕获高能 K⁻ + p → Ω⁻ + K⁺ + K⁰ 事例及其标志性三级级联衰变链，实测质量 1686 ± 12 MeV/c²（今精定 1672.45 MeV/c²），与盖尔曼 1962 年基于 SU(3) 对称群预言的 ~1680 MeV/c² 惊人吻合。"
+        },
+        {
+          "metric": "电弱玻色子与顶夸克精测：W± ≈ 80.37 GeV、Z⁰ ≈ 91.19 GeV、顶夸克 ≈ 172.6 GeV",
+          "detail": "1968–1969 年 SLAC 20 GeV 电子-质子深度非弹性散射（比约肯标度律）首次直接观测到质子内点状夸克；1983 年 CERN UA1/UA2 捕获 W± 与 Z⁰；1995 年费米实验室 CDF/DØ 发现顶夸克，2012 年 LHC 发现 125.2 GeV 希格斯玻色子，标准模型 17 种基本粒子全员就位。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "诺奖史实考辨",
+          "title": "吴健雄为何未能同获 1957 年诺贝尔物理学奖？",
+          "text": "1957 年诺贝尔物理学奖仅授予理论提出者李政道与杨振宁，亲手完成决定性实验的吴健雄落选，成为物理学史最著名的遗珠公案。据后来解密的诺贝尔委员会档案与科学史研究，当时除委员会严格遵守“单届最多三人”且对合作实验署名归属（吴健雄与 NBS 低温团队四人共同署名）存有顾虑外，1957 年诺奖提名截止于当年 1 月 31 日——距吴健雄论文寄出仅两周，也影响了当届提名评估。1978 年吴健雄获颁首届沃尔夫物理学奖，其历史功勋早已获全球学界公认。"
+        },
+        {
+          "tag": "概念纠偏",
+          "title": "人体体重的 99% 并非来自希格斯场，而是 QCD 强力结合能",
+          "text": "大众科普常把希格斯玻色子笼统说成“万物质量之源”，这容易造成误解。希格斯机制赋予的是基本费米子（夸克、电子等）与 W±/Z⁰ 玻色子的固有质量；但质子由两颗上夸克（约 2.2 MeV）与一颗下夸克（约 4.7 MeV）构成，三颗价夸克固有质量之和仅约 9 MeV，不到质子总质量（938.3 MeV）的 1%。质子与中子超过 99% 的质量，源自量子色动力学中禁闭胶子与夸克动能及相互作用场的质能等价（E = mc²）。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1956",
+          "author": "Tsung-Dao Lee & Chen-Ning Yang（李政道、杨振宁）",
+          "title": "Question of Parity Conservation in Weak Interactions",
+          "zhTitle": "《弱相互作用中的宇称守恒质疑》",
+          "venue": "Physical Review, Vol. 104, No. 1 (1 Oct. 1956), pp. 254–258",
+          "url": "https://doi.org/10.1103/physrev.104.254",
+          "linkLabel": "Physical Review DOI"
+        },
+        {
+          "year": "1957",
+          "author": "C. S. Wu, E. Ambler, R. W. Hayward, D. D. Hoppes & R. P. Hudson（吴健雄等）",
+          "title": "Experimental Test of Parity Conservation in Beta Decay",
+          "zhTitle": "《β 衰变中宇称守恒的实验检验》（低温钴-60 实验原刊）",
+          "venue": "Physical Review, Vol. 105, No. 4 (15 Feb. 1957), pp. 1413–1415",
+          "url": "https://doi.org/10.1103/physrev.105.1413",
+          "linkLabel": "Physical Review DOI"
+        },
+        {
+          "year": "1964",
+          "author": "Murray Gell-Mann（默里·盖尔曼）",
+          "title": "A Schematic Model of Baryons and Mesons",
+          "zhTitle": "《重子与介子的示意模型》（夸克模型奠基论文）",
+          "venue": "Physics Letters, Vol. 8, No. 3 (1 Feb. 1964), pp. 214–215",
+          "url": "https://doi.org/10.1016/s0031-9163(64)92001-3",
+          "linkLabel": "Physics Letters DOI"
+        },
+        {
+          "year": "1964",
+          "author": "V. E. Barnes et al.（布鲁克海文国家实验室合作组）",
+          "title": "Observation of a Hyperon with Strangeness Minus Three",
+          "zhTitle": "《奇异数为 −3 超子（Ω⁻）的观测》",
+          "venue": "Physical Review Letters, Vol. 12, No. 8 (24 Feb. 1964), pp. 204–206",
+          "url": "https://doi.org/10.1103/physrevlett.12.204",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "1967",
+          "author": "Steven Weinberg（史蒂文·温伯格）",
+          "title": "A Model of Leptons",
+          "zhTitle": "《轻子模型》（电弱统一理论奠基三页经典）",
+          "venue": "Physical Review Letters, Vol. 19, No. 21 (20 Nov. 1967), pp. 1264–1266",
+          "url": "https://doi.org/10.1103/physrevlett.19.1264",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "1969",
+          "author": "E. D. Bloom, M. Breidenbach, J. I. Friedman, H. W. Kendall, R. E. Taylor et al.（SLAC 合作组）",
+          "title": "High-Energy Inelastic e-p Scattering at 6° and 10°",
+          "zhTitle": "《6° 与 10° 下高能非弹性电子-质子散射》（实验首证夸克点状结构）",
+          "venue": "Physical Review Letters, Vol. 23, No. 16 (20 Oct. 1969), pp. 930–934",
+          "url": "https://doi.org/10.1103/physrevlett.23.930",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "1973",
+          "author": "David J. Gross & Frank Wilczek（格罗斯、维尔切克）",
+          "title": "Ultraviolet Behavior of Non-Abelian Gauge Theories",
+          "zhTitle": "《非阿贝尔规范理论的紫外行为》（渐近自由奠基论文）",
+          "venue": "Physical Review Letters, Vol. 30, No. 26 (25 June 1973), pp. 1343–1346",
+          "url": "https://doi.org/10.1103/physrevlett.30.1343",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "1973",
+          "author": "H. David Politzer（戴维·波利策）",
+          "title": "Reliable Perturbative Results for Strong Interactions?",
+          "zhTitle": "《强相互作用的可靠微扰结果？》（独立发现渐近自由）",
+          "venue": "Physical Review Letters, Vol. 30, No. 26 (25 June 1973), pp. 1346–1349",
+          "url": "https://doi.org/10.1103/physrevlett.30.1346",
+          "linkLabel": "PRL 原刊 DOI"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "1986",
+          "author": "Abraham Pais（亚伯拉罕·派斯）",
+          "title": "Inward Bound: Of Matter and Forces in the Physical World / 《向内探索：物理世界中的物质与力》",
+          "venue": "Oxford University Press（粒子物理学史最权威编年体专著）"
+        },
+        {
+          "year": "2012",
+          "author": "江才健",
+          "title": "《吴健雄：物理科学的第一夫人》",
+          "venue": "上海：复旦大学出版社（详实记录钴-60 宇称不守恒实验的台前幕后）"
+        }
+      ]
     }
   }
 }

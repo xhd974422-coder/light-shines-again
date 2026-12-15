@@ -634,7 +634,8 @@
       { year: "1925—1932", name: "量子力学与反物质", sub: "海森堡 · 薛定谔 · 狄拉克", chapterId: "19", milestone: true },
       { year: "1927—2022", name: "量子大论战与纠缠", sub: "爱因斯坦 · 玻尔 · 贝尔", chapterId: "20", milestone: true },
       { year: "1918—2012", name: "对称、规范场与希格斯", sub: "诺特 · 杨振宁 · 希格斯", chapterId: "21", milestone: true },
-      { year: "1956—2019", name: "标准模型与宇宙史诗", sub: "第六卷连载中", chapterId: null, milestone: false },
+      { year: "1956—2012", name: "宇称破缺与标准模型", sub: "吴健雄 · 盖尔曼 · 温伯格", chapterId: "22", milestone: true },
+      { year: "1929—2019", name: "大爆炸、黑洞与引力波", sub: "第六卷连载中", chapterId: null, milestone: false },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {
