@@ -700,9 +700,9 @@
     }
   }
 
-  // Markdown + LaTeX Parser
+  // Markdown + LaTeX Parser (CJK-safe bold/italic handling before marked.js)
   function renderMarkdownWithMath(md) {
-    let pre = md.replace(/\*\*([“‘《（【][^*\n]+?[”’》）】])\*\*/g, "<strong>$1</strong>");
+    let pre = md;
 
     const imageTokens = [];
     pre = pre.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
@@ -722,6 +722,20 @@
       mathBlocks.push({ display: false, expr: expr.trim() });
       return `@@MATH_INLINE_${idx}@@`;
     });
+
+    // Protect inline code spans before CJK emphasis conversion
+    const codeTokens = [];
+    pre = pre.replace(/`([^`\n]+)`/g, (full) => {
+      const idx = codeTokens.length;
+      codeTokens.push(full);
+      return `@@CODE_TOKEN_${idx}@@`;
+    });
+
+    // Convert **bold** and *italic* cleanly so CommonMark flanking rules never leave raw '*' next to CJK punctuation
+    pre = pre.replace(/\*\*(?!\s)((?:(?!\*\*)[^\n])+?)(?<!\s)\*\*/g, "<strong>$1</strong>");
+    pre = pre.replace(/(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)/g, "<em>$1</em>");
+
+    pre = pre.replace(/@@CODE_TOKEN_(\d+)@@/g, (_, idxStr) => codeTokens[Number(idxStr)] || "");
 
     let html = window.marked ? window.marked.parse(pre) : pre;
 
