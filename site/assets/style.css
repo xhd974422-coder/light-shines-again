@@ -952,6 +952,138 @@ body[data-volume="vol6"] .reading-progress {
   background-color: #e598b3;
 }
 
+/* ==========================================================================
+   VOL. 7 — CLOUDS OF THE NEW CENTURY (Dawn Sky-Slate & Horizon Gold)
+   ========================================================================== */
+body[data-volume="vol7"] {
+  background-color: #0e171f;
+  --bg-paper: #f3f6f7;
+  --bg-page: #e7eef0;
+  --bg-raised: #dce6e9;
+  --ink-primary: #16232b;
+  --ink-secondary: #3b4f5a;
+  --ink-muted: #627885;
+  --accent: #286370;
+  --brass: #a87624;
+  --hairline: rgba(22, 35, 43, 0.10);
+  --hairline-strong: rgba(22, 35, 43, 0.20);
+}
+
+[data-theme="night"] body[data-volume="vol7"] {
+  --bg-paper: #131c24;
+  --bg-page: #0c131a;
+  --bg-raised: #1b2833;
+  --ink-primary: #edf4f6;
+  --ink-secondary: #b7cbd4;
+  --ink-muted: #7f98a6;
+  --accent: #8dd0dc;
+  --brass: #e8c272;
+  --hairline: rgba(237, 244, 246, 0.10);
+  --hairline-strong: rgba(237, 244, 246, 0.20);
+}
+
+body[data-volume="vol7"]::before {
+  opacity: 0;
+}
+
+body[data-volume="vol7"] .atmo-vol7 {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 68% 36% at 50% 98%, rgba(232, 194, 114, 0.20) 0%, rgba(182, 128, 52, 0.10) 42%, transparent 74%),
+    radial-gradient(ellipse 46% 52% at 10% 38%, rgba(76, 152, 168, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 54% at 92% 40%, rgba(232, 194, 114, 0.12) 0%, rgba(44, 102, 122, 0.18) 44%, transparent 74%),
+    linear-gradient(180deg, #091118 0%, #101e29 54%, #18232c 100%);
+}
+
+.dawn-horizon-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 30% 56% at 8% 45%, rgba(141, 208, 220, 0.08) 0%, transparent 68%),
+    radial-gradient(ellipse 32% 48% at 92% 46%, rgba(232, 194, 114, 0.09) 0%, transparent 66%);
+}
+
+.horizon-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dawn Sky-Slate topbar & outline chrome for Vol.7 */
+body[data-volume="vol7"] .topbar {
+  background-color: rgba(11, 20, 28, 0.88);
+  border-bottom-color: rgba(232, 194, 114, 0.26);
+}
+
+body[data-volume="vol7"] .brand-seal {
+  border-color: #e8c272;
+  color: #e8c272;
+}
+
+body[data-volume="vol7"] .brand-name,
+body[data-volume="vol7"] .nav-tab.active {
+  color: #f2f7f9;
+}
+
+body[data-volume="vol7"] .nav-tab {
+  color: #a8bfcb;
+}
+
+body[data-volume="vol7"] .nav-tab:hover {
+  color: #f2f7f9;
+}
+
+body[data-volume="vol7"] .nav-tab.active::after {
+  background-color: #e8c272;
+}
+
+body[data-volume="vol7"] .nav-count {
+  color: #8faab8;
+}
+
+body[data-volume="vol7"] .topbar .tool-btn {
+  background-color: transparent;
+  border-color: transparent;
+  color: #cde0e8;
+}
+
+body[data-volume="vol7"] .topbar .tool-btn:hover {
+  background-color: rgba(232, 194, 114, 0.14);
+  color: #ffffff;
+}
+
+body[data-volume="vol7"] .topbar .keycap {
+  background-color: rgba(232, 194, 114, 0.10);
+  border-color: rgba(232, 194, 114, 0.30);
+  color: #e8c272;
+}
+
+body[data-volume="vol7"] .reader-outline {
+  border-left-color: rgba(232, 194, 114, 0.30);
+}
+
+body[data-volume="vol7"] .outline-title {
+  color: #e8c272;
+}
+
+body[data-volume="vol7"] .outline-link {
+  color: #9eb7c4;
+}
+
+body[data-volume="vol7"] .outline-link:hover,
+body[data-volume="vol7"] .outline-link.active {
+  color: #f3f8fa;
+}
+
+body[data-volume="vol7"] .chapter-sheet {
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(232, 194, 114, 0.28);
+}
+
+body[data-volume="vol7"] .reading-progress {
+  background: linear-gradient(90deg, #8dd0dc 0%, #e8c272 100%);
+}
+
 /* Home Volume Cards: Thematic Banner Headers (Previewing each Volume's World) */
 .pub-vol-card {
   background-color: var(--bg-paper);
@@ -1087,6 +1219,24 @@ body[data-volume="vol6"] .reading-progress {
 
 .pub-vol-card.vol-theme-vol6 .pub-vol-sub {
   color: #cfb9ce;
+}
+
+.pub-vol-card.vol-theme-vol7 .pub-vol-banner {
+  background:
+    radial-gradient(ellipse 72% 48% at 82% 96%, rgba(232, 194, 114, 0.34) 0%, transparent 70%),
+    radial-gradient(circle at 86% 42%, transparent 22px, rgba(141, 208, 220, 0.24) 23px, transparent 25px, transparent 42px, rgba(232, 194, 114, 0.20) 43px, transparent 45px),
+    linear-gradient(135deg, #0d1822 0%, #19303e 62%, #2a343b 100%);
+  color: #f2f7f9;
+  border-top: 3px solid #e8c272;
+}
+
+.pub-vol-card.vol-theme-vol7 .pub-vol-num,
+.pub-vol-card.vol-theme-vol7 .pub-vol-head {
+  color: #e8c272;
+}
+
+.pub-vol-card.vol-theme-vol7 .pub-vol-sub {
+  color: #bfd4de;
 }
 
 .pub-ch-btn.upcoming {
@@ -3091,6 +3241,7 @@ a:focus-visible {
 .sources-chapter-card.vol-accent-vol4 { border-left-color: #6b4a91; }
 .sources-chapter-card.vol-accent-vol5 { border-left-color: #1a4d7a; }
 .sources-chapter-card.vol-accent-vol6 { border-left-color: #7d2c4d; }
+.sources-chapter-card.vol-accent-vol7 { border-left-color: #286370; }
 
 .src-ch-head {
   display: flex;

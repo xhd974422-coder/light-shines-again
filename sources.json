@@ -2020,6 +2020,140 @@
           "venue": "Alfred A. Knopf（纪实记录人类耗时半世纪捕猎引力波的悲欢征程）"
         }
       ]
+    },
+    "25": {
+      "evidence": [
+        {
+          "metric": "普朗克尺度基准：ℓ_P = √(ħG/c³) ≈ 1.616 × 10⁻³⁵ m，t_P ≈ 5.391 × 10⁻⁴⁴ s",
+          "detail": "由光速 c、牛顿引力常数 G 与约化普朗克常数 ħ 唯一组合出的自然界基准时空刻度；在此能标（E_P ≈ 1.22 × 10¹⁹ GeV，远超 LHC 1.36 × 10⁴ GeV 约 15 个数量级）下，微扰量子引力的圈图发散不可重整化，广义相对论与量子场论正面冲突。"
+        },
+        {
+          "metric": "全息纠缠与黑洞信息守恒：AdS/CFT 精确字典（1997）与 ER=EPR 洞见（2013）",
+          "detail": "胡安·马尔达西纳建立的 AdS₅ × S⁵ 引力与四维 N=4 超杨-米尔斯共形场论对偶，成为高能物理史上引用量最高的理论基石；其边界幺正性为黑洞信息守恒提供强力理论支撑，2019 年起“量子极值面与纠缠岛”半经典计算进一步在引力侧重现佩奇曲线（Page curve）。"
+        },
+        {
+          "metric": "当代前沿实验双翼：~15 mK 超导量子处理器与 JWST 6.5 m 红外深空镜",
+          "detail": "现代超导量子比特在约 15 mK 稀释制冷机中实现受控叠加与纠缠操控，迈入含噪中等规模量子（NISQ）与量子纠错验证时代；2022 年 7 月詹姆斯·韦布空间望远镜（JWST）发布 SMACS 0723 深空场并持续发现红移 z > 10 的宇宙黎明星系，连同 >5σ 的哈勃张力持续挑战标准模型。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "引语出处考辨",
+          "title": "“弦论是掉进二十世纪的二十一世纪物理”是谁最先说的？",
+          "text": "这句风靡科普界的名言常被直接记在爱德华·威滕名下，但据威滕本人在访谈与演讲中的多次澄清，该表述最初出自意大利理论物理学家达尼埃莱·阿马蒂（Daniele Amati），威滕因其精准道出弦论“先发现数学碎片、后寻底层原理”的特质而屡次引述推广，才广为人知。"
+        },
+        {
+          "tag": "理论边界诚实声明",
+          "title": "弦论、圈量子引力与 AdS/CFT 均尚未获得直接实验证实",
+          "text": "与前六卷中经受无数实验千锤百炼的牛顿力学、麦克斯韦方程、相对论和标准模型不同，量子引力各主流候选理论（超弦/M 理论、圈量子引力）及全息对偶目前仍属于活跃演进中的前沿理论框架：弦论面临 10⁵⁰⁰ 景观与超对称粒子尚未检出的压力，圈量子引力面临经典光滑时空极限还原难题，而 AdS/CFT 严格推导基于负曲率反德西特时空而非真实加速膨胀的德西特宇宙。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1972",
+          "author": "Philip W. Anderson（菲利普·安德森）",
+          "title": "More Is Different",
+          "zhTitle": "《多者异也》（涌现现象与多尺度物理学的世纪宣言）",
+          "venue": "Science, Vol. 177, No. 4047 (4 Aug. 1972), pp. 393–396",
+          "url": "https://doi.org/10.1126/science.177.4047.393",
+          "linkLabel": "Science 1972 DOI"
+        },
+        {
+          "year": "1976",
+          "author": "Stephen W. Hawking（斯蒂芬·霍金）",
+          "title": "Breakdown of Predictability in Gravitational Collapse",
+          "zhTitle": "《引力坍缩中可预测性的失效》（黑洞信息悖论奠基论文）",
+          "venue": "Physical Review D, Vol. 14, No. 10 (15 Nov. 1976), pp. 2460–2473",
+          "url": "https://doi.org/10.1103/physrevd.14.2460",
+          "linkLabel": "PRD 原刊 DOI"
+        },
+        {
+          "year": "1982",
+          "author": "Richard P. Feynman（理查德·费曼）",
+          "title": "Simulating Physics with Computers",
+          "zhTitle": "《用计算机模拟物理》（量子计算与量子模拟思想开山作）",
+          "venue": "International Journal of Theoretical Physics, Vol. 21, Nos. 6/7 (June 1982), pp. 467–488",
+          "url": "https://doi.org/10.1007/bf02650179",
+          "linkLabel": "IJTP 1982 DOI"
+        },
+        {
+          "year": "1984",
+          "author": "Michael B. Green & John H. Schwarz（格林、施瓦茨）",
+          "title": "Anomaly Cancellations in Supersymmetric D = 10 Gauge Theory and Superstring Theory",
+          "zhTitle": "《十维超对称规范理论与超弦理论中的反常消除》（第一次超弦革命）",
+          "venue": "Physics Letters B, Vol. 149, Nos. 1–3 (13 Dec. 1984), pp. 117–122",
+          "url": "https://doi.org/10.1016/0370-2693(84)91565-x",
+          "linkLabel": "PLB 1984 DOI"
+        },
+        {
+          "year": "1995",
+          "author": "Edward Witten（爱德华·威滕）",
+          "title": "String Theory Dynamics in Various Dimensions",
+          "zhTitle": "《不同维度中的弦论动力学》（第二次超弦革命与 M 理论雏形）",
+          "venue": "Nuclear Physics B, Vol. 443, Nos. 1–2 (5 June 1995), pp. 85–126",
+          "url": "https://doi.org/10.1016/0550-3213(95)00158-o",
+          "linkLabel": "Nucl. Phys. B DOI"
+        },
+        {
+          "year": "1995",
+          "author": "Carlo Rovelli & Lee Smolin（罗韦利、斯莫林）",
+          "title": "Discreteness of Area and Volume in Quantum Gravity",
+          "zhTitle": "《量子引力中面积与体积的离散性》（圈量子引力自旋网络经典）",
+          "venue": "Nuclear Physics B, Vol. 442, No. 3 (29 May 1995), pp. 593–619",
+          "url": "https://doi.org/10.1016/0550-3213(95)00150-q",
+          "linkLabel": "Nucl. Phys. B DOI"
+        },
+        {
+          "year": "1995",
+          "author": "Leonard Susskind（伦纳德·萨斯坎德）",
+          "title": "The World as a Hologram",
+          "zhTitle": "《作为全息图的世界》（全息原理奠基论文）",
+          "venue": "Journal of Mathematical Physics, Vol. 36, No. 11 (Nov. 1995), pp. 6377–6396",
+          "url": "https://doi.org/10.1063/1.531249",
+          "linkLabel": "JMP 原刊 DOI"
+        },
+        {
+          "year": "1998",
+          "author": "Juan Maldacena（胡安·马尔达西纳）",
+          "title": "The Large N Limit of Superconformal Field Theories and Supergravity",
+          "zhTitle": "《超共形场论与超引力的大 N 极限》（AdS/CFT 全息对偶里程碑）",
+          "venue": "Advances in Theoretical and Mathematical Physics, Vol. 2, No. 2 (1998), pp. 231–252",
+          "url": "https://doi.org/10.4310/atmp.1998.v2.n2.a1",
+          "linkLabel": "ATMP 1998 DOI"
+        },
+        {
+          "year": "2010",
+          "author": "Mark Van Raamsdonk（马克·范·拉姆斯东克）",
+          "title": "Building Up Spacetime with Quantum Entanglement",
+          "zhTitle": "《用量子纠缠构筑时空》（纠缠几何化代表作）",
+          "venue": "General Relativity and Gravitation, Vol. 42, No. 10 (Oct. 2010), pp. 2323–2329",
+          "url": "https://doi.org/10.1007/s10714-010-1034-0",
+          "linkLabel": "GRG 2010 DOI"
+        },
+        {
+          "year": "2013",
+          "author": "Juan Maldacena & Leonard Susskind（马尔达西纳、萨斯坎德）",
+          "title": "Cool Horizons for Entangled Black Holes",
+          "zhTitle": "《纠缠黑洞的冷视界》（提出 ER = EPR 猜想）",
+          "venue": "Fortschritte der Physik, Vol. 61, No. 9 (Sept. 2013), pp. 781–811",
+          "url": "https://doi.org/10.1002/prop.201300020",
+          "linkLabel": "Fortschr. Phys. DOI"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "2016",
+          "author": "Carlo Rovelli（卡洛·罗韦利）",
+          "title": "Reality Is Not What It Seems: The Journey to Quantum Gravity / 《现实不似你所见》",
+          "venue": "Riverhead Books / 湖南科学技术出版社（从德谟克利特到圈量子引力的优美思想史）"
+        },
+        {
+          "year": "2008",
+          "author": "Leonard Susskind（伦纳德·萨斯坎德）",
+          "title": "The Black Hole War: My Battle with Stephen Hawking to Make the World Safe for Quantum Mechanics / 《黑洞战争》",
+          "venue": "Little, Brown and Company（亲历者详述黑洞信息悖论与全息原理三十年论战）"
+        }
+      ]
     }
   }
 }

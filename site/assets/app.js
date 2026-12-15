@@ -466,6 +466,29 @@
         <circle cx="598" cy="15" r="1.8" fill="currentColor" stroke="none" opacity="0.72" />
         <circle cx="628" cy="34" r="1.5" fill="currentColor" stroke="none" opacity="0.55" />
       </svg>`,
+      vol7: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.95">
+        <!-- Vol. 7 Dawn Horizon, Twin-Temple Rift & Holographic Entanglement Crest -->
+        <!-- Left: Curved Relativity Arc & Discrete Quantum Lattice meeting at a golden gap -->
+        <path d="M 32 36 Q 92 10, 152 34" stroke-width="1.15" opacity="0.72" />
+        <path d="M 164 34 L 188 18 L 214 34 L 240 18 L 264 34" stroke-width="1.05" opacity="0.68" />
+        <line x1="158" y1="8" x2="158" y2="44" stroke-dasharray="2 3" opacity="0.52" />
+        <circle cx="158" cy="26" r="2.6" fill="currentColor" stroke="none" opacity="0.88" />
+        <!-- Center: Holographic Boundary Circle & Entanglement Geodesic Chords -->
+        <circle cx="340" cy="26" r="21" stroke-width="1.15" opacity="0.88" />
+        <path d="M 321 17 Q 340 28, 359 17" opacity="0.58" />
+        <path d="M 321 35 Q 340 24, 359 35" opacity="0.58" />
+        <path d="M 329 8 Q 340 26, 329 44" stroke-dasharray="2 3" opacity="0.48" />
+        <path d="M 351 8 Q 340 26, 351 44" stroke-dasharray="2 3" opacity="0.48" />
+        <circle cx="340" cy="26" r="2.4" fill="currentColor" stroke="none" />
+        <!-- Right: Dawn Horizon & 6-Spike JWST Starburst -->
+        <path d="M 432 42 Q 540 20, 648 42" stroke-width="1.05" opacity="0.62" />
+        <line x1="540" y1="8" x2="540" y2="34" stroke-width="1.1" opacity="0.85" />
+        <line x1="528" y1="14" x2="552" y2="28" stroke-width="1" opacity="0.72" />
+        <line x1="528" y1="28" x2="552" y2="14" stroke-width="1" opacity="0.72" />
+        <circle cx="540" cy="21" r="2.8" fill="currentColor" stroke="none" />
+        <circle cx="486" cy="28" r="1.5" fill="currentColor" stroke="none" opacity="0.55" />
+        <circle cx="594" cy="26" r="1.7" fill="currentColor" stroke="none" opacity="0.65" />
+      </svg>`,
     };
     crestEl.innerHTML = CRESTS[volumeId] || CRESTS.prologue;
   }
@@ -637,7 +660,7 @@
       { year: "1956—2012", name: "宇称破缺与标准模型", sub: "吴健雄 · 盖尔曼 · 温伯格", chapterId: "22", milestone: true },
       { year: "1912—2018", name: "宇宙膨胀与创世余晖", sub: "勒维特 · 哈勃 · 普朗克卫星", chapterId: "23", milestone: true },
       { year: "1930—2022", name: "黑洞、引力波与暗宇宙", sub: "霍金 · 鲁宾 · LIGO · EHT", chapterId: "24", milestone: true },
-      { year: "当代与未来", name: "两座圣殿的裂痕", sub: "第七卷终章待启", chapterId: null, milestone: false },
+      { year: "1972—未来", name: "两座圣殿与破晓微光", sub: "威滕 · 罗韦利 · 马尔达西纳 · 安德森", chapterId: "25", milestone: true },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {

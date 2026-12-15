@@ -144,10 +144,10 @@ VOLUMES_META = [
         "id": "vol7",
         "num": "第七卷",
         "title": "新世纪的乌云",
-        "subtitle": "未竟的统一之路",
+        "subtitle": "未竟的统一之路（全书尾声）",
         "era": "当代与未来",
         "chapters": [
-            {"id": "25", "file": None, "label": "第25回", "title": "两座圣殿的裂痕与下一场革命", "era": "待更"},
+            {"id": "25", "file": "25-第七卷-第25回-两座圣殿的裂痕与下一场革命.md", "label": "第25回", "title": "两座圣殿的裂痕与下一场革命", "hook": "普朗克尺度的世纪碰撞、弦论与圈量子引力、黑洞全息与多者异也，从米利都枯井望向下一场破晓", "era": "1972 — 未来"},
         ],
     },
 ]
@@ -157,7 +157,7 @@ def classify_image(src: str, caption: str) -> str:
     text = (src + " " + caption).lower()
     if any(k in text for k in ["portrait", "肖像", "半身像", "沉思像", "浮雕像", "kelvin", "boltzmann-portrait", "mach-portrait"]):
         return "portrait"
-    if any(k in text for k in ["telescope", "quadrant", "steam-engine", "apparatus", "lens", "voltaic-pile", "leyden-jar", "iron-ring", "faraday-disk", "horn-antenna", "望远镜", "象限仪", "蒸汽机", "实验装置", "透镜", "电堆", "莱顿瓶", "铁环", "发电机", "天线", "实物"]):
+    if any(k in text for k in ["telescope", "quadrant", "steam-engine", "apparatus", "lens", "voltaic-pile", "leyden-jar", "iron-ring", "faraday-disk", "horn-antenna", "fridge", "cryostat", "deep-field", "望远镜", "象限仪", "蒸汽机", "实验装置", "透镜", "电堆", "莱顿瓶", "铁环", "发电机", "天线", "制冷机", "实物"]):
         return "instrument"
     if any(k in text for k in ["manuscript", "principia", "fluxion", "calculus", "platonic", "mars", "cannonball", "moon", "titlepage", "grave", "interference", "arago-spot", "torsion-balance", "field-lines", "lecture", "vortices", "tartan-ribbon", "electrodynamics", "emc2", "zytglogge", "eclipse-negative", "ptr-berlin", "blackbody", "rutherford-lab", "bohr-atom-model", "franck-hertz-curve", "anderson-positron", "feynman-diagram", "higgs-cms-event", "omega-minus-bubble", "standard-model", "planck-cmb", "ligo-gw150914", "eht-m87-blackhole", "galaxy-rotation-curve", "bullet-cluster", "手稿", "扉页", "原页", "原图", "原刊", "铜版画", "轨道图", "素描", "论文", "墓碑", "实拍图", "讲座", "彩色照片", "插图", "钟楼", "底片", "老照片", "对比图", "示意图", "曲线", "费曼图", "重建图", "周期表", "全天", "波形", "黑洞照片", "观测图"]):
         return "manuscript"
