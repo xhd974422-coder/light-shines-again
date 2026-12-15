@@ -1538,6 +1538,122 @@
           "venue": "Icon Books"
         }
       ]
+    },
+    "21": {
+      "evidence": [
+        {
+          "metric": "QED 电子反常磁矩理论与实验吻合至小数点后 11 位（相对精度 < 10⁻¹¹）",
+          "detail": "1947 年兰姆测得氢原子 2S₁/₂—2P₁/₂ 能级分裂约 1057 MHz；随后朝永、施温格与费曼建立重整化 QED，如今电子反常磁矩 (g−2)/2 的理论微扰计算（已推进至五圈 12,672 幅费曼图）与彭宁阱单电子实测值吻合超过十一位有效数字，稳居人类科学史上精度最高理论。"
+        },
+        {
+          "metric": "2012 年 LHC 发现质量约 125 GeV 新玻色子（统计显著性 5.0σ—5.9σ）",
+          "detail": "2012 年 7 月 4 日 CERN 发布结果：ATLAS 与 CMS 两大独立探测器在双光子（H → γγ）与四轻子（H → ZZ* → 4ℓ）等衰变道中同时捕获显著尖峰，质量分别为 126.0 ± 0.4(stat) ± 0.4(syst) GeV（5.9σ）与 125.3 ± 0.4(stat) ± 0.5(syst) GeV（5.0σ）；此后全球联合测量精定质量约 125.1 GeV，自旋宇称为 0⁺，全面证实 BEH 希格斯机制。"
+        },
+        {
+          "metric": "杨-米尔斯场强非线性自耦合与局域规范对称的严格约束",
+          "detail": "非阿贝尔规范群 SU(N) 的场强张量 F^a_μν = ∂_μ A^a_ν − ∂_ν A^a_μ + g f^{abc} A^b_μ A^c_ν 必然包含规范玻色子的三线与四线自相互作用；在严格局域规范不变下显式质量项 m² A_μ A^μ 破坏对称性，直至 1964 年自发对称性破缺机制方在保持方程严格规范对称的前提下赋予 W± 与 Z⁰ 玻色子质量。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "人物与署名辨伪",
+          "title": "“希格斯机制”实为六个物理学家在 1964 年独立并进的成果",
+          "text": "虽然粒子最终习惯被称为“希格斯玻色子”，但 1964 年共有三组独立论文在《物理评论快报》接连发表：8 月的布鲁特（Robert Brout）与恩格勒（François Englert）、10 月的希格斯（Peter Higgs）、以及 11 月的古拉尼克-哈根-基布尔（GHK）。其中恩格勒与布鲁特发表最早，而希格斯在被《物理快报》拒稿后改投 PRL 时明确写出了预言新标量玻色子的语句；2013 年诺贝尔物理学奖由恩格勒与希格斯共享（布鲁特已于 2011 年辞世）。"
+        },
+        {
+          "tag": "历史纠偏",
+          "title": "泡利 1954 年在普林斯顿的犀利追问并非意气用事",
+          "text": "1954 年 2 月泡利在普林斯顿高等研究院接连两次打断杨振宁追问“这个场的质量是多少”，令现场极度尴尬。后世公开的泡利致派斯书信（1953 年 7 月）显示，泡利本人早已独立推导出六维卡鲁扎-克莱因框架下的非阿贝尔规范场，正因跨不过“局域规范对称迫使规范玻色子质量为零”的障碍而未发表。泡利追问直指要害，也促成了十年后自发对称性破缺与渐近自由的伟大接力。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1918",
+          "author": "Emmy Noether（埃米·诺特）",
+          "title": "Invariante Variationsprobleme",
+          "zhTitle": "《变分不变量问题》（诺特定理原刊论文）",
+          "venue": "Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Math.-Phys. Klasse, 1918, pp. 235–257",
+          "url": "https://arxiv.org/abs/physics/0503066",
+          "linkLabel": "arXiv 经典英译全文"
+        },
+        {
+          "year": "1929",
+          "author": "Hermann Weyl（赫尔曼·外尔）",
+          "title": "Elektron und Gravitation. I",
+          "zhTitle": "《电子与引力（一）》（确立量子局域相位规范原理）",
+          "venue": "Zeitschrift für Physik, Band 56 (1929), pp. 330–352",
+          "url": "https://doi.org/10.1007/bf01339504",
+          "linkLabel": "1929 原刊 DOI"
+        },
+        {
+          "year": "1949",
+          "author": "Richard P. Feynman（理查德·费曼）",
+          "title": "Space-Time Approach to Quantum Electrodynamics",
+          "zhTitle": "《量子电动力学的时空方法》（费曼图经典论文）",
+          "venue": "Physical Review, Vol. 76, No. 6 (15 Sept. 1949), pp. 769–789",
+          "url": "https://doi.org/10.1103/physrev.76.769",
+          "linkLabel": "Physical Review DOI"
+        },
+        {
+          "year": "1954",
+          "author": "Chen-Ning Yang & Robert L. Mills（杨振宁、罗伯特·米尔斯）",
+          "title": "Conservation of Isotopic Spin and Isotopic Gauge Invariance",
+          "zhTitle": "《同位旋守恒与同位旋规范不变性》（杨-米尔斯理论奠基论文）",
+          "venue": "Physical Review, Vol. 96, No. 1 (1 Oct. 1954), pp. 191–195",
+          "url": "https://doi.org/10.1103/physrev.96.191",
+          "linkLabel": "Physical Review DOI"
+        },
+        {
+          "year": "1961",
+          "author": "Yoichiro Nambu & G. Jona-Lasinio（南部阳一郎、约纳-拉西尼奥）",
+          "title": "Dynamical Model of Elementary Particles Based on an Analogy with Superconductivity. I",
+          "zhTitle": "《基于超导类比的基本粒子动力学模型（一）》",
+          "venue": "Physical Review, Vol. 122, No. 1 (1 Apr. 1961), pp. 345–358",
+          "url": "https://doi.org/10.1103/physrev.122.345",
+          "linkLabel": "Physical Review DOI"
+        },
+        {
+          "year": "1964",
+          "author": "François Englert & Robert Brout（恩格勒、布鲁特）",
+          "title": "Broken Symmetry and the Mass of Gauge Vector Mesons",
+          "zhTitle": "《破缺对称性与规范矢量介子的质量》",
+          "venue": "Physical Review Letters, Vol. 13, No. 9 (31 Aug. 1964), pp. 321–323",
+          "url": "https://doi.org/10.1103/physrevlett.13.321",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "1964",
+          "author": "Peter W. Higgs（彼得·希格斯）",
+          "title": "Broken Symmetries and the Masses of Gauge Bosons",
+          "zhTitle": "《破缺对称性与规范玻色子的质量》（预言希格斯玻色子）",
+          "venue": "Physical Review Letters, Vol. 13, No. 16 (19 Oct. 1964), pp. 508–509",
+          "url": "https://doi.org/10.1103/physrevlett.13.508",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "2012",
+          "author": "ATLAS Collaboration & CMS Collaboration（欧洲核子研究中心 ATLAS 与 CMS 合作组）",
+          "title": "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC / Observation of a new boson at a mass of 125 GeV with the CMS experiment",
+          "zhTitle": "《大型强子对撞机 ATLAS 与 CMS 发现质量约 125 GeV 新玻色子》",
+          "venue": "Physics Letters B, Vol. 716 (17 Sept. 2012), pp. 1–29 & pp. 30–61",
+          "url": "https://doi.org/10.1016/j.physletb.2012.08.020",
+          "linkLabel": "PLB 2012 原刊 DOI"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "2008",
+          "author": "Frank Close（弗兰克·克洛斯）",
+          "title": "The Infinity Puzzle: Quantum Field Theory and the Hunt for an Orderly Universe / 《无穷大之谜》",
+          "venue": "Oxford University Press（完整梳理重整化、杨-米尔斯场与希格斯机制的半世纪探索史）"
+        },
+        {
+          "year": "1994",
+          "author": "Silvan S. Schweber（西尔万·施韦伯）",
+          "title": "QED and the Men Who Made It: Dyson, Feynman, Schwinger, and Tomonaga / 《QED 与它的缔造者们》",
+          "venue": "Princeton University Press"
+        }
+      ]
     }
   }
 }

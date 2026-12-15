@@ -443,6 +443,29 @@
         <line x1="614" y1="18" x2="614" y2="34" stroke-width="0.8" opacity="0.34" />
         <line x1="626" y1="20" x2="626" y2="32" stroke-width="0.7" opacity="0.28" />
       </svg>`,
+      vol6: `<svg viewBox="0 0 680 52" fill="none" stroke="currentColor" stroke-width="0.95">
+        <!-- Vol. 6 Symmetry, Gauge Field & Cosmic Horizon Crest -->
+        <!-- Left: Symmetry Mexican-Hat potential curve (spontaneous symmetry breaking) -->
+        <path d="M 28 14 C 54 14, 62 42, 92 42 C 112 42, 122 24, 142 24 C 162 24, 172 42, 192 42 C 222 42, 230 14, 256 14" stroke-width="1.05" opacity="0.62" />
+        <line x1="142" y1="10" x2="142" y2="44" stroke-dasharray="2 4" opacity="0.34" />
+        <circle cx="192" cy="39" r="2.6" fill="currentColor" stroke="none" opacity="0.85" />
+        <!-- Center: Collider Ring & Feynman Gauge Boson Exchange Vertex -->
+        <circle cx="340" cy="26" r="22" stroke-dasharray="3 4" opacity="0.45" />
+        <line x1="300" y1="11" x2="320" y2="26" stroke-width="1.15" opacity="0.85" />
+        <line x1="300" y1="41" x2="320" y2="26" stroke-width="1.15" opacity="0.85" />
+        <path d="M 320 26 Q 325 18, 330 26 T 340 26 T 350 26 T 360 26" stroke-width="1.2" opacity="0.92" />
+        <line x1="360" y1="26" x2="380" y2="11" stroke-width="1.15" opacity="0.85" />
+        <line x1="360" y1="26" x2="380" y2="41" stroke-width="1.15" opacity="0.85" />
+        <circle cx="320" cy="26" r="2.3" fill="currentColor" stroke="none" />
+        <circle cx="360" cy="26" r="2.3" fill="currentColor" stroke="none" />
+        <!-- Right: Expanding Cosmic Horizon Arcs & Distant Galaxies -->
+        <path d="M 424 26 Q 478 8, 532 26 T 640 26" stroke-dasharray="2 5" opacity="0.38" />
+        <circle cx="532" cy="26" r="18" opacity="0.42" />
+        <circle cx="532" cy="26" r="10" stroke-dasharray="2 3" opacity="0.58" />
+        <circle cx="532" cy="26" r="2.6" fill="currentColor" stroke="none" />
+        <circle cx="598" cy="15" r="1.8" fill="currentColor" stroke="none" opacity="0.72" />
+        <circle cx="628" cy="34" r="1.5" fill="currentColor" stroke="none" opacity="0.55" />
+      </svg>`,
     };
     crestEl.innerHTML = CRESTS[volumeId] || CRESTS.prologue;
   }
@@ -610,7 +633,8 @@
       { year: "1911—1914", name: "原子核与玻尔原子", sub: "卢瑟福 · 玻尔", chapterId: "18", milestone: false },
       { year: "1925—1932", name: "量子力学与反物质", sub: "海森堡 · 薛定谔 · 狄拉克", chapterId: "19", milestone: true },
       { year: "1927—2022", name: "量子大论战与纠缠", sub: "爱因斯坦 · 玻尔 · 贝尔", chapterId: "20", milestone: true },
-      { year: "1948—2019", name: "标准模型与大爆炸", sub: "第六卷待启", chapterId: null, milestone: false },
+      { year: "1918—2012", name: "对称、规范场与希格斯", sub: "诺特 · 杨振宁 · 希格斯", chapterId: "21", milestone: true },
+      { year: "1956—2019", name: "标准模型与宇宙史诗", sub: "第六卷连载中", chapterId: null, milestone: false },
     ];
     const chronoEl = document.getElementById("chronology-track");
     if (chronoEl) {
