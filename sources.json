@@ -1895,6 +1895,131 @@
           "venue": "Fourth Estate（从古希腊到 COBE 详述大爆炸范式逆袭史）"
         }
       ]
+    },
+    "24": {
+      "evidence": [
+        {
+          "metric": "GW150914 引力波实测：应变峰值 ~1.0 × 10⁻²¹，汉福德与利文斯顿相差 6.9 ms",
+          "detail": "2015 年 9 月 14 日先进 LIGO 两座相距 3002 km 的 4 公里激光干涉仪首次直接捕获 13 亿光年外双黑洞合并信号（36 M☉ + 29 M☉ → 62 M☉，约 3 M☉ 质量化作引力波辐射），信号频率在 0.2 秒内由 35 Hz 攀升至 250 Hz，统计显著性超过 5.1σ。"
+        },
+        {
+          "metric": "M87* 黑洞直接成像（2019）：角直径 42 ± 3 微角秒，质量 6.5 × 10⁹ M☉",
+          "detail": "事件视界望远镜（EHT）利用全球 8 座 1.3 mm 射电望远镜组成地球口径干涉阵列，首次在 5500 万光年外的 M87 星系中心直接拍出不对称发光环与暗影，其角尺度与广义相对论对 65 亿倍太阳质量克尔黑洞的预言精准吻合。"
+        },
+        {
+          "metric": "星系平坦旋转曲线（1970–1980）与 Ia 型超新星加速膨胀（1998）",
+          "detail": "薇拉·鲁宾与福特对仙女座及数十个旋涡星系外缘旋转速度的观测打破开普勒下降预期，结合 2006 年子弹星系团引力透镜-X射线分离铁证确立非重子暗物质；1998 年两组高红移 Ia 型超新星团队发现遥远超新星暗于减速宇宙预期约 25%，确立宇宙加速膨胀与暗能量主导地位。"
+        }
+      ],
+      "notes": [
+        {
+          "tag": "历史细节考辨",
+          "title": "“黑洞”一词并非由爱因斯坦或奥本海默提出，而是 1960 年代兴起",
+          "text": "史瓦西（1916）与奥本海默–斯奈德（1939）原论文中均未使用“黑洞”一词，苏联学界长期称之为“冻结星（frozen stars）”。该词最早见于 1964 年《科学新闻通讯》记者 Ann Ewing 对美国科学促进会会议的报道，1967 年底物理学家约翰·惠勒（John Wheeler）在哥伦比亚大学演讲中正式采纳并广为传播，自此成为物理学最响亮的专有名词。"
+        },
+        {
+          "tag": "物理直觉纠偏",
+          "title": "星系旋转曲线的暗物质替代理论（MOND）为何在子弹星系团遇挫？",
+          "text": "面对星系外缘平坦旋转曲线，1983 年莫德海·米尔格罗姆（Mordehai Milgrom）曾提出“修正牛顿动力学（MOND）”，尝试在极低加速度下改写引力公式而无需引入暗物质。MOND 在单个星系拟合上颇具成效，但在 2006 年子弹星系团（1E 0657-56）碰撞观测中，强引力透镜重建出的质量中心与占普通物质绝对主体的炽热 X 射线气体明显分离，同时 CMB 声学峰第三峰高度亦要求大量不参与电磁作用的非重子暗物质存在，使冷暗物质（ΛCDM）成为当代宇宙学标准框架。"
+        }
+      ],
+      "primary": [
+        {
+          "year": "1931",
+          "author": "Subrahmanyan Chandrasekhar（钱德拉塞卡）",
+          "title": "The Maximum Mass of Ideal White Dwarfs",
+          "zhTitle": "《理想白矮星的最大质量》（钱德拉塞卡极限奠基论文）",
+          "venue": "The Astrophysical Journal, Vol. 74 (July 1931), pp. 81–82",
+          "url": "https://doi.org/10.1086/143324",
+          "linkLabel": "ApJ 原刊 DOI"
+        },
+        {
+          "year": "1939",
+          "author": "J. R. Oppenheimer & H. Snyder（奥本海默、斯奈德）",
+          "title": "On Continued Gravitational Contraction",
+          "zhTitle": "《论持续的引力收缩》（现代黑洞坍缩理论开山论文）",
+          "venue": "Physical Review, Vol. 56, No. 5 (1 Sept. 1939), pp. 455–459",
+          "url": "https://doi.org/10.1103/physrev.56.455",
+          "linkLabel": "Physical Review DOI"
+        },
+        {
+          "year": "1965",
+          "author": "Roger Penrose（罗杰·彭罗斯）",
+          "title": "Gravitational Collapse and Space-Time Singularities",
+          "zhTitle": "《引力坍缩与时空奇点》（彭罗斯奇点定理）",
+          "venue": "Physical Review Letters, Vol. 14, No. 3 (18 Jan. 1965), pp. 57–59",
+          "url": "https://doi.org/10.1103/physrevlett.14.57",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "1970",
+          "author": "Vera C. Rubin & W. Kent Ford Jr.（薇拉·鲁宾、肯特·福特）",
+          "title": "Rotation of the Andromeda Nebula from a Spectroscopic Survey of Emission Regions",
+          "zhTitle": "《仙女座星云发射区光谱巡天测得的星系旋转》（暗物质平坦旋转曲线经典）",
+          "venue": "The Astrophysical Journal, Vol. 159 (Feb. 1970), pp. 379–403",
+          "url": "https://doi.org/10.1086/150317",
+          "linkLabel": "ApJ 原刊 DOI"
+        },
+        {
+          "year": "1974",
+          "author": "Stephen W. Hawking（斯蒂芬·霍金）",
+          "title": "Black hole explosions?",
+          "zhTitle": "《黑洞爆炸？》（首次提出霍金辐射与黑洞蒸发）",
+          "venue": "Nature, Vol. 248, No. 5443 (1 Mar. 1974), pp. 30–31",
+          "url": "https://doi.org/10.1038/248030a0",
+          "linkLabel": "Nature 1974 DOI"
+        },
+        {
+          "year": "1998",
+          "author": "Adam G. Riess, Brian P. Schmidt et al.（高红移超新星搜寻组）",
+          "title": "Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant",
+          "zhTitle": "《来自超新星的宇宙加速膨胀与宇宙学常数观测证据》",
+          "venue": "The Astronomical Journal, Vol. 116, No. 3 (Sept. 1998), pp. 1009–1038",
+          "url": "https://doi.org/10.1086/300499",
+          "linkLabel": "AJ 原刊 DOI"
+        },
+        {
+          "year": "1999",
+          "author": "Saul Perlmutter et al.（超新星宇宙学计划合作组）",
+          "title": "Measurements of Ω and Λ from 42 High-Redshift Supernovae",
+          "zhTitle": "《基于 42 颗高红移超新星对 Ω 与 Λ 的测量》（独立证实宇宙加速膨胀）",
+          "venue": "The Astrophysical Journal, Vol. 517, No. 2 (1 June 1999), pp. 565–586",
+          "url": "https://doi.org/10.1086/307221",
+          "linkLabel": "ApJ 原刊 DOI"
+        },
+        {
+          "year": "2016",
+          "author": "B. P. Abbott et al.（LIGO 科学合作组与 Virgo 合作组）",
+          "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+          "zhTitle": "《双黑洞合并产生的引力波观测》（GW150914 发现原刊）",
+          "venue": "Physical Review Letters, Vol. 116, No. 6 (11 Feb. 2016), 061102",
+          "url": "https://doi.org/10.1103/PhysRevLett.116.061102",
+          "linkLabel": "PRL 原刊 DOI"
+        },
+        {
+          "year": "2019",
+          "author": "The Event Horizon Telescope Collaboration（事件视界望远镜合作组）",
+          "title": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole",
+          "zhTitle": "《事件视界望远镜首批 M87 结果（一）：超大质量黑洞的阴影》",
+          "venue": "The Astrophysical Journal Letters, Vol. 875, No. 1 (10 Apr. 2019), L1",
+          "url": "https://doi.org/10.3847/2041-8213/ab0ec7",
+          "linkLabel": "ApJ Letters DOI"
+        }
+      ],
+      "secondary": [
+        {
+          "year": "1994",
+          "author": "Kip S. Thorne（基普·索恩）",
+          "title": "Black Holes and Time Warps: Einstein's Outrageous Legacy / 《黑洞与时间弯曲》",
+          "venue": "W. W. Norton & Company（亲历者详述黑洞、霍金辐射与 LIGO 诞生史）"
+        },
+        {
+          "year": "2016",
+          "author": "Janna Levin（珍娜·莱文）",
+          "title": "Black Hole Blues and Other Songs from Outer Space / 《黑洞蓝调》",
+          "venue": "Alfred A. Knopf（纪实记录人类耗时半世纪捕猎引力波的悲欢征程）"
+        }
+      ]
     }
   }
 }
