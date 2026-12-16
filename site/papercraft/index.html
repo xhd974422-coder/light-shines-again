@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星海漫步 · 26 回手工立体书展厅 — DSH 物理学史典藏馆</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #ddd2ba;
+    font-family: "Songti SC", "Noto Serif SC", Georgia, "Times New Roman", serif;
+    color: #2d2018;
+    user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+
+  .paper-ui { position: fixed; z-index: 20; pointer-events: none; transition: opacity 0.35s ease, transform 0.28s ease; }
+  body.is-capture .paper-ui { display: none !important; }
+
+  /* 左上角极轻巧的当前纪元印签（绝不挡视野） */
+  .era-badge {
+    top: 14px; left: 16px;
+    background: rgba(246, 239, 224, 0.88);
+    border: 1px solid #5a402c;
+    box-shadow: 2px 3px 0 rgba(42, 24, 12, 0.16);
+    padding: 6px 12px 6px 15px;
+    pointer-events: none;
+  }
+  .era-badge::after {
+    content: ""; position: absolute; left: 6px; top: 7px; bottom: 7px; width: 3px;
+    background: var(--vol-color, #ba5a3c);
+  }
+  .era-vol { font-size: 13.5px; font-weight: 700; color: #241811; line-height: 1.2; }
+  .era-sub { font-size: 11px; color: #6c4f38; margin-top: 2px; }
+
+  /* 右上角极简 3 枚印章小按钮（无任何底部条幅！） */
+  .top-tools {
+    top: 14px; right: 16px;
+    display: flex; gap: 6px; align-items: center;
+    pointer-events: auto;
+  }
+  .seal-btn {
+    appearance: none;
+    background: rgba(246, 239, 224, 0.92);
+    border: 1px solid #5a402c;
+    box-shadow: 2px 3px 0 rgba(42, 24, 12, 0.18);
+    color: #2d2018;
+    font: 600 12px/1.2 "Songti SC", "Noto Serif SC", Georgia, serif;
+    padding: 6px 11px; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.12s ease, color 0.15s ease;
+  }
+  .seal-btn:hover { background: #e8d8b6; transform: translateY(-1px); }
+  .seal-btn.active { background: #283b5c; color: #f7efe0; border-color: #1c2a42; }
+
+  /* 刚入场时的温柔浮标提示（移动小人后自动淡隐） */
+  .walk-hint {
+    left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: rgba(34, 23, 16, 0.66);
+    color: #fbf3e2;
+    border: 1px solid rgba(237, 209, 138, 0.42);
+    padding: 7px 16px;
+    font-size: 12.5px; letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .walk-hint.faded { opacity: 0; transform: translateX(-50%) translateY(8px); }
+
+  /* 小人走近某一回立体书时，顶部居中优雅弹出的“翻阅此回书签” */
+  .chapter-portal {
+    top: 16px; left: 50%; transform: translateX(-50%) translateY(-14px);
+    opacity: 0; pointer-events: none;
+    background: rgba(247, 240, 225, 0.96);
+    border: 1.5px solid #4a3525;
+    box-shadow: 4px 5px 0 rgba(42, 24, 12, 0.26);
+    padding: 11px 16px 12px 18px;
+    min-width: 340px; max-width: min(520px, calc(100vw - 260px));
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .chapter-portal::before {
+    content: ""; position: absolute; inset: 3px;
+    border: 1px solid rgba(188, 142, 66, 0.5);
+    pointer-events: none;
+  }
+  .chapter-portal.visible {
+    opacity: 1; pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .cp-info { min-width: 0; }
+  .cp-kicker { font-size: 11px; letter-spacing: 0.1em; color: #7c5230; }
+  .cp-title { font-size: 16.5px; font-weight: 700; color: #221710; margin-top: 2px; line-height: 1.25; }
+  .cp-hook { font-size: 12px; color: #5a4230; margin-top: 3px; line-height: 1.4; }
+  .cp-enter {
+    appearance: none; flex-shrink: 0;
+    background: #ba5a3c; color: #fcf5e8; border: 1px solid #7c3520;
+    box-shadow: 2px 2px 0 rgba(58, 30, 14, 0.25);
+    font: 700 12.5px/1.2 "Songti SC", "Noto Serif SC", Georgia, serif;
+    padding: 8px 13px; cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .cp-enter:hover { background: #a1482d; transform: translateY(-1px); }
+  .cp-progress {
+    position: absolute; left: 0; bottom: 0; height: 3px; width: 0%;
+    background: #ffd978; transition: width 0.06s linear;
+  }
+
+  /* 折叠式 26 回星图速达古卷抽屉（平时完全隐藏，点右上角“26回星图”才展开） */
+  .atlas-drawer {
+    top: 56px; right: 16px;
+    width: 330px; max-height: calc(100vh - 76px);
+    background: rgba(247, 240, 226, 0.96);
+    border: 1.5px solid #4a3525;
+    box-shadow: 5px 6px 0 rgba(42, 24, 12, 0.28);
+    padding: 12px 14px;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .atlas-drawer[hidden] { display: none; }
+  .atlas-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 8px; margin-bottom: 8px;
+    border-bottom: 1px dashed rgba(91, 65, 45, 0.35);
+    font-size: 13px; font-weight: 700; color: #241811;
+  }
+  .atlas-vol-title {
+    font-size: 11.5px; font-weight: 700; color: #7c5230;
+    margin: 9px 0 4px; letter-spacing: 0.06em;
+  }
+  .atlas-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 4px 6px; margin-bottom: 3px;
+    border: 1px solid transparent;
+    cursor: pointer; font-size: 12px; color: #2d2018;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .atlas-row:hover { background: #ebe0c6; border-color: rgba(107, 79, 58, 0.35); }
+  .atlas-row.here { background: #283b5c; color: #f7efe0; }
+  .atlas-row-num { font-weight: 700; flex-shrink: 0; min-width: 42px; }
+  .atlas-row-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  @media (max-width: 780px) {
+    .chapter-portal { top: 58px; min-width: 0; width: calc(100vw - 24px); max-width: none; }
+    .walk-hint { font-size: 11.5px; padding: 6px 12px; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "papercraft/": "./"
+  }
+}
+</script>
+</head>
+<body>
+  <div class="paper-ui era-badge" id="eraBadge">
+    <div class="era-vol" id="eraVol">序幕 · 仰望星空</div>
+    <div class="era-sub" id="eraSub">已探索 1 / 26 回立体书驿站</div>
+  </div>
+
+  <div class="paper-ui chapter-portal" id="chapterPortal">
+    <div class="cp-info">
+      <div class="cp-kicker" id="cpKicker">第一卷 · 经典力学的诞生</div>
+      <div class="cp-title" id="cpTitle">第1回 · 哥白尼的临终之书与第谷的黄金鼻子</div>
+      <div class="cp-hook" id="cpHook">走入书页光环停留片刻，或按 Enter 直接翻开正文</div>
+    </div>
+    <button class="cp-enter" id="cpEnterBtn" type="button">
+      翻开正文 →
+      <span class="cp-progress" id="cpProgress"></span>
+    </button>
+  </div>
+
+  <div class="paper-ui top-tools">
+    <button class="seal-btn" id="btnAtlas" type="button">26回星图</button>
+    <button class="seal-btn" id="btnAudio" type="button">配乐：关</button>
+    <a class="seal-btn" id="standaloneBack" href="../index.html" hidden>← 典藏馆</a>
+    <button class="seal-btn" id="btnFullscreen" type="button">全屏</button>
+  </div>
+
+  <div class="paper-ui atlas-drawer" id="atlasDrawer" hidden>
+    <div class="atlas-head">
+      <span>物理学史 26 回星图速达</span>
+      <span style="font-size:11px;font-weight:400;color:#6c4f38">点击瞬移小人</span>
+    </div>
+    <div id="atlasList"></div>
+  </div>
+
+  <div class="paper-ui walk-hint" id="walkHint">
+    用 WASD / 方向键 或 直接点击地面，带着小读者漫步 26 回立体书 · 步入书页圆盘即可进入正文
+  </div>
+
+  <script>
+    if (new URLSearchParams(location.search).has('capture')) {
+      document.body.classList.add('is-capture');
+    }
+    if (window.parent === window) {
+      const back = document.getElementById('standaloneBack');
+      if (back) back.hidden = false;
+    }
+  </script>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

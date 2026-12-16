@@ -5,3 +5,6 @@ __pycache__/
 .venv-tts/
 .models/
 audio/cache_*/
+.venv-papercraft/
+papercraft-demo/
+papercraft-epic/

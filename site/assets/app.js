@@ -88,6 +88,16 @@
   const viewGallery = document.getElementById("view-gallery");
   const viewSources = document.getElementById("view-sources");
   const viewObservatory = document.getElementById("view-observatory");
+  const viewPapercraft = document.getElementById("view-papercraft");
+  const papercraftFrame = document.getElementById("papercraft-frame");
+  const papercraftLoading = document.getElementById("papercraft-loading");
+  let papercraftLoaded = false;
+
+  if (papercraftFrame) {
+    papercraftFrame.addEventListener("load", () => {
+      if (papercraftLoading) papercraftLoading.hidden = true;
+    });
+  }
 
   const observatory = window.CelestialObservatory
     ? new window.CelestialObservatory({
@@ -1399,7 +1409,9 @@
     viewGallery.hidden = view !== "gallery";
     if (viewSources) viewSources.hidden = view !== "sources";
     if (viewObservatory) viewObservatory.hidden = view !== "observatory";
+    if (viewPapercraft) viewPapercraft.hidden = view !== "papercraft";
     document.body.classList.toggle("view-is-observatory", view === "observatory");
+    document.body.classList.toggle("view-is-papercraft", view === "papercraft");
 
     navTabs.forEach((tab) => {
       tab.classList.toggle("active", tab.dataset.view === view);
@@ -1410,6 +1422,18 @@
     if (observatory) {
       if (view === "observatory") observatory.activate();
       else observatory.deactivate();
+    }
+    if (papercraftFrame) {
+      if (view === "papercraft") {
+        if (!papercraftLoaded) {
+          papercraftLoaded = true;
+          papercraftFrame.src = papercraftFrame.dataset.src || "papercraft/index.html";
+        } else {
+          papercraftFrame.contentWindow?.postMessage({ type: "dsh-papercraft-resume" }, "*");
+        }
+      } else if (papercraftLoaded) {
+        papercraftFrame.contentWindow?.postMessage({ type: "dsh-papercraft-pause" }, "*");
+      }
     }
     if (view !== "reader") {
       stopChapterAudio();
@@ -1433,6 +1457,15 @@
     switchView("home");
   });
   document.getElementById("btn-open-gallery").addEventListener("click", () => switchView("gallery"));
+  document.getElementById("btn-open-papercraft")?.addEventListener("click", () => switchView("papercraft"));
+
+  window.addEventListener("message", (ev) => {
+    const msg = ev.data;
+    if (!msg || typeof msg !== "object") return;
+    if (msg.type === "dsh-open-chapter" && msg.chapterId) {
+      openChapter(String(msg.chapterId));
+    }
+  });
 
   const heroPlate = document.querySelector(".museum-frame-hero, .hero-plate");
   if (heroPlate) {
@@ -1779,6 +1812,7 @@
     else if (hash === "gallery") switchView("gallery", false);
     else if (hash === "sources") switchView("sources", false);
     else if (hash === "observatory") switchView("observatory", false);
+    else if (hash === "papercraft") switchView("papercraft", false);
     else if (hash === "reader") openChapter(currentChapterId, false);
     else switchView("home", false);
   }

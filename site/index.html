@@ -254,6 +254,7 @@
         <button class="nav-tab" data-view="gallery">馆藏图录 <span id="nav-gallery-count" class="nav-count"></span></button>
         <button class="nav-tab" data-view="sources">文献总录 <span id="nav-sources-count" class="nav-count"></span></button>
         <button class="nav-tab nav-tab-obs" data-view="observatory">穹顶观星台</button>
+        <button class="nav-tab nav-tab-paper" data-view="papercraft">立体书展厅</button>
       </nav>
 
       <div class="topbar-right">
@@ -337,6 +338,7 @@
           </p>
           <div class="hero-actions">
             <button id="btn-primary-read" class="btn-primary">翻开序幕</button>
+            <button id="btn-open-papercraft" class="btn-secondary">漫游 3D 立体书</button>
             <button id="btn-open-gallery" class="btn-secondary">步入馆藏图录</button>
           </div>
           <div id="hero-meta" class="hero-meta"></div>
@@ -622,6 +624,24 @@
           <div id="obs-theater-grid" class="nasa-grid"></div>
         </div>
       </div>
+    </section>
+
+    <!-- VIEW 6: 3D HANDCRAFTED PAPERCRAFT POP-UP EXHIBITION -->
+    <section id="view-papercraft" class="view view-papercraft" hidden aria-label="七卷立体书展厅">
+      <div id="papercraft-loading" class="papercraft-loading" aria-live="polite">
+        <div class="papercraft-loading-card">
+          <div class="papercraft-loading-kicker">HANDCRAFTED POP-UP STORYBOOK · THREE.JS</div>
+          <div class="papercraft-loading-title">正在展开七卷手工立体书星图长廊…</div>
+          <div class="papercraft-loading-sub">320 件分层卡纸建筑与科学装置正在印刷折叠</div>
+        </div>
+      </div>
+      <iframe
+        id="papercraft-frame"
+        class="papercraft-frame"
+        title="宇宙的底层代码 · 七卷手工立体书 3D 交互展厅"
+        data-src="papercraft/index.html"
+        allow="fullscreen"
+      ></iframe>
     </section>
 
   </main>
