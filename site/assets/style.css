@@ -4021,6 +4021,1026 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+/* ============================================================
+   VIEW 5: CELESTIAL DOME OBSERVATORY (穹顶观星台)
+   Archival Prussian indigo sky, fine brass instrument rules, serif labels
+   ============================================================ */
+body.view-is-observatory {
+  background-color: #040812;
+  overflow: hidden;
+}
+
+body.view-is-observatory.obs-theater-open {
+  overflow-y: auto;
+}
+
+body.view-is-observatory::before {
+  opacity: 0;
+}
+
+body.view-is-observatory .topbar {
+  background-color: rgba(6, 12, 24, 0.88);
+  border-bottom-color: rgba(212, 175, 106, 0.22);
+  color: #efe7d5;
+}
+
+body.view-is-observatory .brand-name,
+body.view-is-observatory .nav-tab,
+body.view-is-observatory .tool-btn {
+  color: rgba(239, 231, 213, 0.78);
+}
+
+body.view-is-observatory .nav-tab:hover,
+body.view-is-observatory .tool-btn:hover {
+  color: #fff6e0;
+  border-color: rgba(212, 175, 106, 0.42);
+}
+
+body.view-is-observatory .nav-tab.active {
+  color: #f3d58d;
+  border-bottom-color: #d4af6a;
+}
+
+body.view-is-observatory .tool-btn {
+  background-color: rgba(16, 26, 46, 0.65);
+  border-color: rgba(212, 175, 106, 0.22);
+}
+
+body.obs-zen-active .topbar {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  transition: transform 320ms var(--ease), opacity 320ms var(--ease);
+}
+
+.view-observatory {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  background: #040812;
+  color: #f2ead8;
+}
+
+.view-observatory.is-zen {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  z-index: 300;
+}
+
+/* Mode Bar: Real-Time Dome vs. NASA Deep-Space Theater */
+.obs-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 44px;
+  padding: 0 20px;
+  background: rgba(5, 10, 20, 0.94);
+  border-bottom: 1px solid rgba(212, 175, 106, 0.20);
+  font-family: var(--font-ui);
+}
+
+.obs-mode-switch {
+  display: inline-flex;
+  border: 1px solid rgba(212, 175, 106, 0.34);
+  background: rgba(12, 22, 40, 0.72);
+}
+
+.obs-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  background: transparent;
+  border: none;
+  color: rgba(239, 231, 213, 0.72);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.obs-mode-btn:hover {
+  color: #fff6e0;
+}
+
+.obs-mode-btn.active {
+  background: rgba(212, 175, 106, 0.22);
+  color: #f9e1a0;
+}
+
+.obs-mode-count {
+  font-family: var(--font-latin);
+  font-size: 11px;
+  color: #d4af6a;
+}
+
+.obs-mode-credit {
+  font-size: 11.5px;
+  color: rgba(190, 200, 218, 0.65);
+  letter-spacing: 0.02em;
+}
+
+.view-observatory.is-zen .obs-mode-bar {
+  display: none;
+}
+
+.obs-stage-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 104px);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.view-observatory.is-zen .obs-stage-wrap {
+  height: 100vh;
+}
+
+.obs-gl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.obs-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.obs-canvas:active {
+  cursor: grabbing;
+}
+
+/* Top HUD Bar */
+.obs-hud-top {
+  position: absolute;
+  z-index: 10;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+}
+
+.obs-hud-brand {
+  pointer-events: auto;
+  padding: 9px 14px;
+  background: rgba(6, 12, 24, 0.72);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.obs-kicker {
+  font-family: var(--font-latin);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(212, 175, 106, 0.82);
+  margin-bottom: 2px;
+}
+
+.obs-hud-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.obs-hud-title-row h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #f6eedc;
+  line-height: 1.2;
+}
+
+.obs-time-badge {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(226, 206, 160, 0.9);
+  letter-spacing: 0.02em;
+}
+
+.obs-hud-controls {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: rgba(6, 12, 24, 0.76);
+  border: 1px solid rgba(212, 175, 106, 0.26);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-ui);
+}
+
+.obs-select {
+  background-color: rgba(15, 26, 46, 0.88);
+  color: #f2ead8;
+  border: 1px solid rgba(212, 175, 106, 0.30);
+  padding: 5px 8px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.obs-select:hover,
+.obs-select:focus {
+  border-color: rgba(232, 198, 126, 0.72);
+  outline: none;
+}
+
+.obs-select option {
+  background: #0b1526;
+  color: #f2ead8;
+}
+
+.obs-btn {
+  background: rgba(15, 26, 46, 0.72);
+  color: rgba(242, 234, 216, 0.84);
+  border: 1px solid rgba(212, 175, 106, 0.24);
+  padding: 5px 9px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.obs-btn:hover {
+  background: rgba(28, 46, 78, 0.88);
+  border-color: rgba(226, 192, 118, 0.6);
+  color: #fff8e6;
+}
+
+.obs-btn.active {
+  background: rgba(212, 175, 106, 0.2);
+  border-color: rgba(226, 192, 118, 0.72);
+  color: #f8e2a6;
+}
+
+.obs-btn-icon {
+  padding: 5px 7px;
+  font-weight: 600;
+}
+
+.obs-btn-zen {
+  border-color: rgba(212, 175, 106, 0.55);
+  color: #f5da96;
+}
+
+.obs-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(212, 175, 106, 0.24);
+  margin: 0 2px;
+}
+
+/* Daytime Banner */
+.obs-day-banner {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  background: rgba(8, 16, 32, 0.84);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: #f2ead8;
+  z-index: 8;
+}
+
+.obs-day-btn {
+  background: rgba(212, 175, 106, 0.22);
+  border: 1px solid #d4af6a;
+  color: #fff3d1;
+  padding: 4px 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.obs-day-btn:hover {
+  background: rgba(212, 175, 106, 0.36);
+}
+
+/* Right Archival Star Card */
+.obs-star-card {
+  position: absolute;
+  top: 72px;
+  right: 18px;
+  width: 320px;
+  max-height: calc(100% - 152px);
+  overflow-y: auto;
+  padding: 14px 16px 14px;
+  background: rgba(7, 14, 28, 0.88);
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  z-index: 12;
+  transition: opacity 240ms var(--ease), transform 240ms var(--ease);
+}
+
+.obs-card-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  color: rgba(242, 234, 216, 0.78);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.obs-card-close:hover {
+  border-color: #e4c174;
+  color: #fff8e6;
+}
+
+.obs-card-kicker {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(212, 175, 106, 0.86);
+  margin-bottom: 4px;
+}
+
+.obs-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: #faf3e3;
+  line-height: 1.3;
+  padding-right: 26px;
+}
+
+.obs-card-latin {
+  font-family: var(--font-latin);
+  font-size: 12px;
+  color: rgba(196, 206, 224, 0.74);
+  margin: 2px 0 10px;
+}
+
+.obs-card-poetic {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-left: 2px solid #d4af6a;
+  background: rgba(212, 175, 106, 0.08);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #f3dfb1;
+}
+
+.obs-card-desc {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(238, 232, 218, 0.9);
+}
+
+.obs-card-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  border-top: 1px solid rgba(212, 175, 106, 0.2);
+  padding-top: 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+
+.obs-card-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.obs-card-meta dt {
+  color: rgba(188, 198, 214, 0.68);
+  flex-shrink: 0;
+}
+
+.obs-card-meta dd {
+  margin: 0;
+  color: #f2ead8;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.obs-card-goto {
+  margin-top: 14px;
+  width: 100%;
+  padding: 9px 12px;
+  background: rgba(212, 175, 106, 0.18);
+  border: 1px solid rgba(226, 192, 118, 0.72);
+  color: #fff3d1;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease);
+}
+
+.obs-card-goto:hover {
+  background: rgba(212, 175, 106, 0.34);
+}
+
+/* Bottom Historical Astronomy Nights Dock */
+.obs-hud-bottom {
+  position: absolute;
+  z-index: 10;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+}
+
+.obs-night-note {
+  pointer-events: auto;
+  max-width: 680px;
+  padding: 10px 14px;
+  background: rgba(6, 12, 24, 0.78);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  border-left: 3px solid #d4af6a;
+  backdrop-filter: blur(10px);
+}
+
+.obs-note-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.obs-note-era {
+  font-family: var(--font-latin);
+  font-size: 11px;
+  padding: 1px 6px;
+  background: rgba(212, 175, 106, 0.2);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  color: #f6dc9c;
+}
+
+.obs-note-head strong {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: #faf3e3;
+}
+
+.obs-note-sub {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: rgba(196, 206, 224, 0.72);
+}
+
+.obs-note-body {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: rgba(238, 232, 218, 0.88);
+}
+
+.obs-note-goto {
+  margin-top: 7px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 106, 0.5);
+  color: #f4d892;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.obs-note-goto:hover {
+  background: rgba(212, 175, 106, 0.22);
+}
+
+.obs-history-wrap {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: rgba(6, 12, 24, 0.82);
+  border: 1px solid rgba(212, 175, 106, 0.26);
+  backdrop-filter: blur(10px);
+}
+
+.obs-history-label {
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(212, 175, 106, 0.85);
+  padding-right: 8px;
+  border-right: 1px solid rgba(212, 175, 106, 0.24);
+}
+
+.obs-history-bar {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 1px;
+}
+
+.obs-night-pill {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  background: rgba(15, 26, 46, 0.68);
+  border: 1px solid rgba(212, 175, 106, 0.22);
+  color: rgba(238, 232, 218, 0.82);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.obs-night-pill:hover {
+  background: rgba(28, 46, 78, 0.86);
+  border-color: rgba(226, 192, 118, 0.56);
+  color: #fff8e6;
+}
+
+.obs-night-pill.active {
+  background: rgba(212, 175, 106, 0.22);
+  border-color: #e4c174;
+  color: #fff6dc;
+}
+
+.obs-pill-era {
+  font-family: var(--font-latin);
+  font-size: 10.5px;
+  color: #e2be72;
+}
+
+/* Zen Lights-Out State */
+.obs-exit-zen {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 6px 14px;
+  background: rgba(6, 12, 24, 0.55);
+  border: 1px solid rgba(212, 175, 106, 0.34);
+  color: rgba(242, 234, 216, 0.72);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease), border-color 160ms var(--ease);
+  z-index: 20;
+}
+
+.obs-exit-zen:hover {
+  border-color: #e4c174;
+  color: #fff8e6;
+  background: rgba(12, 22, 42, 0.82);
+}
+
+.view-observatory.is-zen .obs-hud-top,
+.view-observatory.is-zen .obs-hud-bottom,
+.view-observatory.is-zen .obs-day-banner {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.view-observatory.is-zen .obs-exit-zen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* NASA Photo inside Star Card */
+.obs-card-photo {
+  margin: -4px 0 12px;
+  border: 1px solid rgba(212, 175, 106, 0.34);
+  background: #02050c;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.obs-card-photo img {
+  display: block;
+  width: 100%;
+  height: 144px;
+  object-fit: cover;
+  transition: transform 360ms var(--ease);
+}
+
+.obs-card-photo:hover img {
+  transform: scale(1.04);
+}
+
+.obs-card-photo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: rgba(6, 12, 24, 0.92);
+  border-top: 1px solid rgba(212, 175, 106, 0.2);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  color: rgba(204, 212, 226, 0.78);
+}
+
+.obs-photo-zoom {
+  flex-shrink: 0;
+  color: #f4d892;
+}
+
+/* ============================================================
+   NASA / JWST / HUBBLE DEEP-SPACE THEATER (暗室深空摄影剧场)
+   ============================================================ */
+.obs-theater-panel {
+  min-height: calc(100vh - 104px);
+  background: radial-gradient(ellipse at 50% 0%, #0d1b33 0%, #050a14 55%, #03060d 100%);
+  padding: 36px 24px 80px;
+}
+
+.nasa-theater-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.nasa-theater-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(212, 175, 106, 0.22);
+  margin-bottom: 28px;
+}
+
+.nasa-theater-header h2 {
+  margin: 4px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #faf3e3;
+}
+
+.nasa-theater-header p {
+  margin: 0;
+  max-width: 680px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(218, 224, 236, 0.78);
+}
+
+.nasa-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Featured Hero Plate */
+.nasa-hero-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 0;
+  border: 1px solid rgba(212, 175, 106, 0.36);
+  background: rgba(7, 14, 28, 0.86);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  margin-bottom: 34px;
+  overflow: hidden;
+}
+
+.nasa-hero-media {
+  position: relative;
+  min-height: 360px;
+  background: #02050c;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.nasa-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+
+.nasa-hero-media:hover img {
+  transform: scale(1.03);
+}
+
+.nasa-hero-zoom-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  background: rgba(6, 12, 24, 0.78);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  color: #f6dc9c;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  backdrop-filter: blur(6px);
+}
+
+.nasa-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 30px;
+  border-left: 1px solid rgba(212, 175, 106, 0.22);
+}
+
+.nasa-kicker {
+  font-family: var(--font-latin);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #d4af6a;
+  margin-bottom: 6px;
+}
+
+.nasa-hero-copy h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: #faf3e3;
+  line-height: 1.3;
+}
+
+.nasa-latin {
+  font-family: var(--font-latin);
+  font-size: 12.5px;
+  color: rgba(196, 206, 224, 0.72);
+  margin: 4px 0 14px;
+}
+
+.nasa-hero-desc {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.78;
+  color: rgba(238, 232, 218, 0.9);
+}
+
+.nasa-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.nasa-meta-pills span {
+  padding: 3px 8px;
+  background: rgba(212, 175, 106, 0.12);
+  border: 1px solid rgba(212, 175, 106, 0.26);
+  color: #ead7aa;
+}
+
+.nasa-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Gallery Grid */
+.nasa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 22px;
+}
+
+.nasa-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 15, 29, 0.84);
+  border: 1px solid rgba(212, 175, 106, 0.24);
+  overflow: hidden;
+  transition: border-color 200ms var(--ease), transform 220ms var(--ease);
+}
+
+.nasa-card:hover {
+  border-color: rgba(226, 192, 118, 0.62);
+  transform: translateY(-2px);
+}
+
+.nasa-card-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #02050c;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.nasa-card-img-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease);
+}
+
+.nasa-card:hover .nasa-card-img-wrap img {
+  transform: scale(1.05);
+}
+
+.nasa-card-year {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 7px;
+  background: rgba(6, 12, 24, 0.78);
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  color: #f4d892;
+  font-family: var(--font-latin);
+  font-size: 11px;
+}
+
+.nasa-card-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  background: rgba(6, 12, 24, 0.78);
+  border: 1px solid rgba(212, 175, 106, 0.36);
+  color: #faf3e3;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 180ms var(--ease);
+}
+
+.nasa-card:hover .nasa-card-zoom {
+  opacity: 1;
+}
+
+.nasa-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+
+.nasa-card-scope {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: #d4af6a;
+  margin-bottom: 4px;
+}
+
+.nasa-card-body h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: #faf3e3;
+  line-height: 1.35;
+}
+
+.nasa-card-sub {
+  font-family: var(--font-latin);
+  font-size: 11.5px;
+  color: rgba(188, 198, 216, 0.68);
+  margin: 3px 0 10px;
+}
+
+.nasa-card-caption {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(236, 230, 216, 0.86);
+  flex: 1;
+}
+
+.nasa-card-credit {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  color: rgba(176, 186, 204, 0.6);
+  margin-bottom: 12px;
+}
+
+.nasa-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(212, 175, 106, 0.16);
+}
+
+.nasa-action-btn {
+  padding: 5px 10px;
+  background: rgba(16, 28, 50, 0.72);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  color: #f2ead8;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.nasa-action-btn:hover {
+  background: rgba(30, 48, 82, 0.9);
+  border-color: rgba(226, 192, 118, 0.65);
+}
+
+.nasa-action-gold {
+  background: rgba(212, 175, 106, 0.16);
+  border-color: rgba(212, 175, 106, 0.55);
+  color: #f8e0a0;
+}
+
+.nasa-action-gold:hover {
+  background: rgba(212, 175, 106, 0.30);
+}
+
+@media (max-width: 860px) {
+  .obs-mode-credit {
+    display: none;
+  }
+  .nasa-hero-plate {
+    grid-template-columns: 1fr;
+  }
+  .nasa-hero-copy {
+    border-left: none;
+    border-top: 1px solid rgba(212, 175, 106, 0.22);
+    padding: 20px;
+  }
+  .nasa-grid {
+    grid-template-columns: 1fr;
+  }
+  .obs-hud-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  .obs-hud-bottom {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .obs-star-card {
+    top: auto;
+    bottom: 64px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 34vh;
+    padding: 12px 14px;
+  }
+  .obs-night-note {
+    display: none;
+  }
+  .obs-history-label {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

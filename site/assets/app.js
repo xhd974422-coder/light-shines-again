@@ -87,6 +87,14 @@
   const viewReader = document.getElementById("view-reader");
   const viewGallery = document.getElementById("view-gallery");
   const viewSources = document.getElementById("view-sources");
+  const viewObservatory = document.getElementById("view-observatory");
+
+  const observatory = window.CelestialObservatory
+    ? new window.CelestialObservatory({
+        onOpenChapter: (chId) => openChapter(chId),
+        onOpenLightbox: (items, idx) => openLightbox(items, idx),
+      })
+    : null;
 
   const tocDrawer = document.getElementById("toc-drawer");
   const tocBackdrop = document.getElementById("toc-backdrop");
@@ -1390,6 +1398,8 @@
     viewReader.hidden = view !== "reader";
     viewGallery.hidden = view !== "gallery";
     if (viewSources) viewSources.hidden = view !== "sources";
+    if (viewObservatory) viewObservatory.hidden = view !== "observatory";
+    document.body.classList.toggle("view-is-observatory", view === "observatory");
 
     navTabs.forEach((tab) => {
       tab.classList.toggle("active", tab.dataset.view === view);
@@ -1397,6 +1407,10 @@
 
     if (view === "gallery") renderGallery();
     if (view === "sources") renderSourcesView();
+    if (observatory) {
+      if (view === "observatory") observatory.activate();
+      else observatory.deactivate();
+    }
     if (view !== "reader") {
       stopChapterAudio();
       progressBar.style.transform = "scaleX(0)";
@@ -1764,6 +1778,7 @@
     if (hash.startsWith("chapter-")) openChapter(hash.replace("chapter-", ""), false);
     else if (hash === "gallery") switchView("gallery", false);
     else if (hash === "sources") switchView("sources", false);
+    else if (hash === "observatory") switchView("observatory", false);
     else if (hash === "reader") openChapter(currentChapterId, false);
     else switchView("home", false);
   }

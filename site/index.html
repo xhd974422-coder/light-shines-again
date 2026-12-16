@@ -253,6 +253,7 @@
         <button class="nav-tab" data-view="reader">评书正文</button>
         <button class="nav-tab" data-view="gallery">馆藏图录 <span id="nav-gallery-count" class="nav-count"></span></button>
         <button class="nav-tab" data-view="sources">文献总录 <span id="nav-sources-count" class="nav-count"></span></button>
+        <button class="nav-tab nav-tab-obs" data-view="observatory">穹顶观星台</button>
       </nav>
 
       <div class="topbar-right">
@@ -522,6 +523,107 @@
       <div id="sources-list" class="sources-list"></div>
     </section>
 
+    <!-- VIEW 5: CELESTIAL DOME OBSERVATORY + NASA DEEP-SPACE THEATER -->
+    <section id="view-observatory" class="view view-observatory" hidden aria-label="穹顶观星台">
+      <!-- Mode Sub-Navigation: Real-time Dome vs. NASA Deep-Space Theater -->
+      <div class="obs-mode-bar">
+        <div class="obs-mode-switch" role="tablist" aria-label="观星台展厅模式">
+          <button class="obs-mode-btn active" data-obs-mode="dome">实时穹顶星海</button>
+          <button class="obs-mode-btn" data-obs-mode="theater">NASA 深空剧场 <span class="obs-mode-count">16</span></button>
+        </div>
+        <div class="obs-mode-credit">ESO 全天真实银河底图 · NASA / JWST / Hubble / Chandra / EHT 公版深空典藏</div>
+      </div>
+
+      <!-- PANEL A: REAL-TIME CELESTIAL DOME -->
+      <div id="obs-dome-panel" class="obs-stage-wrap">
+        <canvas id="obs-gl-canvas" class="obs-gl-canvas" aria-hidden="true"></canvas>
+        <canvas id="obs-canvas" class="obs-canvas"></canvas>
+
+        <!-- Subtle Archival Corner Masthead & Controls -->
+        <div class="obs-hud-top">
+          <div class="obs-hud-brand">
+            <div class="obs-kicker">CELESTIAL DOME OBSERVATORY · J2000</div>
+            <div class="obs-hud-title-row">
+              <h1>穹顶观星台</h1>
+              <span id="obs-time-display" class="obs-time-badge"></span>
+            </div>
+          </div>
+
+          <div class="obs-hud-controls">
+            <label class="obs-select-wrap" title="切换观测地">
+              <select id="obs-location-select" class="obs-select" aria-label="选择观测地"></select>
+            </label>
+            <button id="obs-btn-geo" class="obs-btn" title="定位我此刻所在位置">定位</button>
+            <button id="obs-btn-tonight" class="obs-btn" title="拨至今晚 21:30">今夜 21:30</button>
+            <button id="obs-btn-now" class="obs-btn" title="回到实时此刻">此刻</button>
+            <label class="obs-select-wrap" title="调节时间流速">
+              <select id="obs-speed-select" class="obs-select obs-select-sm" aria-label="时间流速">
+                <option value="0">暂停</option>
+                <option value="1" selected>1× 实时</option>
+                <option value="180">180× 缓流</option>
+                <option value="1800">1800× 星轨</option>
+              </select>
+            </label>
+            <div class="obs-divider" aria-hidden="true"></div>
+            <button id="obs-toggle-pano" class="obs-btn active" title="开启/关闭 ESO 真实全天银河实拍底图">实拍银河</button>
+            <button id="obs-toggle-lines" class="obs-btn active" title="显示/隐藏星座连线">星线</button>
+            <button id="obs-toggle-labels" class="obs-btn active" title="显示/隐藏星名与星座标注">星名</button>
+            <button id="obs-toggle-grid" class="obs-btn" title="显示/隐藏赤道经纬网">网格</button>
+            <button id="obs-zoom-in" class="obs-btn obs-btn-icon" title="拉近视野">＋</button>
+            <button id="obs-zoom-out" class="obs-btn obs-btn-icon" title="拉远视野">－</button>
+            <button id="obs-btn-zen" class="obs-btn obs-btn-zen" title="一键熄灯，安静眺望星空">熄灯观星</button>
+          </div>
+        </div>
+
+        <!-- Daytime gentle helper banner -->
+        <div id="obs-day-banner" class="obs-day-banner" hidden>
+          <span>此刻所选地区正值白昼，已开启微光透视。</span>
+          <button id="obs-day-switch-btn" class="obs-day-btn">切入今夜 21:30 星空</button>
+        </div>
+
+        <!-- Exit Zen Mode subtle button -->
+        <button id="obs-exit-zen" class="obs-exit-zen" title="恢复观星台界面（Esc）">亮灯返回</button>
+
+        <!-- Right Archival Star Card (with NASA HD Photo preview) -->
+        <aside id="obs-star-card" class="obs-star-card" hidden aria-label="天体典藏星卡">
+          <button id="obs-card-close" class="obs-card-close" aria-label="关闭星卡">×</button>
+          <div id="obs-card-body"></div>
+        </aside>
+
+        <!-- Bottom Historical Astronomy Nights Dock -->
+        <div class="obs-hud-bottom">
+          <div id="obs-night-note" class="obs-night-note"></div>
+          <div class="obs-history-wrap">
+            <div class="obs-history-label">历史星空穿越</div>
+            <div id="obs-history-bar" class="obs-history-bar" role="tablist" aria-label="历史天文之夜"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL B: NASA / JWST / HUBBLE DEEP-SPACE THEATER -->
+      <div id="obs-theater-panel" class="obs-theater-panel" hidden>
+        <div class="nasa-theater-inner">
+          <header class="nasa-theater-header">
+            <div>
+              <div class="obs-kicker">NASA · ESA · CSA · EHT ARCHIVAL DEEP-SPACE PLATES</div>
+              <h2>人类之眼 · 传世深空摄影剧场</h2>
+              <p>收录詹姆斯·韦伯、哈勃、钱德拉 X 射线、卡西尼号、旅行者 1 号与事件视界望远镜的 16 幅公版实拍真迹。点击任意画面可全屏无损放大，或一键在实时穹顶中定位那片星海。</p>
+            </div>
+            <div class="nasa-filters" role="tablist" aria-label="深空影像分类">
+              <button class="obs-btn active" data-nasa-cat="all">全部珍藏</button>
+              <button class="obs-btn" data-nasa-cat="jwst">韦伯红外 (JWST)</button>
+              <button class="obs-btn" data-nasa-cat="hubble">哈勃深场与星系</button>
+              <button class="obs-btn" data-nasa-cat="extreme">黑洞与超新星遗迹</button>
+              <button class="obs-btn" data-nasa-cat="solar">太阳系回眸</button>
+            </div>
+          </header>
+
+          <section id="obs-theater-hero" class="nasa-hero-plate"></section>
+          <div id="obs-theater-grid" class="nasa-grid"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Full-Text & Law Search Modal -->
@@ -572,6 +674,7 @@
 
   <script src="assets/depth-stage.js"></script>
   <script src="assets/glb-stage.js"></script>
+  <script src="assets/observatory.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
