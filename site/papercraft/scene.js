@@ -35,6 +35,7 @@ import {
   makeGreekWell, makeActionBridge, makeTimeArrowGate, makeAragoScreen,
   makePlanckFurnace, makeWavePacketPavilion, makeHiggsHat, makeHornAntenna, makeLigoStation,
 } from './pieces-reader.js';
+import { createStorySystem } from './story-engine.js';
 
 const Q = new URLSearchParams(location.search);
 const IS_CAPTURE = Q.has('capture');
@@ -639,11 +640,47 @@ H.onRestart(() => life.reset(H.target));
 const piano = new FeltPianoPlayer(EPIC_SCORE);
 let audioOn = false;
 
+function enableAudio() {
+  const btnAudio = document.getElementById('btnAudio');
+  audioOn = !audioOn;
+  if (audioOn) {
+    piano.unlock(); piano.setMuted(false); piano.start();
+    if (btnAudio) { btnAudio.textContent = '配乐：开'; btnAudio.classList.add('active'); }
+  } else {
+    piano.setMuted(true);
+    if (btnAudio) { btnAudio.textContent = '配乐：关'; btnAudio.classList.remove('active'); }
+  }
+  storySys?.syncSoundBtn?.();
+}
+
 // 进站入章状态机
-let activeChapter = null;      // 小人当前靠近的回目（半径 <= 3.9）
+let activeChapter = null;      // 小人当前靠近的回目（半径 <= 4.3）
 let dwellTime = 0;             // 站入圆盘核心的停留计时（满 1.05s 自动进正文）
 let lockedChapterId = null;    // 刚进入过正文后锁定，走出圆盘后才解锁，防反复误触
 const visitedSet = new Set(['00']);
+
+function walkHeroTo(gx, gz) {
+  const cx = Math.max(-55, Math.min(55, gx));
+  const cz = Math.max(-96, Math.min(27, gz));
+  clickGoal = [cx, cz];
+  targetRing.position.set(cx, 0.08, cz);
+  targetRing.visible = true;
+}
+
+function teleportToChapter(cid) {
+  const ch = CHAPTERS.find((c) => c.id === cid);
+  if (!ch) return;
+  lockedChapterId = null;
+  clickGoal = null;
+  targetRing.visible = false;
+  window.__papercraft?.steer?.(null);
+  window.__papercraft?.place?.(ch.x, ch.z + 4.8);
+  updateAtmosphereByZ(ch.z + 4.8);
+  if (atlasDrawer) atlasDrawer.hidden = true;
+  document.getElementById('btnAtlas')?.classList.remove('active');
+  if (audioOn) piano.chime([62, 66, 69, 74]);
+  highlightAtlasRow(ch.id);
+}
 
 function openMuseumChapter(chapterId) {
   lockedChapterId = chapterId;
@@ -658,6 +695,26 @@ function openMuseumChapter(chapterId) {
     window.location.href = `../index.html#chapter-${chapterId}`;
   }
 }
+
+function refreshEraSub() {
+  if (!eraSub) return;
+  const done = storySys ? storySys.getUnlockedCount() : 0;
+  const total = storySys ? storySys.getPlayableCount() : 6;
+  eraSub.textContent = `已集齐 ${done} / ${total} 枚第一期定律印章 · 已探索 ${visitedSet.size} / 26 回`;
+}
+
+// 接入第一期（序幕 + 第一卷 00–05）6 位物理学家 NPC 与剧情推进引擎
+const storySys = createStorySystem({
+  H, CHAPTERS, movers, mark, popup,
+  piano,
+  isAudioOn: () => audioOn,
+  enableAudio,
+  openMuseumChapter,
+  walkHeroTo,
+  teleportToChapter,
+  onProgressChange: () => refreshEraSub(),
+});
+window.__papercraftStory = storySys;
 
 // 时代天色随小人 Z 坐标丝滑流转（暖昼 -> 黄金日落 -> 暮色 -> 璀璨星夜）
 let lastMoodZ = 999;
@@ -693,21 +750,36 @@ const cpKicker = document.getElementById('cpKicker');
 const cpTitle = document.getElementById('cpTitle');
 const cpHook = document.getElementById('cpHook');
 const cpProgress = document.getElementById('cpProgress');
+const cpTalkBtn = document.getElementById('cpTalkBtn');
 const cpEnterBtn = document.getElementById('cpEnterBtn');
 const walkHint = document.getElementById('walkHint');
 const atlasDrawer = document.getElementById('atlasDrawer');
 const atlasList = document.getElementById('atlasList');
 let lastEraLabel = '';
+refreshEraSub();
+
+const NPC_NAMES = { '00': '泰勒斯', '01': '第谷', '02': '开普勒', '03': '伽利略', '04': '牛顿', '05': '拉格朗日' };
 
 function syncPortalUI(ch, progress01) {
   if (!portalEl) return;
-  if (!ch) {
+  if (!ch || storySys.isOpen()) {
     portalEl.classList.remove('visible');
     if (cpProgress) cpProgress.style.width = '0%';
     return;
   }
   portalEl.classList.add('visible');
-  if (cpKicker) cpKicker.textContent = `${ch.vol} · 走入书页圆盘即翻开正文`;
+  const hasNpc = storySys.hasStory(ch.id);
+  const done = hasNpc && storySys.isUnlocked(ch.id);
+  const master = NPC_NAMES[ch.id] || '大师';
+  if (cpTalkBtn) {
+    cpTalkBtn.hidden = !hasNpc;
+    if (hasNpc) cpTalkBtn.textContent = done ? `重温${master}剧情 ★` : `与${master}对话 (E)`;
+  }
+  if (cpKicker) {
+    cpKicker.textContent = hasNpc
+      ? `${ch.vol} · ${done ? '已收获定律印章 · 可重温对话或翻阅正文' : `点击${master}或按 E 开启互动剧情`}`
+      : `${ch.vol} · 走入书页圆盘即翻开正文`;
+  }
   if (cpTitle) cpTitle.textContent = `${ch.label} · ${ch.title}`;
   if (cpHook) cpHook.textContent = ch.hook;
   if (cpProgress) cpProgress.style.width = `${Math.round(progress01 * 100)}%`;
@@ -735,6 +807,20 @@ H.onStep((t, dt) => {
 
   if (!hp) return;
 
+  // 驱动 6 位物理学家 NPC、6 大 3D 纸艺机关联动特效与金色星轨
+  storySys.update(t, dt, hp);
+
+  // 对话剧场打开时：暂停小人自动寻路与圆盘传送，让玩家安心读剧本看 3D 演出
+  if (storySys.isOpen()) {
+    if (clickGoal) {
+      clickGoal = null;
+      targetRing.visible = false;
+      window.__papercraft?.steer?.(null);
+    }
+    syncPortalUI(null, 0);
+    return;
+  }
+
   // 点击地面自动走过去
   if (clickGoal) {
     const dx = clickGoal[0] - hp.x, dz = clickGoal[1] - hp.z;
@@ -758,11 +844,16 @@ H.onStep((t, dt) => {
   // 随小人位置自动更新时代光影
   updateAtmosphereByZ(hp.z);
 
-  // 寻找最近的一座立体书回目圆盘
+  // 寻找最近的一座立体书回目圆盘（或身旁的物理学家）
   let nearest = null, bestD = Infinity;
   for (const ch of CHAPTERS) {
     const d = Math.hypot(hp.x - ch.x, hp.z - (ch.z + 2.2));
     if (d < bestD) { bestD = d; nearest = ch; }
+  }
+  const nearNpc = storySys.getNearNpc();
+  if (nearNpc) {
+    const npcCh = CHAPTERS.find((c) => c.id === nearNpc.id);
+    if (npcCh) { nearest = npcCh; bestD = Math.min(bestD, 3.2); }
   }
 
   // 更新左上角轻巧的当前纪元印签
@@ -777,28 +868,31 @@ H.onStep((t, dt) => {
     lockedChapterId = null;
   }
 
-  // 走近圆盘（半径 <= 4.0）：弹出顶部精致翻阅书签；站进核心圆印（<= 2.0）停留 1.05s 自动进正文！
-  if (nearest && bestD <= 4.0) {
+  // 走近圆盘或物理学家（半径 <= 4.3）：弹出顶部精致双动作书签
+  // 注意：含未完成物理学家剧情的回目不自动跳出正文，避免打断与大师交互！
+  if (nearest && bestD <= 4.3) {
     if (activeChapter?.id !== nearest.id) {
       activeChapter = nearest;
       dwellTime = 0;
       if (!visitedSet.has(nearest.id)) {
         visitedSet.add(nearest.id);
-        if (eraSub) eraSub.textContent = `已探索 ${visitedSet.size} / 26 回立体书驿站`;
+        refreshEraSub();
       }
       if (audioOn) piano.chime([62, 66, 69, 74]);
       highlightAtlasRow(nearest.id);
     }
-    if (!IS_CAPTURE && bestD <= 2.05 && lockedChapterId !== nearest.id) {
+    const allowAutoEnter = !storySys.hasStory(nearest.id) || storySys.isUnlocked(nearest.id);
+    const discDist = Math.hypot(hp.x - nearest.x, hp.z - (nearest.z + 2.2));
+    if (!IS_CAPTURE && allowAutoEnter && discDist <= 2.05 && lockedChapterId !== nearest.id) {
       dwellTime += dt;
-      const pct = Math.min(1, dwellTime / 1.05);
+      const pct = Math.min(1, dwellTime / 1.15);
       syncPortalUI(nearest, pct);
-      if (dwellTime >= 1.05) {
+      if (dwellTime >= 1.15) {
         openMuseumChapter(nearest.id);
       }
     } else {
       dwellTime = Math.max(0, dwellTime - dt * 2.5);
-      syncPortalUI(nearest, Math.min(1, dwellTime / 1.05));
+      syncPortalUI(nearest, Math.min(1, dwellTime / 1.15));
     }
   } else {
     activeChapter = null;
@@ -830,19 +924,7 @@ function buildAtlasDrawer() {
     row.className = 'atlas-row';
     row.dataset.cid = ch.id;
     row.innerHTML = `<span class="atlas-row-num">${ch.label}</span><span class="atlas-row-name">${ch.title}</span>`;
-    row.addEventListener('click', () => {
-      // 将小读者传送至该回书页圆盘外沿（不直接强行弹走，让读者先欣赏该回立体书再走一步入正文！）
-      lockedChapterId = null;
-      clickGoal = null;
-      targetRing.visible = false;
-      window.__papercraft?.steer?.(null);
-      window.__papercraft?.place?.(ch.x, ch.z + 5.2);
-      updateAtmosphereByZ(ch.z + 5.2);
-      if (atlasDrawer) atlasDrawer.hidden = true;
-      document.getElementById('btnAtlas')?.classList.remove('active');
-      if (audioOn) piano.chime([62, 66, 69, 74]);
-      highlightAtlasRow(ch.id);
-    });
+    row.addEventListener('click', () => teleportToChapter(ch.id));
     atlasList.appendChild(row);
   }
 }
@@ -854,12 +936,12 @@ function highlightAtlasRow(cid) {
 if (!IS_CAPTURE) {
   buildAtlasDrawer();
 
-  // 点击地面驱动小人漫步（与拖拽旋转自然区分：位移 < 6px 才算点击）
+  // 点击地面驱动小人漫步，或直接点击 3D 物理学家 NPC 走近开启互动剧情！
   const cv = H.renderer.domElement;
   let downX = 0, downY = 0;
   cv.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
   cv.addEventListener('pointerup', (e) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || storySys.isOpen()) return;
     if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
     const rect = cv.getBoundingClientRect();
     const ndc = new THREE.Vector2(
@@ -867,21 +949,47 @@ if (!IS_CAPTURE) {
       -((e.clientY - rect.top) / rect.height) * 2 + 1,
     );
     raycaster.setFromCamera(ndc, H.camera);
+
+    // 优先检测是否点击了某位 3D 物理学家 NPC
+    const npcHits = raycaster.intersectObjects(storySys.npcHitMeshes, false);
+    if (npcHits.length > 0) {
+      const npcId = npcHits[0].object.userData.npcId;
+      if (npcId) {
+        storySys.requestTalkTo(npcId);
+        return;
+      }
+    }
+
     if (raycaster.ray.intersectPlane(groundPlane, hitPt)) {
-      const gx = Math.max(-55, Math.min(55, hitPt.x));
-      const gz = Math.max(-96, Math.min(27, hitPt.z));
-      clickGoal = [gx, gz];
-      targetRing.position.set(gx, 0.08, gz);
-      targetRing.visible = true;
+      storySys.cancelPendingTalk();
+      walkHeroTo(hitPt.x, hitPt.z);
     }
   });
 
-  // 按下任意方向键/WASD 立刻接管控制，取消点击目标；按 Enter 立即进入当前靠近的回目正文！
+  // 键盘交互：方向键/WASD 行走、E 键与物理学家对话、Enter 翻开正文、Esc 关闭剧情/抽屉
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (storySys.isOpen()) storySys.closeStory();
+      if (atlasDrawer && !atlasDrawer.hidden) { atlasDrawer.hidden = true; document.getElementById('btnAtlas')?.classList.remove('active'); }
+      const ld = document.getElementById('ledgerDrawer');
+      if (ld && !ld.hidden) { ld.hidden = true; document.getElementById('btnLedger')?.classList.remove('active'); }
+      return;
+    }
+    if (storySys.isOpen()) return;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
       if (clickGoal) { clickGoal = null; targetRing.visible = false; window.__papercraft?.steer?.(null); }
+      storySys.cancelPendingTalk();
+    } else if ((e.code === 'KeyE' || e.code === 'Space') && activeChapter && storySys.hasStory(activeChapter.id)) {
+      e.preventDefault();
+      storySys.openStory(activeChapter.id);
     } else if (e.key === 'Enter' && activeChapter) {
       openMuseumChapter(activeChapter.id);
+    }
+  });
+
+  cpTalkBtn?.addEventListener('click', () => {
+    if (activeChapter && storySys.hasStory(activeChapter.id)) {
+      storySys.openStory(activeChapter.id);
     }
   });
 
@@ -892,21 +1000,14 @@ if (!IS_CAPTURE) {
   const btnAtlas = document.getElementById('btnAtlas');
   btnAtlas?.addEventListener('click', () => {
     if (!atlasDrawer) return;
+    const ld = document.getElementById('ledgerDrawer');
+    if (ld && !ld.hidden) { ld.hidden = true; document.getElementById('btnLedger')?.classList.remove('active'); }
     atlasDrawer.hidden = !atlasDrawer.hidden;
     btnAtlas.classList.toggle('active', !atlasDrawer.hidden);
   });
 
   const btnAudio = document.getElementById('btnAudio');
-  btnAudio?.addEventListener('click', () => {
-    audioOn = !audioOn;
-    if (audioOn) {
-      piano.unlock(); piano.setMuted(false); piano.start();
-      btnAudio.textContent = '配乐：开'; btnAudio.classList.add('active');
-    } else {
-      piano.setMuted(true);
-      btnAudio.textContent = '配乐：关'; btnAudio.classList.remove('active');
-    }
-  });
+  btnAudio?.addEventListener('click', () => enableAudio());
 
   document.getElementById('btnFullscreen')?.addEventListener('click', () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});

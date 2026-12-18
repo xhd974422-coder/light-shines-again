@@ -2,8 +2,11 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星海漫步 · 26 回手工立体书展厅 — DSH 物理学史典藏馆</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="星海漫步">
+<title>星海漫步 · 26 回手工立体书互动剧场 — DSH 物理学史典藏馆</title>
 <link rel="icon" href="data:,">
 <style>
   * { box-sizing: border-box; }
@@ -91,6 +94,19 @@
   .cp-kicker { font-size: 11px; letter-spacing: 0.1em; color: #7c5230; }
   .cp-title { font-size: 16.5px; font-weight: 700; color: #221710; margin-top: 2px; line-height: 1.25; }
   .cp-hook { font-size: 12px; color: #5a4230; margin-top: 3px; line-height: 1.4; }
+  .cp-actions {
+    display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+  }
+  .cp-talk {
+    appearance: none; flex-shrink: 0;
+    background: #283b5c; color: #fcf5e8; border: 1px solid #1a2842;
+    box-shadow: 2px 2px 0 rgba(26, 40, 66, 0.28);
+    font: 700 12.5px/1.2 "Songti SC", "Noto Serif SC", Georgia, serif;
+    padding: 8px 13px; cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .cp-talk:hover { background: #1e2e4a; transform: translateY(-1px); }
+  .cp-talk[hidden] { display: none; }
   .cp-enter {
     appearance: none; flex-shrink: 0;
     background: #ba5a3c; color: #fcf5e8; border: 1px solid #7c3520;
@@ -105,6 +121,173 @@
     position: absolute; left: 0; bottom: 0; height: 3px; width: 0%;
     background: #ffd978; transition: width 0.06s linear;
   }
+
+  /* 折叠式《星海定律手账》抽屉 */
+  .ledger-drawer {
+    top: 56px; right: 16px;
+    width: 356px; max-height: calc(100vh - 76px);
+    background: rgba(247, 240, 226, 0.97);
+    border: 1.5px solid #4a3525;
+    box-shadow: 5px 6px 0 rgba(42, 24, 12, 0.28);
+    padding: 12px 14px;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .ledger-drawer[hidden] { display: none; }
+  .ledger-summary {
+    font-size: 11.5px; color: #7c5230; margin-bottom: 10px; line-height: 1.45;
+  }
+  .seal-card {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 9px; margin-bottom: 6px;
+    background: rgba(235, 224, 200, 0.52);
+    border: 1px solid rgba(91, 65, 45, 0.25);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+  }
+  .seal-card:hover { background: #ebe0c6; border-color: rgba(186, 90, 60, 0.5); transform: translateX(2px); }
+  .seal-card.unlocked {
+    background: rgba(251, 244, 228, 0.95);
+    border-color: #c28e3a;
+    box-shadow: 2px 2px 0 rgba(194, 142, 58, 0.18);
+  }
+  .seal-card.upcoming { opacity: 0.56; cursor: default; }
+  .seal-card.upcoming:hover { background: rgba(235, 224, 200, 0.52); border-color: rgba(91, 65, 45, 0.25); transform: none; }
+  .seal-stamp {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    background: #d9cbb0; color: #6c4f38; border: 1px solid rgba(90, 64, 44, 0.35);
+  }
+  .seal-card.unlocked .seal-stamp {
+    background: #b6432a; color: #fdf4df; border-color: #7c2b1a;
+    box-shadow: inset 0 0 0 2px rgba(253, 244, 223, 0.35);
+  }
+  .seal-info { flex: 1; min-width: 0; }
+  .seal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .seal-name { font-size: 13px; font-weight: 700; color: #241811; }
+  .seal-code { font-size: 10.5px; color: #8c6239; letter-spacing: 0.06em; }
+  .seal-formula { font-size: 11.5px; color: #5a4230; margin-top: 2px; line-height: 1.35; }
+
+  /* 底部古典折纸互动剧本面板（对话时才优雅浮现，平时完全隐藏不遮挡画面） */
+  .story-stage {
+    left: 50%; bottom: 18px; transform: translateX(-50%);
+    width: min(740px, calc(100vw - 28px));
+    background: rgba(248, 242, 228, 0.97);
+    border: 1.5px solid #4a3525;
+    box-shadow: 0 14px 36px rgba(24, 15, 8, 0.34), 4px 5px 0 rgba(42, 24, 12, 0.24);
+    padding: 15px 18px 16px;
+    pointer-events: auto;
+    z-index: 30;
+  }
+  .story-stage[hidden] { display: none; }
+  .story-stage::before {
+    content: ""; position: absolute; inset: 4px;
+    border: 1px solid rgba(188, 142, 66, 0.48);
+    pointer-events: none;
+  }
+  .story-stage::after {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: var(--story-accent, #ba5a3c);
+  }
+  .story-head {
+    display: flex; align-items: center; gap: 13px;
+    padding-bottom: 10px; border-bottom: 1px dashed rgba(90, 64, 44, 0.28);
+  }
+  .story-avatar-wrap {
+    width: 58px; height: 58px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    border: 2px solid var(--story-accent, #ba5a3c);
+    box-shadow: 0 2px 8px rgba(42, 24, 12, 0.24);
+    background: #d8ccb4;
+  }
+  .story-avatar { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .story-meta { flex: 1; min-width: 0; }
+  .story-badge { font-size: 11px; letter-spacing: 0.08em; color: var(--story-accent, #8c4a2b); font-weight: 700; }
+  .story-speaker { font-size: 17px; font-weight: 700; color: #20150e; margin-top: 2px; line-height: 1.25; }
+  .story-mood { font-size: 12px; color: #6c4f38; font-style: italic; margin-top: 2px; }
+  .story-head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .story-mini-btn {
+    appearance: none; background: rgba(235, 224, 200, 0.85);
+    border: 1px solid rgba(90, 64, 44, 0.4); color: #3a291d;
+    font: 600 11.5px/1.2 "Songti SC", "Noto Serif SC", Georgia, serif;
+    padding: 5px 9px; cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .story-mini-btn:hover { background: #e3d3b1; }
+  .story-mini-btn.on { background: #283b5c; color: #f7efe0; border-color: #1c2a42; }
+  .story-body { padding: 11px 2px 8px; }
+  .story-text {
+    font-size: 15px; line-height: 1.72; color: #241911;
+    cursor: pointer; min-height: 46px;
+  }
+  .story-text strong { color: #8c2f1f; font-weight: 700; }
+  .story-quote {
+    margin-top: 8px; padding: 6px 11px;
+    border-left: 3px solid var(--story-accent, #c48f3d);
+    background: rgba(226, 212, 182, 0.42);
+    font-size: 12.5px; color: #543e2c; line-height: 1.5;
+  }
+  .story-quote[hidden] { display: none; }
+  .story-reward { margin-top: 9px; }
+  .story-reward[hidden] { display: none; }
+  .reward-seal {
+    display: flex; align-items: center; gap: 11px;
+    padding: 9px 12px;
+    background: linear-gradient(90deg, rgba(182, 67, 42, 0.12), rgba(207, 157, 68, 0.16));
+    border: 1px solid #c48f3d;
+  }
+  .reward-seal-code {
+    background: #b6432a; color: #fdf4df; padding: 5px 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; flex-shrink: 0;
+  }
+  .reward-seal-title { font-size: 13.5px; font-weight: 700; color: #241811; }
+  .reward-seal-title span { color: #7c4c24; font-family: Georgia, serif; }
+  .reward-seal-desc { font-size: 12px; color: #543e2c; margin-top: 2px; line-height: 1.4; }
+  .story-choices {
+    display: flex; flex-direction: column; gap: 7px; margin-top: 10px;
+  }
+  .story-choice-btn {
+    appearance: none; width: 100%; text-align: left;
+    display: flex; align-items: flex-start; gap: 10px;
+    background: rgba(255, 251, 242, 0.92);
+    border: 1px solid rgba(90, 64, 44, 0.42);
+    box-shadow: 2px 2px 0 rgba(42, 24, 12, 0.12);
+    padding: 9px 12px; cursor: pointer;
+    font: 600 13.5px/1.45 "Songti SC", "Noto Serif SC", Georgia, serif;
+    color: #241811;
+    transition: background 0.14s ease, transform 0.12s ease, border-color 0.14s ease;
+  }
+  .story-choice-btn:hover { background: #f2e5c7; border-color: #9e4b2b; transform: translateX(3px); }
+  .story-choice-btn.climax {
+    background: #283b5c; color: #fbf4e4; border-color: #19263d;
+    box-shadow: 2px 3px 0 rgba(25, 38, 61, 0.28);
+  }
+  .story-choice-btn.climax:hover { background: #1e2e4a; border-color: #cf9d44; }
+  .story-choice-btn.secondary { background: rgba(186, 90, 60, 0.12); border-color: rgba(186, 90, 60, 0.5); color: #6e2b19; }
+  .story-choice-btn.secondary:hover { background: rgba(186, 90, 60, 0.22); }
+  .story-choice-btn.ghost { background: transparent; border-style: dashed; color: #5a4230; }
+  .choice-idx {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 22px; padding: 0 5px;
+    background: rgba(188, 142, 66, 0.22); color: #6c4620;
+    font-size: 11.5px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+  .story-choice-btn.climax .choice-idx { background: #cf9d44; color: #1b2436; }
+  .choice-txt { flex: 1; }
+
+  /* 盖章成功时的轻盈金印浮条（对话开启时顶部书签自动隐藏，零遮挡） */
+  .seal-toast {
+    top: 62px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    opacity: 0; pointer-events: none; z-index: 35;
+    background: rgba(32, 46, 72, 0.95); color: #fbf4e2;
+    border: 1.5px solid #e4ba64;
+    box-shadow: 0 8px 24px rgba(14, 20, 34, 0.35);
+    padding: 9px 18px;
+    display: flex; align-items: center; gap: 11px; white-space: nowrap;
+  }
+  .seal-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast-kicker { font-size: 11px; color: #e8c272; letter-spacing: 0.08em; }
+  .toast-formula { font-size: 12px; color: #c7d6e8; font-family: Georgia, serif; }
 
   /* 折叠式 26 回星图速达古卷抽屉（平时完全隐藏，点右上角“26回星图”才展开） */
   .atlas-drawer {
@@ -141,8 +324,16 @@
   .atlas-row-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   @media (max-width: 780px) {
-    .chapter-portal { top: 58px; min-width: 0; width: calc(100vw - 24px); max-width: none; }
-    .walk-hint { font-size: 11.5px; padding: 6px 12px; }
+    .chapter-portal { top: 58px; min-width: 0; width: calc(100vw - 24px); max-width: none; flex-direction: column; align-items: stretch; gap: 8px; }
+    .cp-actions { justify-content: flex-end; }
+    .walk-hint { font-size: 11.5px; padding: 6px 12px; white-space: normal; text-align: center; max-width: calc(100vw - 24px); }
+    .story-stage { bottom: max(10px, env(safe-area-inset-bottom)); padding: 12px 13px; max-height: 62vh; overflow-y: auto; }
+    .story-avatar-wrap { width: 46px; height: 46px; }
+    .story-speaker { font-size: 15px; }
+    .story-text { font-size: 13.5px; line-height: 1.62; }
+    .story-choice-btn { font-size: 12.5px; padding: 8px 10px; }
+    .ledger-drawer, .atlas-drawer { width: calc(100vw - 24px); right: 12px; }
+    .seal-toast { white-space: normal; max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; }
   }
 </style>
 <script type="importmap">
@@ -157,26 +348,39 @@
 <body>
   <div class="paper-ui era-badge" id="eraBadge">
     <div class="era-vol" id="eraVol">序幕 · 仰望星空</div>
-    <div class="era-sub" id="eraSub">已探索 1 / 26 回立体书驿站</div>
+    <div class="era-sub" id="eraSub">已集齐 0 / 6 枚第一期定律印章 · 已探索 1 / 26 回</div>
   </div>
 
   <div class="paper-ui chapter-portal" id="chapterPortal">
     <div class="cp-info">
       <div class="cp-kicker" id="cpKicker">第一卷 · 经典力学的诞生</div>
       <div class="cp-title" id="cpTitle">第1回 · 哥白尼的临终之书与第谷的黄金鼻子</div>
-      <div class="cp-hook" id="cpHook">走入书页光环停留片刻，或按 Enter 直接翻开正文</div>
+      <div class="cp-hook" id="cpHook">走近物理学家点击对话推动情节，或翻开正文细读</div>
     </div>
-    <button class="cp-enter" id="cpEnterBtn" type="button">
-      翻开正文 →
-      <span class="cp-progress" id="cpProgress"></span>
-    </button>
+    <div class="cp-actions">
+      <button class="cp-talk" id="cpTalkBtn" type="button" hidden>与大师对话</button>
+      <button class="cp-enter" id="cpEnterBtn" type="button">
+        翻开正文 →
+        <span class="cp-progress" id="cpProgress"></span>
+      </button>
+    </div>
   </div>
 
   <div class="paper-ui top-tools">
+    <button class="seal-btn" id="btnLedger" type="button">定律手账 0/6</button>
     <button class="seal-btn" id="btnAtlas" type="button">26回星图</button>
     <button class="seal-btn" id="btnAudio" type="button">配乐：关</button>
     <a class="seal-btn" id="standaloneBack" href="../index.html" hidden>← 典藏馆</a>
     <button class="seal-btn" id="btnFullscreen" type="button">全屏</button>
+  </div>
+
+  <div class="paper-ui ledger-drawer" id="ledgerDrawer" hidden>
+    <div class="atlas-head">
+      <span>物理学史 · 星海定律手账</span>
+      <span style="font-size:11px;font-weight:400;color:#6c4f38">点击瞬移拜访</span>
+    </div>
+    <div class="ledger-summary" id="ledgerSummary">第一期（序幕 + 第一卷）已集齐 0 / 6 枚</div>
+    <div id="ledgerList"></div>
   </div>
 
   <div class="paper-ui atlas-drawer" id="atlasDrawer" hidden>
@@ -187,8 +391,33 @@
     <div id="atlasList"></div>
   </div>
 
+  <div class="paper-ui seal-toast" id="sealToast" aria-live="polite"></div>
+
+  <section class="paper-ui story-stage" id="storyStage" hidden role="dialog" aria-label="与物理学家对话">
+    <header class="story-head">
+      <div class="story-avatar-wrap">
+        <img class="story-avatar" id="storyAvatar" src="" alt="" />
+      </div>
+      <div class="story-meta">
+        <div class="story-badge" id="storyBadge">序幕 · 古希腊米利都</div>
+        <div class="story-speaker" id="storySpeaker">泰勒斯</div>
+        <div class="story-mood" id="storyMood"></div>
+      </div>
+      <div class="story-head-actions">
+        <button class="story-mini-btn" id="storySoundBtn" type="button">🔇 点此开启琴声</button>
+        <button class="story-mini-btn" id="storyCloseBtn" type="button">暂别 ×</button>
+      </div>
+    </header>
+    <div class="story-body">
+      <div class="story-text" id="storyText" title="点击立刻显示全部台词"></div>
+      <blockquote class="story-quote" id="storyQuote" hidden></blockquote>
+      <div class="story-reward" id="storyReward" hidden></div>
+      <div class="story-choices" id="storyChoices"></div>
+    </div>
+  </section>
+
   <div class="paper-ui walk-hint" id="walkHint">
-    用 WASD / 方向键 或 直接点击地面，带着小读者漫步 26 回立体书 · 步入书页圆盘即可进入正文
+    用 WASD / 方向键 或 直接点击地面行走 · 点击带「！」气泡的物理学家即可开启互动剧情（按 E 交谈）
   </div>
 
   <script>
